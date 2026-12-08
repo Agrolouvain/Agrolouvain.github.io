@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════
-   KIT OUTILS — THÈME PASTEL UCL
+   KIT OUTILS — THÈME PASTEL UCL (SCROLL)
    ═══════════════════════════════════════ */
 
 :root {
@@ -19,49 +19,40 @@
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   font-family: 'Nunito', sans-serif;
   margin: 0;
-  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
   color: var(--text);
+  line-height: 1.6;
 }
 
-/* ─── REVEAL OVERRIDES ─── */
-.reveal { font-size: 28px; }
-.reveal .slides section {
-  padding: 1.5rem 2rem;
+/* ─── HERO ─── */
+.hero {
+  text-align: center;
+  padding: 5rem 2rem 3rem;
 }
-.reveal h1, .reveal h2, .reveal h3 {
-  font-family: 'Nunito', sans-serif;
-  font-weight: 900;
-  text-transform: none;
-  letter-spacing: -0.5px;
-}
-.reveal h1 { font-size: 3.2em; }
-.reveal h2 { font-size: 2em; color: #5c4a7a; }
-.reveal p { font-size: 0.85em; line-height: 1.6; }
-.reveal .slide-number { font-family: 'Nunito', sans-serif; }
-
-/* ─── SLIDE TITRE ─── */
-.slide-title { text-align: center; }
 .title-outline {
-  font-size: 4em !important;
-  color: transparent !important;
+  font-size: 4em;
+  font-weight: 900;
+  color: transparent;
   -webkit-text-stroke: 2.5px #5c4a7a;
   text-shadow: 4px 4px 0 var(--accent-purple);
-  margin-bottom: 0.2em;
+  margin: 0 0 0.2em;
 }
 .subtitle {
-  font-size: 1.2em !important;
+  font-size: 1.3em;
   color: #7a6a9a;
   margin-bottom: 1.5em;
 }
-.badges { display: flex; gap: 0.6em; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5em; }
+.badges { display: flex; gap: 0.6em; flex-wrap: wrap; justify-content: center; margin-bottom: 2em; }
 .badge {
-  padding: 0.3em 0.8em;
+  padding: 0.3em 0.9em;
   border-radius: 20px;
   font-weight: 700;
-  font-size: 0.75em;
+  font-size: 0.9em;
   color: #3a3a5c;
 }
 .badge-pink { background: var(--accent-pink); }
@@ -69,26 +60,41 @@ body {
 .badge-green { background: var(--accent-green); }
 .badge-purple { background: var(--accent-purple); }
 .badge-orange { background: var(--accent-orange); }
-.hint { font-size: 0.65em !important; color: #9a8ab0; margin-top: 1.5em; }
+.scroll-hint {
+  font-size: 0.85em;
+  color: #9a8ab0;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
 
-/* ─── SLIDE CONTENT ─── */
-.slide-content h2 { margin-bottom: 0.3em; }
-.slide-desc { font-size: 0.8em !important; color: #6a5a8a; margin-bottom: 1em; }
+/* ─── SECTIONS ─── */
+.section {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+.section h2 {
+  font-size: 2em;
+  font-weight: 900;
+  color: #5c4a7a;
+  margin-bottom: 0.3em;
+}
+.section-desc {
+  color: #6a5a8a;
+  margin-bottom: 1.5em;
+  font-size: 1.05em;
+}
 
-/* ─── GRILLE EXCEL (SLIDE 2) ─── */
+/* ─── GRILLE EXCEL ─── */
 .grid-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5em;
-}
-.cell-ref-display {
-  font-size: 1.4em;
-  font-weight: 900;
-  color: #5c4a7a;
-  background: var(--accent-purple);
-  padding: 0.2em 0.8em;
-  border-radius: 8px;
+  margin: 1.5em 0;
 }
 .formula-bar {
   display: flex;
@@ -97,11 +103,12 @@ body {
   background: #fff;
   border: 2px solid var(--border);
   border-radius: 8px;
-  padding: 0.3em 0.6em;
-  width: 90%;
+  padding: 0.4em 0.8em;
+  width: 100%;
   max-width: 500px;
+  box-shadow: var(--shadow);
 }
-.formula-bar .fx { font-weight: 900; color: #9a8ab0; font-size: 0.9em; }
+.formula-bar .fx { font-weight: 900; color: #9a8ab0; }
 .formula-bar input {
   flex: 1;
   border: none;
@@ -109,6 +116,14 @@ body {
   font-family: 'Courier New', monospace;
   font-size: 1em;
   background: transparent;
+}
+.cell-ref-display {
+  font-size: 1.1em;
+  font-weight: 900;
+  color: #5c4a7a;
+  background: var(--accent-purple);
+  padding: 0.2em 0.7em;
+  border-radius: 6px;
 }
 .excel-grid {
   border-collapse: collapse;
@@ -118,14 +133,13 @@ body {
   box-shadow: var(--shadow);
 }
 .excel-grid td {
-  width: 60px;
-  height: 42px;
+  width: 65px;
+  height: 44px;
   border: 1px solid #e8e0f0;
   text-align: center;
-  font-size: 0.85em;
+  font-size: 0.9em;
   cursor: pointer;
   transition: all 0.15s;
-  position: relative;
 }
 .excel-grid td:hover { background: #f8f4ff; }
 .excel-grid td.selected {
@@ -135,27 +149,43 @@ body {
   outline-offset: -3px;
 }
 .excel-grid td.has-formula { background: #f0fff0; }
-.col-headers { display: flex; gap: 0; }
+.col-headers { display: flex; }
 .col-headers span {
-  width: 60px;
+  width: 65px;
   text-align: center;
   font-weight: 700;
   color: #9a8ab0;
-  font-size: 0.8em;
+  font-size: 0.85em;
 }
 
-/* ─── ANATOMIE FORMULE (SLIDE 3) ─── */
+/* ─── TIP BOX ─── */
+.tip-box {
+  background: #fff;
+  border-left: 4px solid var(--accent-green);
+  border-radius: 0 10px 10px 0;
+  padding: 1em 1.5em;
+  margin: 1.5em 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  font-size: 0.95em;
+}
+.tip-box code {
+  background: var(--accent-purple);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+/* ─── ANATOMIE FORMULE ─── */
 .formula-anatomy {
   display: flex;
-  gap: 0.4em;
+  gap: 0.5em;
   align-items: center;
   justify-content: center;
-  margin: 1em 0;
+  margin: 1.5em 0;
   flex-wrap: wrap;
 }
 .formula-part {
-  padding: 0.6em 1em;
-  border-radius: 10px;
+  padding: 0.8em 1.2em;
+  border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s;
   text-align: center;
@@ -166,57 +196,103 @@ body {
 .part-eq { background: var(--accent-green); }
 .part-fn { background: var(--accent-pink); }
 .part-range { background: var(--accent-blue); }
-.part-label { font-size: 1.5em; font-weight: 900; display: block; }
-.part-desc { font-size: 0.6em; color: #5a5a7a; }
+.part-label { font-size: 1.6em; font-weight: 900; display: block; }
+.part-desc { font-size: 0.7em; color: #5a5a7a; }
 .anatomy-explanation {
   text-align: center;
-  font-size: 0.8em;
-  padding: 0.5em 1em;
+  font-size: 0.9em;
+  padding: 0.8em 1.2em;
   background: #fff;
   border-radius: 10px;
   box-shadow: var(--shadow);
-  min-height: 2em;
-  margin-bottom: 1em;
+  min-height: 2.5em;
+  margin-bottom: 1.5em;
 }
 
 /* ─── SLIDER ─── */
 .slider-section {
   background: #fff;
   border-radius: var(--radius);
-  padding: 1em 1.5em;
+  padding: 1.2em 1.5em;
   box-shadow: var(--shadow);
-  margin-top: 1em;
-  max-width: 550px;
+  margin: 1.5em 0;
 }
-.slider-section label { font-size: 0.85em; font-weight: 700; }
+.slider-section label { font-size: 0.95em; font-weight: 700; }
 .slider-section input[type="range"] {
   width: 100%;
   margin: 0.5em 0;
   accent-color: #7c4dff;
 }
-.slider-result { font-size: 0.8em; margin-top: 0.5em; }
+.slider-result { font-size: 0.9em; margin-top: 0.5em; }
 .slider-result code {
   background: var(--accent-purple);
   padding: 0.1em 0.4em;
   border-radius: 4px;
 }
 
-/* ─── TABLEAU TRI/FILTRE (SLIDE 4) ─── */
-.table-controls {
+/* ─── EXCEL STEPS (ENCADRÉ) ─── */
+.excel-steps {
+  background: #fff;
+  border: 2px solid var(--accent-blue);
+  border-radius: var(--radius);
+  padding: 1.5em 2em;
+  margin: 2em 0;
+  box-shadow: var(--shadow);
+}
+.excel-steps h3 {
+  margin-top: 0;
+  color: #2a6a8a;
+  font-size: 1.1em;
+}
+.excel-steps ol {
+  margin: 0;
+  padding-left: 1.5em;
+}
+.excel-steps li {
+  margin-bottom: 0.7em;
+  line-height: 1.5;
+}
+.excel-steps code {
+  background: var(--accent-blue);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}
+.mini-table {
+  display: inline-block;
+  margin: 0.5em 0;
+}
+.mini-table table {
+  border-collapse: collapse;
+  font-size: 0.85em;
+}
+.mini-table th {
+  background: var(--accent-purple);
+  padding: 0.3em 0.8em;
+  font-weight: 700;
+}
+.mini-table td {
+  padding: 0.3em 0.8em;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+/* ─── BOUTONS ─── */
+.table-controls, .chart-controls, .mission-actions {
   display: flex;
   gap: 0.5em;
   flex-wrap: wrap;
-  margin-bottom: 1em;
+  margin: 1em 0;
   justify-content: center;
 }
 .btn {
-  padding: 0.4em 0.9em;
+  padding: 0.5em 1em;
   border: 2px solid var(--border);
   border-radius: 10px;
   background: #fff;
   font-family: 'Nunito', sans-serif;
   font-weight: 700;
-  font-size: 0.75em;
+  font-size: 0.85em;
   cursor: pointer;
   transition: all 0.2s;
   color: var(--text);
@@ -227,21 +303,22 @@ body {
 .btn-filter { background: var(--accent-orange); }
 .btn-reset { background: #f5f5f5; }
 .btn-chart { background: var(--accent-green); }
-.btn-check { background: var(--accent-green); font-size: 0.85em; }
-.btn-solution { background: var(--accent-purple); font-size: 0.85em; }
+.btn-check { background: var(--accent-green); font-size: 0.95em; }
+.btn-solution { background: var(--accent-purple); font-size: 0.95em; }
 .btn-apply { background: var(--accent-blue); }
 
+/* ─── TABLEAU TRI/FILTRE ─── */
 .data-table {
   border-collapse: separate;
   border-spacing: 0 4px;
-  width: 90%;
+  width: 100%;
   max-width: 500px;
-  margin: 0 auto;
+  margin: 0 auto 1.5em;
 }
 .data-table th {
   background: var(--accent-purple);
   padding: 0.5em 0.8em;
-  font-size: 0.8em;
+  font-size: 0.85em;
   border-radius: 8px 8px 0 0;
 }
 .data-table th:first-child { border-radius: 8px 0 0 0; }
@@ -252,7 +329,7 @@ body {
 .data-table tbody tr td {
   background: #fff;
   padding: 0.4em 0.8em;
-  font-size: 0.8em;
+  font-size: 0.85em;
   text-align: center;
   border-top: 1px solid #f0e8f8;
   border-bottom: 1px solid #f0e8f8;
@@ -265,37 +342,36 @@ body {
   pointer-events: none;
 }
 
-/* ─── GRAPHIQUE (SLIDE 5) ─── */
-.chart-controls { display: flex; gap: 0.5em; justify-content: center; margin-bottom: 1em; }
+/* ─── GRAPHIQUE ─── */
 .chart-area {
   background: #fff;
   border-radius: var(--radius);
   padding: 1em;
   box-shadow: var(--shadow);
-  max-width: 550px;
-  margin: 0 auto;
+  max-width: 600px;
+  margin: 1em auto;
 }
 .chart-data-edit {
   display: flex;
   gap: 0.5em;
   align-items: center;
   justify-content: center;
-  margin-top: 1em;
-  font-size: 0.75em;
+  margin: 1em 0;
+  font-size: 0.85em;
 }
 .chart-data-edit select, .chart-data-edit input {
-  padding: 0.3em 0.5em;
+  padding: 0.4em 0.6em;
   border: 2px solid var(--border);
   border-radius: 8px;
   font-family: 'Nunito', sans-serif;
 }
 
-/* ─── MISSION (SLIDE 6) ─── */
+/* ─── MISSION ─── */
 .mission-table {
   border-collapse: collapse;
-  width: 80%;
+  width: 100%;
   max-width: 450px;
-  margin: 0 auto 1em;
+  margin: 0 auto 1.5em;
   background: #fff;
   border-radius: var(--radius);
   overflow: hidden;
@@ -304,18 +380,18 @@ body {
 .mission-table th {
   background: var(--accent-green);
   padding: 0.5em 0.8em;
-  font-size: 0.8em;
+  font-size: 0.85em;
   text-align: left;
 }
 .mission-table td {
-  padding: 0.4em 0.8em;
-  font-size: 0.8em;
+  padding: 0.5em 0.8em;
+  font-size: 0.85em;
   border-bottom: 1px solid #f0f0f0;
 }
 .mission-table .result-row td { background: #f8fff8; }
 .mission-input {
   width: 100%;
-  padding: 0.3em 0.5em;
+  padding: 0.4em 0.6em;
   border: 2px dashed var(--border);
   border-radius: 6px;
   font-family: 'Courier New', monospace;
@@ -325,8 +401,7 @@ body {
 .mission-input:focus { border-color: #7c4dff; outline: none; }
 .mission-input.correct { border-color: #4caf50; background: #e8f5e9; }
 .mission-input.wrong { border-color: #ef5350; background: #ffebee; }
-.mission-actions { display: flex; gap: 0.8em; justify-content: center; margin: 1em 0; }
-.mission-feedback { text-align: center; font-size: 0.85em; font-weight: 700; min-height: 1.5em; }
+.mission-feedback { text-align: center; font-size: 0.95em; font-weight: 700; min-height: 1.5em; margin: 1em 0; }
 .mission-feedback.success { color: #2e7d32; }
 .mission-feedback.error { color: #c62828; }
 
@@ -337,13 +412,12 @@ body {
   transition: max-height 0.5s ease, padding 0.3s;
   background: #f8f4ff;
   border-radius: 10px;
-  padding: 0 1em;
-  margin-top: 0.5em;
-  font-size: 0.8em;
+  padding: 0 1.2em;
+  font-size: 0.9em;
 }
 .solution-panel.open {
-  max-height: 200px;
-  padding: 1em;
+  max-height: 300px;
+  padding: 1.2em;
 }
 .solution-panel code {
   background: var(--accent-purple);
@@ -351,44 +425,43 @@ body {
   border-radius: 4px;
 }
 
-/* ─── EXERCICE (SLIDE 7) ─── */
+/* ─── EXERCICE ─── */
 .exercise-box {
   background: #fff;
   border-radius: var(--radius);
-  padding: 1.2em 1.5em;
+  padding: 1.5em 2em;
   box-shadow: var(--shadow);
-  font-size: 0.8em;
-  max-width: 600px;
+  font-size: 0.95em;
+  margin: 1.5em 0;
 }
 .exercise-box ol { margin: 1em 0 0 1.5em; }
-.exercise-box li { margin-bottom: 0.5em; }
+.exercise-box li { margin-bottom: 0.6em; }
 .exercise-table {
   border-collapse: collapse;
-  margin: 0.8em 0;
+  margin: 1em 0;
   width: 100%;
 }
-.exercise-table th { background: var(--accent-blue); padding: 0.3em 0.6em; font-size: 0.9em; }
-.exercise-table td { padding: 0.3em 0.6em; text-align: center; border-bottom: 1px solid #f0f0f0; }
+.exercise-table th { background: var(--accent-blue); padding: 0.4em 0.7em; font-size: 0.9em; }
+.exercise-table td { padding: 0.4em 0.7em; text-align: center; border-bottom: 1px solid #f0f0f0; }
 
-/* ─── QUIZ (SLIDE 8) ─── */
-.quiz-container { max-width: 600px; }
+/* ─── QUIZ ─── */
+.quiz-container { max-width: 600px; margin: 0 auto; }
 .quiz-question {
   background: #fff;
   border-radius: 12px;
-  padding: 0.8em 1.2em;
-  margin-bottom: 0.8em;
+  padding: 1em 1.5em;
+  margin-bottom: 1em;
   box-shadow: 0 4px 16px rgba(170,150,218,0.1);
-  font-size: 0.78em;
+  font-size: 0.9em;
 }
-.quiz-question p { font-weight: 700; margin-bottom: 0.5em; }
-.quiz-options { display: flex; flex-direction: column; gap: 0.3em; }
+.quiz-question p { font-weight: 700; margin-bottom: 0.6em; }
+.quiz-options { display: flex; flex-direction: column; gap: 0.4em; }
 .quiz-opt {
-  padding: 0.4em 0.8em;
+  padding: 0.5em 1em;
   border: 2px solid var(--border);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
-  font-size: 0.95em;
 }
 .quiz-opt:hover { border-color: #7c4dff; background: #f8f4ff; }
 .quiz-opt.correct { border-color: #4caf50; background: #e8f5e9; }
@@ -396,10 +469,10 @@ body {
 .quiz-opt.disabled { pointer-events: none; opacity: 0.7; }
 .quiz-result {
   text-align: center;
-  font-size: 1em;
+  font-size: 1.1em;
   font-weight: 900;
-  margin-top: 1em;
-  padding: 0.8em;
+  margin-top: 1.5em;
+  padding: 1em;
   border-radius: 12px;
   display: none;
 }
@@ -408,59 +481,27 @@ body {
 .quiz-result.good { background: var(--accent-blue); }
 .quiz-result.try { background: var(--accent-orange); }
 
-/* ═══════════════════════════════════════
-   AQUARIUM (POISSONS + BULLES)
-   ═══════════════════════════════════════ */
-.aquarium {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 120px;
-  pointer-events: none;
-  z-index: 9999;
-  overflow: hidden;
+/* ─── FOOTER ─── */
+.footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #9a8ab0;
+  font-size: 0.85em;
 }
-.fish {
-  position: absolute;
-  font-size: 2em;
-  animation: swim 12s linear infinite;
-  bottom: 30px;
+.footer a {
+  color: #7c4dff;
+  text-decoration: none;
+  font-weight: 700;
 }
-.fish-1 { left: -50px; animation-duration: 14s; }
-.fish-2 { left: -50px; animation-duration: 18s; animation-delay: 4s; bottom: 60px; font-size: 1.5em; }
-.fish-3 { left: -50px; animation-duration: 22s; animation-delay: 8s; bottom: 15px; font-size: 1.8em; }
-
-@keyframes swim {
-  0%   { left: -60px; transform: scaleX(1); }
-  49%  { transform: scaleX(1); }
-  50%  { transform: scaleX(-1); }
-  99%  { transform: scaleX(-1); }
-  100% { left: calc(100% + 60px); transform: scaleX(1); }
-}
-
-.bubble {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.4);
-  animation: rise 6s linear infinite;
-  bottom: -20px;
-}
-.b1 { left: 20%; width: 8px; height: 8px; animation-delay: 0s; }
-.b2 { left: 45%; width: 12px; height: 12px; animation-delay: 2s; }
-.b3 { left: 70%; width: 6px; height: 6px; animation-delay: 4s; }
-.b4 { left: 85%; width: 10px; height: 10px; animation-delay: 1s; }
-
-@keyframes rise {
-  0%   { bottom: -20px; opacity: 0.7; }
-  100% { bottom: 120px; opacity: 0; }
-}
+.footer a:hover { text-decoration: underline; }
 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 768px) {
-  .reveal { font-size: 20px; }
-  .excel-grid td { width: 40px; height: 34px; }
-  .col-headers span { width: 40px; }
+  .title-outline { font-size: 2.5em; }
+  .section { padding: 2rem 1rem; }
+  .excel-grid td { width: 45px; height: 36px; }
+  .col-headers span { width: 45px; }
   .formula-anatomy { gap: 0.3em; }
-  .part-label { font-size: 1.1em; }
+  .part-label { font-size: 1.2em; }
+  .excel-steps { padding: 1em 1.2em; }
 }
