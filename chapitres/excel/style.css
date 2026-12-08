@@ -1,0 +1,466 @@
+/* ═══════════════════════════════════════
+   KIT OUTILS — THÈME PASTEL UCL
+   ═══════════════════════════════════════ */
+
+:root {
+  --bg-start: #f3e8ff;
+  --bg-end: #e0f7fa;
+  --card-bg: #ffffff;
+  --text: #3a3a5c;
+  --accent-pink: #f8bbd0;
+  --accent-blue: #b3e5fc;
+  --accent-green: #c8e6c9;
+  --accent-purple: #d1c4e9;
+  --accent-orange: #ffe0b2;
+  --border: #e0d4f0;
+  --shadow: 0 8px 32px rgba(170, 150, 218, 0.18);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  color: var(--text);
+}
+
+/* ─── REVEAL OVERRIDES ─── */
+.reveal { font-size: 28px; }
+.reveal .slides section {
+  padding: 1.5rem 2rem;
+}
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  text-transform: none;
+  letter-spacing: -0.5px;
+}
+.reveal h1 { font-size: 3.2em; }
+.reveal h2 { font-size: 2em; color: #5c4a7a; }
+.reveal p { font-size: 0.85em; line-height: 1.6; }
+.reveal .slide-number { font-family: 'Nunito', sans-serif; }
+
+/* ─── SLIDE TITRE ─── */
+.slide-title { text-align: center; }
+.title-outline {
+  font-size: 4em !important;
+  color: transparent !important;
+  -webkit-text-stroke: 2.5px #5c4a7a;
+  text-shadow: 4px 4px 0 var(--accent-purple);
+  margin-bottom: 0.2em;
+}
+.subtitle {
+  font-size: 1.2em !important;
+  color: #7a6a9a;
+  margin-bottom: 1.5em;
+}
+.badges { display: flex; gap: 0.6em; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5em; }
+.badge {
+  padding: 0.3em 0.8em;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.75em;
+  color: #3a3a5c;
+}
+.badge-pink { background: var(--accent-pink); }
+.badge-blue { background: var(--accent-blue); }
+.badge-green { background: var(--accent-green); }
+.badge-purple { background: var(--accent-purple); }
+.badge-orange { background: var(--accent-orange); }
+.hint { font-size: 0.65em !important; color: #9a8ab0; margin-top: 1.5em; }
+
+/* ─── SLIDE CONTENT ─── */
+.slide-content h2 { margin-bottom: 0.3em; }
+.slide-desc { font-size: 0.8em !important; color: #6a5a8a; margin-bottom: 1em; }
+
+/* ─── GRILLE EXCEL (SLIDE 2) ─── */
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+}
+.cell-ref-display {
+  font-size: 1.4em;
+  font-weight: 900;
+  color: #5c4a7a;
+  background: var(--accent-purple);
+  padding: 0.2em 0.8em;
+  border-radius: 8px;
+}
+.formula-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 0.3em 0.6em;
+  width: 90%;
+  max-width: 500px;
+}
+.formula-bar .fx { font-weight: 900; color: #9a8ab0; font-size: 0.9em; }
+.formula-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: 'Courier New', monospace;
+  font-size: 1em;
+  background: transparent;
+}
+.excel-grid {
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.excel-grid td {
+  width: 60px;
+  height: 42px;
+  border: 1px solid #e8e0f0;
+  text-align: center;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.excel-grid td:hover { background: #f8f4ff; }
+.excel-grid td.selected {
+  background: var(--accent-purple);
+  font-weight: 700;
+  outline: 3px solid #7c4dff;
+  outline-offset: -3px;
+}
+.excel-grid td.has-formula { background: #f0fff0; }
+.col-headers { display: flex; gap: 0; }
+.col-headers span {
+  width: 60px;
+  text-align: center;
+  font-weight: 700;
+  color: #9a8ab0;
+  font-size: 0.8em;
+}
+
+/* ─── ANATOMIE FORMULE (SLIDE 3) ─── */
+.formula-anatomy {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  justify-content: center;
+  margin: 1em 0;
+  flex-wrap: wrap;
+}
+.formula-part {
+  padding: 0.6em 1em;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  border: 3px solid transparent;
+}
+.formula-part:hover { transform: scale(1.08); }
+.formula-part.active { border-color: #5c4a7a; transform: scale(1.1); }
+.part-eq { background: var(--accent-green); }
+.part-fn { background: var(--accent-pink); }
+.part-range { background: var(--accent-blue); }
+.part-label { font-size: 1.5em; font-weight: 900; display: block; }
+.part-desc { font-size: 0.6em; color: #5a5a7a; }
+.anatomy-explanation {
+  text-align: center;
+  font-size: 0.8em;
+  padding: 0.5em 1em;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  min-height: 2em;
+  margin-bottom: 1em;
+}
+
+/* ─── SLIDER ─── */
+.slider-section {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1em 1.5em;
+  box-shadow: var(--shadow);
+  margin-top: 1em;
+  max-width: 550px;
+}
+.slider-section label { font-size: 0.85em; font-weight: 700; }
+.slider-section input[type="range"] {
+  width: 100%;
+  margin: 0.5em 0;
+  accent-color: #7c4dff;
+}
+.slider-result { font-size: 0.8em; margin-top: 0.5em; }
+.slider-result code {
+  background: var(--accent-purple);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+/* ─── TABLEAU TRI/FILTRE (SLIDE 4) ─── */
+.table-controls {
+  display: flex;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  margin-bottom: 1em;
+  justify-content: center;
+}
+.btn {
+  padding: 0.4em 0.9em;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.75em;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text);
+}
+.btn:hover { border-color: #7c4dff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(124,77,255,0.15); }
+.btn.active { background: var(--accent-purple); border-color: #7c4dff; }
+.btn-sort { background: var(--accent-blue); }
+.btn-filter { background: var(--accent-orange); }
+.btn-reset { background: #f5f5f5; }
+.btn-chart { background: var(--accent-green); }
+.btn-check { background: var(--accent-green); font-size: 0.85em; }
+.btn-solution { background: var(--accent-purple); font-size: 0.85em; }
+.btn-apply { background: var(--accent-blue); }
+
+.data-table {
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  width: 90%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.data-table th {
+  background: var(--accent-purple);
+  padding: 0.5em 0.8em;
+  font-size: 0.8em;
+  border-radius: 8px 8px 0 0;
+}
+.data-table th:first-child { border-radius: 8px 0 0 0; }
+.data-table th:last-child { border-radius: 0 8px 0 0; }
+.data-table tbody tr {
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.data-table tbody tr td {
+  background: #fff;
+  padding: 0.4em 0.8em;
+  font-size: 0.8em;
+  text-align: center;
+  border-top: 1px solid #f0e8f8;
+  border-bottom: 1px solid #f0e8f8;
+}
+.data-table tbody tr td:first-child { border-radius: 8px 0 0 8px; border-left: 1px solid #f0e8f8; }
+.data-table tbody tr td:last-child { border-radius: 0 8px 8px 0; border-right: 1px solid #f0e8f8; }
+.data-table tbody tr.filtered-out {
+  opacity: 0;
+  transform: translateX(100px);
+  pointer-events: none;
+}
+
+/* ─── GRAPHIQUE (SLIDE 5) ─── */
+.chart-controls { display: flex; gap: 0.5em; justify-content: center; margin-bottom: 1em; }
+.chart-area {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1em;
+  box-shadow: var(--shadow);
+  max-width: 550px;
+  margin: 0 auto;
+}
+.chart-data-edit {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1em;
+  font-size: 0.75em;
+}
+.chart-data-edit select, .chart-data-edit input {
+  padding: 0.3em 0.5em;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* ─── MISSION (SLIDE 6) ─── */
+.mission-table {
+  border-collapse: collapse;
+  width: 80%;
+  max-width: 450px;
+  margin: 0 auto 1em;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.mission-table th {
+  background: var(--accent-green);
+  padding: 0.5em 0.8em;
+  font-size: 0.8em;
+  text-align: left;
+}
+.mission-table td {
+  padding: 0.4em 0.8em;
+  font-size: 0.8em;
+  border-bottom: 1px solid #f0f0f0;
+}
+.mission-table .result-row td { background: #f8fff8; }
+.mission-input {
+  width: 100%;
+  padding: 0.3em 0.5em;
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  transition: border-color 0.2s;
+}
+.mission-input:focus { border-color: #7c4dff; outline: none; }
+.mission-input.correct { border-color: #4caf50; background: #e8f5e9; }
+.mission-input.wrong { border-color: #ef5350; background: #ffebee; }
+.mission-actions { display: flex; gap: 0.8em; justify-content: center; margin: 1em 0; }
+.mission-feedback { text-align: center; font-size: 0.85em; font-weight: 700; min-height: 1.5em; }
+.mission-feedback.success { color: #2e7d32; }
+.mission-feedback.error { color: #c62828; }
+
+/* ─── SOLUTION PANEL ─── */
+.solution-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.3s;
+  background: #f8f4ff;
+  border-radius: 10px;
+  padding: 0 1em;
+  margin-top: 0.5em;
+  font-size: 0.8em;
+}
+.solution-panel.open {
+  max-height: 200px;
+  padding: 1em;
+}
+.solution-panel code {
+  background: var(--accent-purple);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+/* ─── EXERCICE (SLIDE 7) ─── */
+.exercise-box {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.2em 1.5em;
+  box-shadow: var(--shadow);
+  font-size: 0.8em;
+  max-width: 600px;
+}
+.exercise-box ol { margin: 1em 0 0 1.5em; }
+.exercise-box li { margin-bottom: 0.5em; }
+.exercise-table {
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  width: 100%;
+}
+.exercise-table th { background: var(--accent-blue); padding: 0.3em 0.6em; font-size: 0.9em; }
+.exercise-table td { padding: 0.3em 0.6em; text-align: center; border-bottom: 1px solid #f0f0f0; }
+
+/* ─── QUIZ (SLIDE 8) ─── */
+.quiz-container { max-width: 600px; }
+.quiz-question {
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.8em 1.2em;
+  margin-bottom: 0.8em;
+  box-shadow: 0 4px 16px rgba(170,150,218,0.1);
+  font-size: 0.78em;
+}
+.quiz-question p { font-weight: 700; margin-bottom: 0.5em; }
+.quiz-options { display: flex; flex-direction: column; gap: 0.3em; }
+.quiz-opt {
+  padding: 0.4em 0.8em;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.95em;
+}
+.quiz-opt:hover { border-color: #7c4dff; background: #f8f4ff; }
+.quiz-opt.correct { border-color: #4caf50; background: #e8f5e9; }
+.quiz-opt.wrong { border-color: #ef5350; background: #ffebee; }
+.quiz-opt.disabled { pointer-events: none; opacity: 0.7; }
+.quiz-result {
+  text-align: center;
+  font-size: 1em;
+  font-weight: 900;
+  margin-top: 1em;
+  padding: 0.8em;
+  border-radius: 12px;
+  display: none;
+}
+.quiz-result.show { display: block; }
+.quiz-result.perfect { background: var(--accent-green); }
+.quiz-result.good { background: var(--accent-blue); }
+.quiz-result.try { background: var(--accent-orange); }
+
+/* ═══════════════════════════════════════
+   AQUARIUM (POISSONS + BULLES)
+   ═══════════════════════════════════════ */
+.aquarium {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+.fish {
+  position: absolute;
+  font-size: 2em;
+  animation: swim 12s linear infinite;
+  bottom: 30px;
+}
+.fish-1 { left: -50px; animation-duration: 14s; }
+.fish-2 { left: -50px; animation-duration: 18s; animation-delay: 4s; bottom: 60px; font-size: 1.5em; }
+.fish-3 { left: -50px; animation-duration: 22s; animation-delay: 8s; bottom: 15px; font-size: 1.8em; }
+
+@keyframes swim {
+  0%   { left: -60px; transform: scaleX(1); }
+  49%  { transform: scaleX(1); }
+  50%  { transform: scaleX(-1); }
+  99%  { transform: scaleX(-1); }
+  100% { left: calc(100% + 60px); transform: scaleX(1); }
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  animation: rise 6s linear infinite;
+  bottom: -20px;
+}
+.b1 { left: 20%; width: 8px; height: 8px; animation-delay: 0s; }
+.b2 { left: 45%; width: 12px; height: 12px; animation-delay: 2s; }
+.b3 { left: 70%; width: 6px; height: 6px; animation-delay: 4s; }
+.b4 { left: 85%; width: 10px; height: 10px; animation-delay: 1s; }
+
+@keyframes rise {
+  0%   { bottom: -20px; opacity: 0.7; }
+  100% { bottom: 120px; opacity: 0; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .reveal { font-size: 20px; }
+  .excel-grid td { width: 40px; height: 34px; }
+  .col-headers span { width: 40px; }
+  .formula-anatomy { gap: 0.3em; }
+  .part-label { font-size: 1.1em; }
+}
