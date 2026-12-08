@@ -4,17 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Excel — Kit Outils UCLouvain</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="reveal">
-<div class="slides">
 
-<!-- ═══════════════ SLIDE 1 : TITRE ═══════════════ -->
-<section class="slide-title">
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero">
   <h1 class="title-outline">📊 Excel</h1>
   <p class="subtitle">De zéro à graphiste — en 20 minutes</p>
   <div class="badges">
@@ -24,44 +20,49 @@
     <span class="badge badge-purple">=TRIER()</span>
     <span class="badge badge-orange">📈 Graphe</span>
   </div>
-  <p class="hint">→ Flèches du clavier ou clic pour avancer</p>
-</section>
+  <div class="scroll-hint">▼ Défiler pour commencer</div>
+</header>
 
-<!-- ═══════════════ SLIDE 2 : LA CELLULE ═══════════════ -->
-<section class="slide-content">
-  <h2>Une cellule, c'est quoi ?</h2>
-  <p class="slide-desc">Chaque case a un <strong>nom</strong> (lettre + chiffre). Clique sur une cellule, tape une valeur ou une formule.</p>
+<!-- ═══════════════ SECTION 1 : LA CELLULE ═══════════════ -->
+<section class="section" id="sec-cells">
+  <h2>1. Une cellule, c'est quoi ?</h2>
+  <p class="section-desc">Chaque case a un <strong>nom</strong> (lettre + chiffre). Clique sur une cellule, tape une valeur ou une formule dans la barre en haut.</p>
+
   <div class="grid-container">
-    <div class="cell-ref-display" id="cellRef">A1</div>
     <div class="formula-bar">
       <span class="fx">fx</span>
       <input type="text" id="formulaInput" placeholder="Tape ici (ex: 42 ou =B1+1)">
+      <span class="cell-ref-display" id="cellRef">A1</span>
     </div>
     <table class="excel-grid" id="excelGrid"></table>
     <div class="col-headers" id="colHeaders"></div>
   </div>
-  <div class="hint">💡 Tape <code>=B1+C1</code> pour additionner deux cellules</div>
+
+  <div class="tip-box">
+    <strong>💡 Astuce :</strong> Tape <code>=B1+C1</code> dans une cellule pour additionner deux autres cellules. Le résultat se calcule automatiquement.
+  </div>
 </section>
 
-<!-- ═══════════════ SLIDE 3 : LES FORMULES ═══════════════ -->
-<section class="slide-content">
-  <h2>Anatomie d'une formule</h2>
-  <p class="slide-desc">Clique sur chaque partie pour comprendre son rôle.</p>
+<!-- ═══════════════ SECTION 2 : LES FORMULES ═══════════════ -->
+<section class="section" id="sec-formulas">
+  <h2>2. Anatomie d'une formule</h2>
+  <p class="section-desc">Clique sur chaque partie pour comprendre son rôle.</p>
+
   <div class="formula-anatomy">
-    <div class="formula-part part-eq" data-explain="Le signe = dit à Excel : « ce qui suit est un calcul, pas du texte »">
+    <div class="formula-part part-eq" data-explain="Le signe = dit à Excel : « ce qui suit est un calcul, pas du texte ». Sans lui, Excel affiche la formule telle quelle.">
       <span class="part-label">=</span>
       <span class="part-desc">Déclenche le calcul</span>
     </div>
-    <div class="formula-part part-fn" data-explain="SOMME est la fonction. Elle dit : « additionne tout ce qui est dans la plage »">
+    <div class="formula-part part-fn" data-explain="SOMME est la fonction (le VERBE). Elle dit : « additionne tout ce qui est dans la plage ». Il existe des centaines : MOYENNE, MAX, MIN, NB, NB.SI…">
       <span class="part-label">SOMME</span>
       <span class="part-desc">La fonction (le VERBE)</span>
     </div>
-    <div class="formula-part part-range" data-explain="(B1:B5) est la plage : de la cellule B1 à la cellule B5, tout est inclus">
+    <div class="formula-part part-range" data-explain="(B1:B5) est la plage (les DONNÉES). Le deux-points signifie « de B1 à B5, tout est inclus ». Tu peux aussi lister : (B1; B3; B5)">
       <span class="part-label">(B1:B5)</span>
       <span class="part-desc">La plage (les DONNÉES)</span>
     </div>
   </div>
-  <div class="anatomy-explanation" id="anatomyExplain">👆 Clique sur une partie</div>
+  <div class="anatomy-explanation" id="anatomyExplain">👆 Clique sur une partie pour voir son rôle</div>
 
   <div class="slider-section">
     <label>Nombre de cellules à additionner : <strong id="sliderVal">5</strong></label>
@@ -70,17 +71,28 @@
       Formule : <code>=SOMME(B1:B5)</code> → Résultat : <strong>150</strong>
     </div>
   </div>
+
+  <div class="excel-steps">
+    <h3>📋 Comment le faire dans Excel</h3>
+    <ol>
+      <li>Clique sur la cellule où tu veux le résultat (ex : <strong>B6</strong>)</li>
+      <li>Tape <code>=SOMME(B1:B5)</code> dans la barre de formule (au-dessus de la grille)</li>
+      <li>Appuie sur <strong>Entrée</strong> → le résultat apparaît dans B6</li>
+      <li>💡 Astuce : sélectionne B1:B5, puis clique sur le bouton <strong>Σ</strong> (AutoSomme) en haut → Excel écrit la formule pour toi</li>
+    </ol>
+  </div>
 </section>
 
-<!-- ═══════════════ SLIDE 4 : TRIER & FILTRER ═══════════════ -->
-<section class="slide-content">
-  <h2>Trier et filtrer</h2>
-  <p class="slide-desc">Clique sur les boutons. Regarde les lignes <em>bouger</em>.</p>
+<!-- ═══════════════ SECTION 3 : TRIER & FILTRER ═══════════════ -->
+<section class="section" id="sec-sort">
+  <h2>3. Trier et filtrer</h2>
+  <p class="section-desc">Clique sur les boutons. Regarde les lignes <em>bouger</em>.</p>
+
   <div class="table-controls">
     <button class="btn btn-sort" data-col="name">🔤 Trier par nom</button>
     <button class="btn btn-sort" data-col="age">🔢 Trier par âge</button>
     <button class="btn btn-sort" data-col="grade">📊 Trier par note</button>
-    <button class="btn btn-filter" id="btnFilter">🔍 Filtrer : note > 12</button>
+    <button class="btn btn-filter" id="btnFilter">🔍 Filtrer : note &gt; 12</button>
     <button class="btn btn-reset" id="btnReset">↺ Réinitialiser</button>
   </div>
   <table class="data-table" id="dataTable">
@@ -89,32 +101,76 @@
     </thead>
     <tbody id="dataBody"></tbody>
   </table>
+
+  <div class="excel-steps">
+    <h3>📋 Comment le faire dans Excel</h3>
+    <ol>
+      <li><strong>Trier :</strong> Clique n'importe où dans le tableau → onglet <strong>Données</strong> → bouton <strong>Trier</strong> → choisis la colonne et l'ordre (A→Z ou 1→9)</li>
+      <li><strong>Trier rapide :</strong> Clique sur l'en-tête de la colonne → petit triangle ▽ → « Trier du plus petit au plus grand »</li>
+      <li><strong>Filtrer :</strong> Onglet <strong>Données</strong> → bouton <strong>Filtrer</strong> (icône entonnoir) → des triangles ▽ apparaissent sur chaque en-tête</li>
+      <li><strong>Filtrer une valeur :</strong> Clique sur le ▽ de la colonne « Note » → décoche tout → coche uniquement 13, 14, 15, 16, 18</li>
+      <li><strong>Filtrer par condition :</strong> ▽ → « Filtres numériques » → « Supérieur à » → tape 12</li>
+      <li>💡 Astuce : <strong>Ctrl+T</strong> transforme ta sélection en « Tableau » (bandeaux colorés + filtres auto)</li>
+    </ol>
+  </div>
 </section>
 
-<!-- ═══════════════ SLIDE 5 : LE GRAPHIQUE ═══════════════ -->
-<section class="slide-content">
-  <h2>Le graphique vivant</h2>
-  <p class="slide-desc">Choisis un type. Change une valeur. Le graphe <em>réagit</em>.</p>
+<!-- ═══════════════ SECTION 4 : LES GRAPHIQUES ═══════════════ -->
+<section class="section" id="sec-chart">
+  <h2>4. Le graphique vivant</h2>
+  <p class="section-desc">Choisis un type. Change une valeur. Le graphe <em>réagit</em>.</p>
+
   <div class="chart-controls">
     <button class="btn btn-chart active" data-type="bar">📊 Barres</button>
     <button class="btn btn-chart" data-type="line">📈 Courbe</button>
     <button class="btn btn-chart" data-type="pie">🥧 Camembert</button>
   </div>
   <div class="chart-area">
-    <canvas id="myChart" width="500" height="350"></canvas>
+    <canvas id="myChart" width="550" height="350"></canvas>
   </div>
   <div class="chart-data-edit">
     <label>Modifier une valeur : </label>
     <select id="chartCellSelect"></select>
-    <input type="number" id="chartCellVal" min="0" max="100" value="0">
+    <input type="number" id="chartCellVal" min="0" max="100" value="30">
     <button class="btn btn-apply" id="btnApplyChart">Appliquer</button>
+  </div>
+
+  <div class="excel-steps">
+    <h3>📋 Comment créer ce graphique dans Excel</h3>
+    <ol>
+      <li><strong>Prépare tes données :</strong>
+        <div class="mini-table">
+          <table>
+            <tr><th>A</th><th>B</th></tr>
+            <tr><td>Janvier</td><td>30</td></tr>
+            <tr><td>Février</td><td>45</td></tr>
+            <tr><td>Mars</td><td>60</td></tr>
+            <tr><td>Avril</td><td>40</td></tr>
+            <tr><td>Mai</td><td>70</td></tr>
+          </table>
+        </div>
+      </li>
+      <li><strong>Sélectionne</strong> la plage A1:B6 (les libellés + les valeurs)</li>
+      <li>Onglet <strong>Insertion</strong> → groupe « Graphiques » → clique sur <strong>Histogramme</strong> (barres) → premier modèle</li>
+      <li>Le graphe apparaît ! Clique dessus pour le sélectionner (poignées vertes)</li>
+      <li><strong>Changer de type :</strong> Clique droit sur le graphe → <strong>Changer le type de graphique</strong> → choisis « Courbe » ou « Secteurs » (camembert)</li>
+      <li><strong>Titre :</strong> Clique sur le titre du graphe → tape ton titre. Ou : bouton « + » à droite du graphe → coche « Titre d'axe X » et « Titre d'axe Y »</li>
+      <li><strong>Couleurs :</strong> Clique sur les barres → onglet <strong>Mise en forme</strong> → Remplissage → choisis ta couleur</li>
+      <li><strong>Modifier une valeur :</strong> Change le 30 en A2 → le graphe se met à jour <strong>automatiquement</strong> (c'est lié aux cellules !)</li>
+      <li>💡 Astuce : <strong>Insertion → Graphiques → Graphique recommandé</strong> → Excel te propose le type le plus adapté à tes données</li>
+    </ol>
+  </div>
+
+  <div class="tip-box">
+    <strong>🔑 Le principe clé :</strong> Un graphique Excel est un <em>miroir</em> des cellules. Tu changes une valeur dans le tableau → le graphe bouge. Tu supprimes une ligne → la barre disparaît. C'est pour ça qu'on dit « le graphe est lié aux données ».
   </div>
 </section>
 
-<!-- ═══════════════ SLIDE 6 : MISSION BUDGET ═══════════════ -->
-<section class="slide-content">
-  <h2>🎯 Mission : le budget du club</h2>
-  <p class="slide-desc">Le club a 4 dépenses. Écris les 3 formules dans les cellules vides.</p>
+<!-- ═══════════════ SECTION 5 : MISSION BUDGET ═══════════════ -->
+<section class="section" id="sec-mission">
+  <h2>5. 🎯 Mission : le budget du club</h2>
+  <p class="section-desc">Le club a 4 dépenses. Écris les 3 formules dans les cellules vides.</p>
+
   <table class="mission-table">
     <thead><tr><th>Dépense</th><th>Montant</th></tr></thead>
     <tbody>
@@ -127,6 +183,7 @@
       <tr class="result-row"><td><strong>MAX</strong></td><td><input class="mission-input" id="mMax" placeholder="=MAX(...)"></td></tr>
     </tbody>
   </table>
+
   <div class="mission-actions">
     <button class="btn btn-check" id="btnCheckMission">✓ J'ai fini — Vérifier</button>
     <button class="btn btn-solution" id="btnShowSolution">👁 Voir la solution</button>
@@ -137,11 +194,23 @@
     <p>✅ <code>=MOYENNE(B1:B4)</code> → 70</p>
     <p>✅ <code>=MAX(B1:B4)</code> → 120</p>
   </div>
+
+  <div class="excel-steps">
+    <h3>📋 Dans Excel réel</h3>
+    <ol>
+      <li>Les 4 montants sont en <strong>B1:B4</strong></li>
+      <li>En <strong>B5</strong> (TOTAL) : tape <code>=SOMME(B1:B4)</code> → Entrée → 280</li>
+      <li>En <strong>B6</strong> (MOYENNE) : tape <code>=MOYENNE(B1:B4)</code> → Entrée → 70</li>
+      <li>En <strong>B7</strong> (MAX) : tape <code>=MAX(B1:B4)</code> → Entrée → 120</li>
+      <li>💡 Si tu changes « Snacks » de 45 à 50, les 3 résultats se recalculent tout seuls</li>
+    </ol>
+  </div>
 </section>
 
-<!-- ═══════════════ SLIDE 7 : EXERCICE ═══════════════ -->
-<section class="slide-content">
-  <h2>✏️ Exercice : notes de l'UE</h2>
+<!-- ═══════════════ SECTION 6 : EXERCICE ═══════════════ -->
+<section class="section" id="sec-exo">
+  <h2>6. ✏️ Exercice : notes de l'UE</h2>
+
   <div class="exercise-box">
     <p><strong>Énoncé :</strong> Voici les notes de 6 étudiants en Statistiques :</p>
     <table class="exercise-table">
@@ -156,42 +225,45 @@
       </tbody>
     </table>
     <ol>
-      <li>Quelle formule calcule la <strong>moyenne générale</strong> (pondérée : TP1×0.3 + TP2×0.3 + Examen×0.4) ?</li>
-      <li>Quel est le <strong>meilleur étudiant</strong> ? Quelle formule le trouve ?</li>
-      <li>Combien d'étudiants ont une moyenne <strong>&gt; 12</strong> ?</li>
+      <li>Quelle formule calcule la <strong>moyenne pondérée</strong> (TP1×0.3 + TP2×0.3 + Examen×0.4) pour Anna ?</li>
+      <li>Quelle formule trouve le <strong>meilleur étudiant</strong> ?</li>
+      <li>Combien d'étudiants ont une moyenne pondérée <strong>&gt; 12</strong> ?</li>
     </ol>
   </div>
+
   <button class="btn btn-solution" id="btnExoSolution">👁 Voir la solution</button>
   <div class="solution-panel" id="exoSolutionPanel">
-    <p><strong>1.</strong> <code>=B2*0.3 + C2*0.3 + D2*0.4</code> (à recopier pour chaque ligne)</p>
-    <p><strong>2.</strong> <code>=MAX(E2:E7)</code> → 16 (Mia). Ou <code>=INDEX(A2:A7;MATCH(MAX(E2:E7);E2:E7;0))</code></p>
-    <p><strong>3.</strong> <code>=NB.SI(E2:E7;">12")</code> → 3 (Anna, Mia, Léa)</p>
+    <p><strong>1.</strong> En E2 (ligne Anna) : <code>=B2*0.3 + C2*0.3 + D2*0.4</code> → 13.8. Recopie vers le bas (poignée en bas à droite de la cellule).</p>
+    <p><strong>2.</strong> <code>=INDEX(A2:A7; MATCH(MAX(E2:E7); E2:E7; 0))</code> → « Mia ». Ou plus simple : trie par E (moyenne) en décroissant.</p>
+    <p><strong>3.</strong> <code>=NB.SI(E2:E7;">12")</code> → 3 (Anna 13.8, Mia 15.8, Léa 14.6)</p>
+  </div>
+
+  <div class="excel-steps">
+    <h3>📋 Dans Excel réel</h3>
+    <ol>
+      <li>Crée une colonne <strong>E</strong> « Moyenne pondérée »</li>
+      <li>En E2 : <code>=B2*0.3 + C2*0.3 + D2*0.4</code></li>
+      <li><strong>Recopie :</strong> clique sur E2 → passe la souris en bas à droite de la cellule → elle devient une <strong>croix noire +</strong> → clique-glisse jusqu'à E7</li>
+      <li>Pour le meilleur : <code>=INDEX(A2:A7; MATCH(MAX(E2:E7); E2:E7; 0))</code></li>
+      <li>Pour le compte : <code>=NB.SI(E2:E7;">12")</code></li>
+    </ol>
   </div>
 </section>
 
-<!-- ═══════════════ SLIDE 8 : MINI-TEST ═══════════════ -->
-<section class="slide-content">
-  <h2>🧪 Mini-test</h2>
-  <p class="slide-desc">5 questions. Réponse immédiate. Pas de note, juste pour toi.</p>
+<!-- ═══════════════ SECTION 7 : MINI-TEST ═══════════════ -->
+<section class="section" id="sec-quiz">
+  <h2>7. 🧪 Mini-test</h2>
+  <p class="section-desc">5 questions. Réponse immédiate. Pas de note, juste pour toi.</p>
   <div class="quiz-container" id="quizContainer"></div>
   <div class="quiz-result" id="quizResult"></div>
 </section>
 
-</div>
-</div>
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain — Optionnel, auto-évalué, ~20 min</p>
+  <a href="../index.html">← Retour au menu</a>
+</footer>
 
-<!-- Aquarium -->
-<div class="aquarium">
-  <div class="fish fish-1">🐟</div>
-  <div class="fish fish-2">🐠</div>
-  <div class="fish fish-3">🐟</div>
-  <div class="bubble b1"></div>
-  <div class="bubble b2"></div>
-  <div class="bubble b3"></div>
-  <div class="bubble b4"></div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="app.js"></script>
 </body>
