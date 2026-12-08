@@ -1,25 +1,7 @@
-/* ═══════════════════════════════════════
-   KIT OUTILS — EXCEL INTERACTIF
-   ═══════════════════════════════════════ */
-
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ─── INITIALISER REVEAL ───
-  Reveal.initialize({
-    hash: true,
-    slideNumber: 'c/t',
-    transition: 'slide',
-    transitionSpeed: 'slow',
-    width: 1100,
-    height: 700,
-    margin: 0.08,
-    controls: true,
-    progress: true,
-    keyboard: true
-  });
-
   // ═══════════════════════════════════════
-  // SLIDE 2 : GRILLE EXCEL INTERACTIVE
+  // SECTION 1 : GRILLE EXCEL INTERACTIVE
   // ═══════════════════════════════════════
   const COLS = 5, ROWS = 5;
   const colLetters = ['A', 'B', 'C', 'D', 'E'];
@@ -29,14 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const colHeaders = document.getElementById('colHeaders');
   let selectedCell = null;
 
-  // Headers colonnes
   colLetters.forEach(c => {
     const s = document.createElement('span');
     s.textContent = c;
     colHeaders.appendChild(s);
   });
 
-  // Créer la grille
   for (let r = 1; r <= ROWS; r++) {
     const tr = document.createElement('tr');
     for (let c = 0; c < COLS; c++) {
@@ -76,14 +56,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function evaluateFormula(formula) {
     try {
-      // Remplacer les références de cellules par leurs valeurs
-      const expr = formula.slice(1).replace(/[A-E](\d)/g, (match) => {
-        const cell = document.querySelector(`.excel-grid td[data-name="${match}"]`);
-        const v = cell ? parseFloat(cell.dataset.value) || 0 : 0;
-        return v;
-      });
-      // Supporter les fonctions simples
-      const clean = expr.replace(/SOMME$(\w+)(\d):(\w+)(\d)$/gi, (m, c1, r1, c2, r2) => {
+      let expr = formula.slice(1);
+      // Remplacer SOMME(B1:B5)
+      expr = expr.replace(/SOMME$(\w+)(\d+):(\w+)(\d+)$/gi, (m, c1, r1, c2, r2) => {
         let sum = 0;
         for (let r = parseInt(r1); r <= parseInt(r2); r++) {
           const cell = document.querySelector(`.excel-grid td[data-name="${c1}${r}"]`);
@@ -91,15 +66,38 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         return sum;
       });
-      const result = Function('"use strict"; return (' + clean + ')')();
-      return typeof result === 'number' ? result : 'Erreur';
+      // Remplacer MOYENNE(B1:B5)
+      expr = expr.replace(/MOYENNE$(\w+)(\d+):(\w+)(\d+)$/gi, (m, c1, r1, c2, r2) => {
+        let sum = 0, count = 0;
+        for (let r = parseInt(r1); r <= parseInt(r2); r++) {
+          const cell = document.querySelector(`.excel-grid td[data-name="${c1}${r}"]`);
+          if (cell && cell.dataset.value) { sum += parseFloat(cell.dataset.value) || 0; count++; }
+        }
+        return count ? sum / count : 0;
+      });
+      // Remplacer MAX(B1:B5)
+      expr = expr.replace(/MAX$(\w+)(\d+):(\w+)(\d+)$/gi, (m, c1, r1, c2, r2) => {
+        let max = -Infinity;
+        for (let r = parseInt(r1); r <= parseInt(r2); r++) {
+          const cell = document.querySelector(`.excel-grid td[data-name="${c1}${r}"]`);
+          if (cell) { const v = parseFloat(cell.dataset.value); if (!isNaN(v)) max = Math.max(max, v); }
+        }
+        return max === -Infinity ? 0 : max;
+      });
+      // Remplacer les références simples A1, B2, etc.
+      expr = expr.replace(/[A-E](\d)/g, (match) => {
+        const cell = document.querySelector(`.excel-grid td[data-name="${match}"]`);
+        return cell ? (parseFloat(cell.dataset.value) || 0) : 0;
+      });
+      const result = Function('"use strict"; return (' + expr + ')')();
+      return typeof result === 'number' ? (Number.isInteger(result) ? result : result.toFixed(2)) : 'Erreur';
     } catch {
       return 'Erreur';
     }
   }
 
   // ═══════════════════════════════════════
-  // SLIDE 3 : ANATOMIE + SLIDER
+  // SECTION 2 : ANATOMIE + SLIDER
   // ═══════════════════════════════════════
   document.querySelectorAll('.formula-part').forEach(part => {
     part.addEventListener('click', () => {
@@ -116,12 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
   slider.addEventListener('input', () => {
     const n = parseInt(slider.value);
     sliderVal.textContent = n;
-    const sum = n * 30; // valeurs fictives 30 chacune
+    const sum = n * 30;
     sliderResult.innerHTML = `Formule : <code>=SOMME(B1:B${n})</code> → Résultat : <strong>${sum}</strong>`;
   });
 
   // ═══════════════════════════════════════
-  // SLIDE 4 : TRIER & FILTRER
+  // SECTION 3 : TRIER & FILTRER
   // ═══════════════════════════════════════
   const students = [
     { name: 'Lucas', age: 21, grade: 12 },
@@ -166,11 +164,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const rows = dataBody.querySelectorAll('tr');
     rows.forEach((tr, i) => {
       const grade = currentData[i] ? currentData[i].grade : 0;
-      if (grade <= 12) {
-        tr.classList.add('filtered-out');
-      } else {
-        tr.classList.remove('filtered-out');
-      }
+      if (grade <= 12) tr.classList.add('filtered-out');
+      else tr.classList.remove('filtered-out');
     });
   });
 
@@ -180,14 +175,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ═══════════════════════════════════════
-  // SLIDE 5 : GRAPHIQUE CHART.JS
+  // SECTION 4 : GRAPHIQUE CHART.JS
   // ═══════════════════════════════════════
   const chartLabels = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai'];
   let chartValues = [30, 45, 60, 40, 70];
   let chartType = 'bar';
   let myChart = null;
 
-  // Populate select
   const cellSelect = document.getElementById('chartCellSelect');
   chartLabels.forEach((label, i) => {
     const opt = document.createElement('option');
@@ -224,7 +218,8 @@ document.addEventListener('DOMContentLoaded', () => {
           legend: { display: chartType === 'pie' }
         },
         scales: chartType === 'pie' ? {} : {
-          y: { beginAtZero: true, max: 100 }
+          y: { beginAtZero: true, max: 100, title: { display: true, text: 'Valeur' } },
+          x: { title: { display: true, text: 'Mois' } }
         }
       }
     });
@@ -251,32 +246,26 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ═══════════════════════════════════════
-  // SLIDE 6 : MISSION BUDGET
+  // SECTION 5 : MISSION BUDGET
   // ═══════════════════════════════════════
-  const correctAnswers = {
-    mTotal: ['=somme(b1:b4)', '=somme(b1:b4)', 280],
-    mMean: ['=moyenne(b1:b4)', '=moyenne(b1:b4)', 70],
-    mMax: ['=max(b1:b4)', '=max(b1:b4)', 120]
-  };
-
   document.getElementById('btnCheckMission').addEventListener('click', () => {
     const feedback = document.getElementById('missionFeedback');
     let allCorrect = true;
 
-    ['mTotal', 'mMean', 'mMax'].forEach(id => {
+    const checks = [
+      { id: 'mTotal', valid: ['=somme(b1:b4)', 280] },
+      { id: 'mMean', valid: ['=moyenne(b1:b4)', 70] },
+      { id: 'mMax', valid: ['=max(b1:b4)', 120] }
+    ];
+
+    checks.forEach(({ id, valid }) => {
       const input = document.getElementById(id);
       const val = input.value.trim().toLowerCase();
       const numVal = parseFloat(val);
-      const correct = correctAnswers[id];
-
-      const isCorrect = correct.includes(val) || correct.includes(numVal);
+      const isCorrect = valid.includes(val) || valid.includes(numVal);
       input.classList.remove('correct', 'wrong');
-      if (isCorrect) {
-        input.classList.add('correct');
-      } else {
-        input.classList.add('wrong');
-        allCorrect = false;
-      }
+      if (isCorrect) input.classList.add('correct');
+      else { input.classList.add('wrong'); allCorrect = false; }
     });
 
     if (allCorrect) {
@@ -289,20 +278,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('btnShowSolution').addEventListener('click', () => {
-    const panel = document.getElementById('solutionPanel');
-    panel.classList.toggle('open');
+    document.getElementById('solutionPanel').classList.toggle('open');
   });
 
   // ═══════════════════════════════════════
-  // SLIDE 7 : EXERCICE
+  // SECTION 6 : EXERCICE
   // ═══════════════════════════════════════
   document.getElementById('btnExoSolution').addEventListener('click', () => {
-    const panel = document.getElementById('exoSolutionPanel');
-    panel.classList.toggle('open');
+    document.getElementById('exoSolutionPanel').classList.toggle('open');
   });
 
   // ═══════════════════════════════════════
-  // SLIDE 8 : QUIZ
+  // SECTION 7 : QUIZ
   // ═══════════════════════════════════════
   const quizData = [
     {
@@ -311,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
       correct: 0
     },
     {
-      q: 'Que se passe-t-il si tu tapes "Bonjour" dans une cellule sans le signe = ?',
+      q: 'Que se passe-t-il si tu tapes « Bonjour » dans une cellule sans le signe = ?',
       opts: ['Erreur', 'Ceci est une formule', 'Ceci est du texte', 'La cellule devient grise'],
       correct: 2
     },
@@ -321,20 +308,19 @@ document.addEventListener('DOMContentLoaded', () => {
       correct: 2
     },
     {
-      q: 'La référence "B3" désigne...',
+      q: 'La référence « B3 » désigne…',
       opts: ['Ligne 3, colonne B', 'Colonne B, ligne 3', 'La 3e cellule de la ligne B', 'Une formule'],
       correct: 1
     },
     {
-      q: '=MOYENNE(C1:C5) calcule...',
-      opts: ['La somme de C1 à C5', 'La moyenne de C1 à C5', 'Le maximum de C1 à C5', 'Le nombre de cellules'],
+      q: 'Dans Excel, pour recopier une formule vers le bas, tu utilises…',
+      opts: ['Ctrl+C puis Ctrl+V', 'La poignée en bas à droite de la cellule', 'Le bouton Annuler', 'Aucune de ces réponses'],
       correct: 1
     }
   ];
 
   const quizContainer = document.getElementById('quizContainer');
-  let score = 0;
-  let answered = 0;
+  let score = 0, answered = 0;
 
   quizData.forEach((item, qi) => {
     const div = document.createElement('div');
@@ -350,13 +336,8 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         if (btn.classList.contains('disabled')) return;
         optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
-        if (oi === item.correct) {
-          btn.classList.add('correct');
-          score++;
-        } else {
-          btn.classList.add('wrong');
-          optsDiv.children[item.correct].classList.add('correct');
-        }
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
         answered++;
         if (answered === quizData.length) showQuizResult();
       });
@@ -371,15 +352,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const result = document.getElementById('quizResult');
     result.classList.add('show');
     if (score === 5) {
-      result.textContent = `🏅 5/5 — Parfait ! Badge Excel Expert débloqué !`;
+      result.textContent = '🏅 5/5 — Parfait ! Badge Excel Expert débloqué !';
       result.className = 'quiz-result show perfect';
     } else if (score >= 3) {
-      result.textContent = `👍 ${score}/5 — Bien joué ! Revoyez les slides pour les erreurs.`;
+      result.textContent = `👍 ${score}/5 — Bien joué ! Revoyez les sections pour les erreurs.`;
       result.className = 'quiz-result show good';
     } else {
-      result.textContent = `📖 ${score}/5 — Pas grave, relisez les slides et réessayez !`;
+      result.textContent = `📖 ${score}/5 — Pas grave, relisez les sections et réessayez !`;
       result.className = 'quiz-result show try';
     }
   }
 
-}); // fin DOMContentLoaded
+});
