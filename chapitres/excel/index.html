@@ -3,593 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapitre 1 — Excel Interactif</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/handsontable@14.1.2/dist/handsontable.full.min.css">
-<script src="https://cdn.jsdelivr.net/npm/handsontable@14.1.2/dist/handsontable.full.min.js"></script>
-<style>
-:root {
-  --bg: #fdf6f9;
-  --card: #ffffff;
-  --accent: #a8d8ea;
-  --accent2: #aa96da;
-  --accent3: #fcbad3;
-  --text: #4a4a6a;
-  --success: #7dcea0;
-  --error: #f1948a;
-  --border: #e8d5e0;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* === AQUARIUM BACKGROUND === */
-.aquarium {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  height: 120px;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-.fish {
-  position: absolute;
-  font-size: 2rem;
-  animation: swim 12s linear infinite;
-  opacity: 0.6;
-}
-.fish:nth-child(1) { bottom: 60px; animation-delay: 0s; animation-duration: 14s; }
-.fish:nth-child(2) { bottom: 30px; animation-delay: 4s; animation-duration: 10s; font-size: 1.5rem; }
-.fish:nth-child(3) { bottom: 80px; animation-delay: 7s; animation-duration: 16s; font-size: 2.5rem; }
-.fish:nth-child(4) { bottom: 20px; animation-delay: 2s; animation-duration: 11s; font-size: 1.2rem; }
-.bubble {
-  position: absolute;
-  width: 8px; height: 8px;
-  background: rgba(168, 216, 234, 0.4);
-  border-radius: 50%;
-  animation: rise 4s ease-in infinite;
-}
-.bubble:nth-child(5) { left: 10%; animation-delay: 0s; }
-.bubble:nth-child(6) { left: 30%; animation-delay: 1.5s; }
-.bubble:nth-child(7) { left: 55%; animation-delay: 3s; }
-.bubble:nth-child(8) { left: 75%; animation-delay: 0.8s; }
-.bubble:nth-child(9) { left: 90%; animation-delay: 2.2s; }
-
-@keyframes swim {
-  0%   { left: -60px; transform: scaleX(1); }
-  49%  { transform: scaleX(1); }
-  50%  { transform: scaleX(-1); }
-  100% { left: calc(100% + 60px); transform: scaleX(-1); }
-}
-@keyframes rise {
-  0%   { bottom: 0; opacity: 0.7; }
-  100% { bottom: 120px; opacity: 0; }
-}
-
-/* === LAYOUT === */
-.container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 8rem;
-  position: relative;
-  z-index: 1;
-}
-header {
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-header h1 {
-  font-size: 2.2rem;
-  background: linear-gradient(135deg, var(--accent2), var(--accent3));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 0.5rem;
-}
-header p { color: #888; font-size: 1.1rem; }
-
-/* === MISSION CARDS === */
-.mission {
-  background: var(--card);
-  border: 2px solid var(--border);
-  border-radius: 16px;
-  padding: 1.8rem;
-  margin-bottom: 1.5rem;
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-.mission.completed {
-  border-color: var(--success);
-  box-shadow: 0 4px 20px rgba(125, 206, 160, 0.2);
-}
-.mission h2 {
-  font-size: 1.3rem;
-  margin-bottom: 0.8rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.mission h2 .num {
-  background: var(--accent);
-  color: #fff;
-  width: 32px; height: 32px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.9rem;
-  flex-shrink: 0;
-}
-.mission .theory {
-  background: #f8f4ff;
-  border-left: 4px solid var(--accent2);
-  padding: 1rem 1.2rem;
-  border-radius: 0 8px 8px 0;
-  margin-bottom: 1.2rem;
-  font-size: 0.95rem;
-}
-.mission .theory strong { color: var(--accent2); }
-.mission .practice {
-  margin-bottom: 1rem;
-}
-.mission .practice label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  font-size: 0.95rem;
-}
-.mission .hot {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  margin-bottom: 1rem;
-}
-.mission input[type="text"], .mission input[type="number"] {
-  width: 100%;
-  padding: 0.7rem 1rem;
-  border: 2px solid var(--border);
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border-color 0.3s;
-}
-.mission input:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-.mission .btn {
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  color: #fff;
-  border: none;
-  padding: 0.7rem 1.5rem;
-  border-radius: 8px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.mission .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(170, 150, 218, 0.3);
-}
-.feedback {
-  margin-top: 0.8rem;
-  padding: 0.8rem 1rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  display: none;
-}
-.feedback.success { display: block; background: #eafaf1; color: #27ae60; border: 1px solid var(--success); }
-.feedback.error { display: block; background: #fdedec; color: #e74c3c; border: 1px solid var(--error); }
-
-/* === BADGE === */
-.badge-section {
-  text-align: center;
-  padding: 2rem;
-  background: linear-gradient(135deg, #fff5f9, #f0e6ff);
-  border-radius: 16px;
-  margin-top: 2rem;
-}
-.badge {
-  font-size: 4rem;
-  margin-bottom: 0.5rem;
-  opacity: 0.3;
-  transition: opacity 0.5s, transform 0.5s;
-}
-.badge.earned { opacity: 1; transform: scale(1.1); }
-.badge-section h3 { font-size: 1.2rem; margin-top: 0.5rem; }
-
-/* === QUIZ === */
-.quiz-option {
-  display: block;
-  padding: 0.7rem 1rem;
-  margin: 0.4rem 0;
-  border: 2px solid var(--border);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-size: 0.95rem;
-}
-.quiz-option:hover { border-color: var(--accent); background: #f0f8ff; }
-.quiz-option.correct { border-color: var(--success); background: #eafaf1; }
-.quiz-option.wrong { border-color: var(--error); background: #fdedec; }
-.quiz-option { pointer-events: none; }
-
-/* === PROGRESS === */
-.progress-bar {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-  background: var(--border);
-  z-index: 100;
-}
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
-  width: 0%;
-  transition: width 0.5s ease;
-}
-
-/* === CHART AREA === */
-.chart-area {
-  min-height: 200px;
-  background: #fafafa;
-  border: 1px dashed var(--border);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #aaa;
-  margin-top: 0.8rem;
-}
-.chart-area canvas { max-width: 100%; }
-</style>
+<title>Excel — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
-<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<!-- ═══════════════ SLIDE 1 : TITRE ═══════════════ -->
+<section class="slide-title">
+  <h1 class="title-outline">📊 Excel</h1>
+  <p class="subtitle">De zéro à graphiste — en 20 minutes</p>
+  <div class="badges">
+    <span class="badge badge-pink">=SOMME()</span>
+    <span class="badge badge-blue">=MOYENNE()</span>
+    <span class="badge badge-green">=MAX()</span>
+    <span class="badge badge-purple">=TRIER()</span>
+    <span class="badge badge-orange">📈 Graphe</span>
+  </div>
+  <p class="hint">→ Flèches du clavier ou clic pour avancer</p>
+</section>
+
+<!-- ═══════════════ SLIDE 2 : LA CELLULE ═══════════════ -->
+<section class="slide-content">
+  <h2>Une cellule, c'est quoi ?</h2>
+  <p class="slide-desc">Chaque case a un <strong>nom</strong> (lettre + chiffre). Clique sur une cellule, tape une valeur ou une formule.</p>
+  <div class="grid-container">
+    <div class="cell-ref-display" id="cellRef">A1</div>
+    <div class="formula-bar">
+      <span class="fx">fx</span>
+      <input type="text" id="formulaInput" placeholder="Tape ici (ex: 42 ou =B1+1)">
+    </div>
+    <table class="excel-grid" id="excelGrid"></table>
+    <div class="col-headers" id="colHeaders"></div>
+  </div>
+  <div class="hint">💡 Tape <code>=B1+C1</code> pour additionner deux cellules</div>
+</section>
+
+<!-- ═══════════════ SLIDE 3 : LES FORMULES ═══════════════ -->
+<section class="slide-content">
+  <h2>Anatomie d'une formule</h2>
+  <p class="slide-desc">Clique sur chaque partie pour comprendre son rôle.</p>
+  <div class="formula-anatomy">
+    <div class="formula-part part-eq" data-explain="Le signe = dit à Excel : « ce qui suit est un calcul, pas du texte »">
+      <span class="part-label">=</span>
+      <span class="part-desc">Déclenche le calcul</span>
+    </div>
+    <div class="formula-part part-fn" data-explain="SOMME est la fonction. Elle dit : « additionne tout ce qui est dans la plage »">
+      <span class="part-label">SOMME</span>
+      <span class="part-desc">La fonction (le VERBE)</span>
+    </div>
+    <div class="formula-part part-range" data-explain="(B1:B5) est la plage : de la cellule B1 à la cellule B5, tout est inclus">
+      <span class="part-label">(B1:B5)</span>
+      <span class="part-desc">La plage (les DONNÉES)</span>
+    </div>
+  </div>
+  <div class="anatomy-explanation" id="anatomyExplain">👆 Clique sur une partie</div>
+
+  <div class="slider-section">
+    <label>Nombre de cellules à additionner : <strong id="sliderVal">5</strong></label>
+    <input type="range" id="rangeSlider" min="2" max="15" value="5">
+    <div class="slider-result" id="sliderResult">
+      Formule : <code>=SOMME(B1:B5)</code> → Résultat : <strong>150</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SLIDE 4 : TRIER & FILTRER ═══════════════ -->
+<section class="slide-content">
+  <h2>Trier et filtrer</h2>
+  <p class="slide-desc">Clique sur les boutons. Regarde les lignes <em>bouger</em>.</p>
+  <div class="table-controls">
+    <button class="btn btn-sort" data-col="name">🔤 Trier par nom</button>
+    <button class="btn btn-sort" data-col="age">🔢 Trier par âge</button>
+    <button class="btn btn-sort" data-col="grade">📊 Trier par note</button>
+    <button class="btn btn-filter" id="btnFilter">🔍 Filtrer : note > 12</button>
+    <button class="btn btn-reset" id="btnReset">↺ Réinitialiser</button>
+  </div>
+  <table class="data-table" id="dataTable">
+    <thead>
+      <tr><th>Nom</th><th>Âge</th><th>Note</th></tr>
+    </thead>
+    <tbody id="dataBody"></tbody>
+  </table>
+</section>
+
+<!-- ═══════════════ SLIDE 5 : LE GRAPHIQUE ═══════════════ -->
+<section class="slide-content">
+  <h2>Le graphique vivant</h2>
+  <p class="slide-desc">Choisis un type. Change une valeur. Le graphe <em>réagit</em>.</p>
+  <div class="chart-controls">
+    <button class="btn btn-chart active" data-type="bar">📊 Barres</button>
+    <button class="btn btn-chart" data-type="line">📈 Courbe</button>
+    <button class="btn btn-chart" data-type="pie">🥧 Camembert</button>
+  </div>
+  <div class="chart-area">
+    <canvas id="myChart" width="500" height="350"></canvas>
+  </div>
+  <div class="chart-data-edit">
+    <label>Modifier une valeur : </label>
+    <select id="chartCellSelect"></select>
+    <input type="number" id="chartCellVal" min="0" max="100" value="0">
+    <button class="btn btn-apply" id="btnApplyChart">Appliquer</button>
+  </div>
+</section>
+
+<!-- ═══════════════ SLIDE 6 : MISSION BUDGET ═══════════════ -->
+<section class="slide-content">
+  <h2>🎯 Mission : le budget du club</h2>
+  <p class="slide-desc">Le club a 4 dépenses. Écris les 3 formules dans les cellules vides.</p>
+  <table class="mission-table">
+    <thead><tr><th>Dépense</th><th>Montant</th></tr></thead>
+    <tbody>
+      <tr><td>Location salle</td><td>120</td></tr>
+      <tr><td>Snacks</td><td>45</td></tr>
+      <tr><td>Transport</td><td>30</td></tr>
+      <tr><td>Matériel</td><td>85</td></tr>
+      <tr class="result-row"><td><strong>TOTAL</strong></td><td><input class="mission-input" id="mTotal" placeholder="=SOMME(...)"></td></tr>
+      <tr class="result-row"><td><strong>MOYENNE</strong></td><td><input class="mission-input" id="mMean" placeholder="=MOYENNE(...)"></td></tr>
+      <tr class="result-row"><td><strong>MAX</strong></td><td><input class="mission-input" id="mMax" placeholder="=MAX(...)"></td></tr>
+    </tbody>
+  </table>
+  <div class="mission-actions">
+    <button class="btn btn-check" id="btnCheckMission">✓ J'ai fini — Vérifier</button>
+    <button class="btn btn-solution" id="btnShowSolution">👁 Voir la solution</button>
+  </div>
+  <div class="mission-feedback" id="missionFeedback"></div>
+  <div class="solution-panel" id="solutionPanel">
+    <p>✅ <code>=SOMME(B1:B4)</code> → 280</p>
+    <p>✅ <code>=MOYENNE(B1:B4)</code> → 70</p>
+    <p>✅ <code>=MAX(B1:B4)</code> → 120</p>
+  </div>
+</section>
+
+<!-- ═══════════════ SLIDE 7 : EXERCICE ═══════════════ -->
+<section class="slide-content">
+  <h2>✏️ Exercice : notes de l'UE</h2>
+  <div class="exercise-box">
+    <p><strong>Énoncé :</strong> Voici les notes de 6 étudiants en Statistiques :</p>
+    <table class="exercise-table">
+      <thead><tr><th>Étudiant</th><th>TP1</th><th>TP2</th><th>Examen</th></tr></thead>
+      <tbody>
+        <tr><td>Anna</td><td>14</td><td>12</td><td>15</td></tr>
+        <tr><td>Lucas</td><td>8</td><td>11</td><td>9</td></tr>
+        <tr><td>Mia</td><td>16</td><td>18</td><td>14</td></tr>
+        <tr><td>Noah</td><td>10</td><td>9</td><td>12</td></tr>
+        <tr><td>Léa</td><td>13</td><td>15</td><td>16</td></tr>
+        <tr><td>Hugo</td><td>7</td><td>8</td><td>10</td></tr>
+      </tbody>
+    </table>
+    <ol>
+      <li>Quelle formule calcule la <strong>moyenne générale</strong> (pondérée : TP1×0.3 + TP2×0.3 + Examen×0.4) ?</li>
+      <li>Quel est le <strong>meilleur étudiant</strong> ? Quelle formule le trouve ?</li>
+      <li>Combien d'étudiants ont une moyenne <strong>&gt; 12</strong> ?</li>
+    </ol>
+  </div>
+  <button class="btn btn-solution" id="btnExoSolution">👁 Voir la solution</button>
+  <div class="solution-panel" id="exoSolutionPanel">
+    <p><strong>1.</strong> <code>=B2*0.3 + C2*0.3 + D2*0.4</code> (à recopier pour chaque ligne)</p>
+    <p><strong>2.</strong> <code>=MAX(E2:E7)</code> → 16 (Mia). Ou <code>=INDEX(A2:A7;MATCH(MAX(E2:E7);E2:E7;0))</code></p>
+    <p><strong>3.</strong> <code>=NB.SI(E2:E7;">12")</code> → 3 (Anna, Mia, Léa)</p>
+  </div>
+</section>
+
+<!-- ═══════════════ SLIDE 8 : MINI-TEST ═══════════════ -->
+<section class="slide-content">
+  <h2>🧪 Mini-test</h2>
+  <p class="slide-desc">5 questions. Réponse immédiate. Pas de note, juste pour toi.</p>
+  <div class="quiz-container" id="quizContainer"></div>
+  <div class="quiz-result" id="quizResult"></div>
+</section>
+
+</div>
+</div>
 
 <!-- Aquarium -->
 <div class="aquarium">
-  <div class="fish">🐟</div>
-  <div class="fish">🐠</div>
-  <div class="fish">🐡</div>
-  <div class="fish">🦐</div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
+  <div class="fish fish-1">🐟</div>
+  <div class="fish fish-2">🐠</div>
+  <div class="fish fish-3">🐟</div>
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
 </div>
 
-<div class="container">
-  <header>
-    <h1>📊 Excel — De zéro à graphiste</h1>
-    <p>4 missions · 5 mini-questions · 1 badge · ~25 min</p>
-  </header>
-
-  <!-- MISSION 1 -->
-  <div class="mission" id="m1">
-    <h2><span class="num">1</span> Créer un tableau</h2>
-    <div class="theory">
-      <strong>Théorie :</strong> Un fichier Excel est une <strong>grille</strong> de <strong>lignes</strong> (numérotées 1, 2, 3…) et de <strong>colonnes</strong> (littérales A, B, C…). L'intersection d'une ligne et d'une colonne est une <strong>cellule</strong>, identifiée par une adresse : <code>B3</code> = colonne B, ligne 3.
-    </div>
-    <div class="practice">
-      <label>🎯 Mission : Remplis la grille ci-dessous avec les données de 3 étudiants (nom, note math, note physique). Clique sur une cellule pour éditer.</label>
-      <div class="hot" id="grid1"></div>
-      <button class="btn" onclick="checkMission1()">Valider la mission</button>
-      <div class="feedback" id="fb1"></div>
-    </div>
-  </div>
-
-  <!-- MISSION 2 -->
-  <div class="mission" id="m2">
-    <h2><span class="num">2</span> Les formules</h2>
-    <div class="theory">
-      <strong>Théorie :</strong> Une formule commence toujours par <code>=</code>. Elle référence des cellules pour calculer un résultat. Exemples :
-      <ul style="margin-top:0.5rem; padding-left:1.2rem;">
-        <li><code>=A1+B1</code> → addition de deux cellules</li>
-        <li><code>=SOMME(A1:A10)</code> → somme de la plage A1 à A10</li>
-        <li><code>=MOYENNE(B1:B5)</code> → moyenne de la plage B1 à B5</li>
-      </ul>
-    </div>
-    <div class="practice">
-      <label>🎯 Mission : Calcule la <strong>moyenne</strong> des 3 notes math (colonne B, lignes 2 à 4). Tape la formule dans la cellule C4.</label>
-      <div class="hot" id="grid2"></div>
-      <button class="btn" onclick="checkMission2()">Valider la mission</button>
-      <div class="feedback" id="fb2"></div>
-    </div>
-  </div>
-
-  <!-- MISSION 3 -->
-  <div class="mission" id="m3">
-    <h2><span class="num">3</span> Trier et filtrer</h2>
-    <div class="theory">
-      <strong>Théorie :</strong> Trier range les lignes par ordre croissant ou décroissant selon une colonne. Filtrer n'affiche que les lignes qui répondent à une condition (ex : note ≥ 10).
-    </div>
-    <div class="practice">
-      <label>🎯 Défi : Le tableau ci-dessous est mélangé. Clique sur l'en-tête « Note » pour trier par ordre <strong>décroissant</strong> (meilleure note en premier).</label>
-      <div class="hot" id="grid3"></div>
-      <button class="btn" onclick="checkMission3()">Valider la mission</button>
-      <div class="feedback" id="fb3"></div>
-    </div>
-  </div>
-
-  <!-- MISSION 4 -->
-  <div class="mission" id="m4">
-    <h2><span class="num">4</span> Le graphique</h2>
-    <div class="theory">
-      <strong>Théorie :</strong> Le bon graphe dépend de la question :
-      <ul style="margin-top:0.5rem; padding-left:1.2rem;">
-        <li><strong>Barres</strong> → comparer des valeurs entre catégories</li>
-        <li><strong>Courbe</strong> → montrer une évolution dans le temps</li>
-        <li><strong>Camembert</strong> → montrer une part du tout</li>
-      </ul>
-    </div>
-    <div class="practice">
-      <label>🎯 Mission : À partir des notes ci-dessous, quel type de graphe choisir pour <strong>comparer les notes de chaque étudiant</strong> ?</label>
-      <div class="hot" id="grid4"></div>
-      <div style="margin-top:0.8rem;">
-        <span class="quiz-option" onclick="checkMission4('barres')">📊 Graphe en barres</span>
-        <span class="quiz-option" onclick="checkMission4('courbe')">📈 Graphe en courbe</span>
-        <span class="quiz-option" onclick="checkMission4('camembert')">🥧 Graphe en camembert</span>
-      </div>
-      <div class="chart-area" id="chart4">Choisis le bon type de graphe ↑</div>
-      <div class="feedback" id="fb4"></div>
-    </div>
-  </div>
-
-  <!-- MINI-TEST -->
-  <div class="mission" id="quiz">
-    <h2><span class="num">✓</span> Mini-test (5 questions)</h2>
-    <div id="quiz-container"></div>
-    <button class="btn" style="margin-top:1rem;" onclick="checkQuiz()">Valider le test</button>
-    <div class="feedback" id="fbQuiz"></div>
-  </div>
-
-  <!-- BADGE -->
-  <div class="badge-section">
-    <div class="badge" id="badge">🏅</div>
-    <h3 id="badgeText">Badge « Excel Explorer » — à débloquer</h3>
-  </div>
-</div>
-
-<script>
-// === PROGRESS ===
-let completed = { m1: false, m2: false, m3: false, m4: false, quiz: false };
-function updateProgress() {
-  const total = Object.values(completed).filter(Boolean).length;
-  document.getElementById('progress').style.width = (total / 5 * 100) + '%';
-  if (total === 5) {
-    document.getElementById('badge').classList.add('earned');
-    document.getElementById('badgeText').textContent = '🎉 Badge « Excel Explorer » débloqué !';
-  }
-}
-
-// === MISSION 1 ===
-const hot1 = new Handsontable(document.getElementById('grid1'), {
-  data: [['Nom', 'Note Math', 'Note Physique'], ['', '', ''], ['', '', ''], ['', '', '']],
-  colHeaders: ['A', 'B', 'C'],
-  rowHeaders: true,
-  contextMenu: false,
-  colWidths: [150, 120, 130],
-  licenseKey: 'non-commercial-and-evaluation'
-});
-
-function checkMission1() {
-  const data = hot1.getData();
-  const rows = data.slice(1); // skip header
-  const filled = rows.filter(r => r[0] && r[1] !== '' && r[2] !== '');
-  const fb = document.getElementById('fb1');
-  if (filled.length >= 3) {
-    fb.className = 'feedback success';
-    fb.textContent = '✅ Bravo ! 3 étudiants enregistrés. La grille est ton terrain de jeu.';
-    completed.m1 = true;
-    document.getElementById('m1').classList.add('completed');
-  } else {
-    fb.className = 'feedback error';
-    fb.textContent = `❌ Il te faut 3 lignes complètes (nom + 2 notes). Actuellement : ${filled.length}.`;
-  }
-  updateProgress();
-}
-
-// === MISSION 2 ===
-const hot2 = new Handsontable(document.getElementById('grid2'), {
-  data: [
-    ['Étudiant', 'Note Math', 'Moyenne'],
-    ['Alice', 12, ''],
-    ['Bob', 8, ''],
-    ['Chloé', 15, '']
-  ],
-  colHeaders: ['A', 'B', 'C'],
-  rowHeaders: true,
-  contextMenu: false,
-  colWidths: [120, 110, 130],
-  licenseKey: 'non-commercial-and-evaluation'
-});
-
-function checkMission2() {
-  const data = hot2.getData();
-  const cellC4 = data[3][2]; // ligne 4, col C (0-indexed: row 3, col 2)
-  const fb = document.getElementById('fb2');
-  const valid = typeof cellC4 === 'string' && (
-    cellC4.includes('MOYENNE') || cellC4.includes('AVERAGE') ||
-    cellC4.includes('B2:B4') || cellC4.includes('B2:B4')
-  );
-  if (valid) {
-    fb.className = 'feedback success';
-    fb.textContent = '✅ Correct ! =MOYENNE(B2:B4) donne 11.67. Les formules sont le cœur d\'Excel.';
-    completed.m2 = true;
-    document.getElementById('m2').classList.add('completed');
-  } else {
-    fb.className = 'feedback error';
-    fb.textContent = `❌ La cellule C4 doit contenir une formule avec =MOYENNE(B2:B4). Actuellement : « ${cellC4 || 'vide'} »`;
-  }
-  updateProgress();
-}
-
-// === MISSION 3 ===
-const hot3 = new Handsontable(document.getElementById('grid3'), {
-  data: [
-    ['Nom', 'Note'],
-    ['Lucas', 7],
-    ['Emma', 16],
-    ['Noah', 11],
-    ['Léa', 14],
-    ['Hugo', 9]
-  ],
-  colHeaders: ['A', 'B'],
-  rowHeaders: true,
-  contextMenu: false,
-  colWidths: [150, 100],
-  licenseKey: 'non-commercial-and-evaluation'
-});
-
-function checkMission3() {
-  const data = hot3.getData();
-  const notes = data.slice(1).map(r => r[1]);
-  const sorted = [...notes].sort((a, b) => b - a);
-  const fb = document.getElementById('fb3');
-  if (JSON.stringify(notes) === JSON.stringify(sorted)) {
-    fb.className = 'feedback success';
-    fb.textContent = '✅ Parfait ! Tri décroissant réussi. Emma (16) est en tête.';
-    completed.m3 = true;
-    document.getElementById('m3').classList.add('completed');
-  } else {
-    fb.className = 'feedback error';
-    fb.textContent = '❌ Le tri n\'est pas correct. Astuce : clique sur l\'en-tête « Note » (colonne B) pour activer le tri.';
-  }
-  updateProgress();
-}
-
-// === MISSION 4 ===
-const hot4 = new Handsontable(document.getElementById('grid4'), {
-  data: [
-    ['Étudiant', 'Note'],
-    ['Alice', 12],
-    ['Bob', 8],
-    ['Chloé', 15]
-  ],
-  colHeaders: ['A', 'B'],
-  rowHeaders: true,
-  contextMenu: false,
-  colWidths: [120, 100],
-  licenseKey: 'non-commercial-and-evaluation'
-});
-
-function checkMission4(choice) {
-  const fb = document.getElementById('fb4');
-  const options = document.querySelectorAll('#m4 .quiz-option');
-  options.forEach(o => o.className = 'quiz-option');
-  
-  if (choice === 'barres') {
-    fb.className = 'feedback success';
-    fb.textContent = '✅ Exact ! Les barres comparent des valeurs entre catégories. C\'est le cas ici : 3 étudiants, 1 note chacun.';
-    completed.m4 = true;
-    document.getElementById('m4').classList.add('completed');
-    options[0].classList.add('correct');
-    drawChart();
-  } else {
-    fb.className = 'feedback error';
-    fb.textContent = '❌ Pas tout à fait. Une courbe sert pour une évolution dans le temps, un camembert pour une part du tout. Ici on COMPARE des étudiants.';
-    options[choice === 'courbe' ? 1 : 2].classList.add('wrong');
-  }
-  updateProgress();
-}
-
-function drawChart() {
-  const area = document.getElementById('chart4');
-  area.innerHTML = '';
-  const canvas = document.createElement('canvas');
-  canvas.width = 400; canvas.height = 200;
-  const ctx = canvas.getContext('2d');
-  
-  const data = [12, 8, 15];
-  const labels = ['Alice', 'Bob', 'Chloé'];
-  const colors = ['#a8d8ea', '#aa96da', '#fcbad3'];
-  const maxVal = 20;
-  const barW = 60, gap = 40, startX = 50, baseY = 170;
-  
-  // Axes
-  ctx.strokeStyle = '#ccc';
-  ctx.beginPath(); ctx.moveTo(30, 20); ctx.lineTo(30, baseY); ctx.lineTo(380, baseY); ctx.stroke();
-  
-  data.forEach((v, i) => {
-    const h = (v / maxVal) * 140;
-    const x = startX + i * (barW + gap);
-    ctx.fillStyle = colors[i];
-    ctx.beginPath();
-    ctx.roundRect(x, baseY - h, barW, h, [6, 6, 0, 0]);
-    ctx.fill();
-    ctx.fillStyle = '#4a4a6a';
-    ctx.font = '13px Segoe UI';
-    ctx.textAlign = 'center';
-    ctx.fillText(labels[i], x + barW/2, baseY + 18);
-    ctx.fillText(v, x + barW/2, baseY - h - 8);
-  });
-  
-  area.appendChild(canvas);
-}
-
-// === QUIZ ===
-const quizData = [
-  { q: 'Quelle adresse désigne la colonne B, ligne 3 ?', opts: ['B3', '3B', 'C3', 'B2'], ans: 0 },
-  { q: 'Quelle formule calcule la somme de A1 à A10 ?', opts: ['=SOMME(A1:A10)', '=ADD(A1,A10)', '=TOTAL(A1-A10)', '=SOMME(A1-A10)'], ans: 0 },
-  { q: 'Un graphe en camembert est idéal pour…', opts: ['Comparer 5 valeurs', 'Montrer une part du tout', 'Afficher une évolution mensuelle', 'Croiser 2 variables'], ans: 1 },
-  { q: 'En Excel, une formule commence toujours par…', opts: ['#', '$', '=', '%'], ans: 2 },
-  { q: 'Trier en ordre décroissant signifie…', opts: ['De A à Z', 'De 1 à 100', 'De la plus grande à la plus petite', 'Aléatoire'], ans: 2 }
-];
-
-const quizContainer = document.getElementById('quiz-container');
-quizData.forEach((item, i) => {
-  const div = document.createElement('div');
-  div.style.marginBottom = '1.2rem';
-  div.innerHTML = `<p style="font-weight:600; margin-bottom:0.4rem;">${i+1}. ${item.q}</p>`;
-  item.opts.forEach((opt, j) => {
-    const span = document.createElement('span');
-    span.className = 'quiz-option';
-    span.textContent = opt;
-    span.dataset.q = i;
-    span.dataset.o = j;
-    span.style.pointerEvents = 'auto';
-    span.onclick = () => selectQuiz(i, j, span);
-    div.appendChild(span);
-  });
-  quizContainer.appendChild(div);
-});
-
-let quizAnswers = {};
-function selectQuiz(q, o, el) {
-  quizAnswers[q] = o;
-  document.querySelectorAll(`.quiz-option[data-q="${q}"]`).forEach(s => s.classList.remove('correct','wrong'));
-  el.classList.add('correct');
-}
-
-function checkQuiz() {
-  let score = 0;
-  quizData.forEach((item, i) => {
-    if (quizAnswers[i] === item.ans) score++;
-    else {
-      const wrong = document.querySelector(`.quiz-option[data-q="${i}"][data-o="${quizAnswers[i]}"]`);
-      if (wrong) { wrong.classList.remove('correct'); wrong.classList.add('wrong'); }
-      const right = document.querySelector(`.quiz-option[data-q="${i}"][data-o="${item.ans}"]`);
-      if (right) right.classList.add('correct');
-    }
-  });
-  const fb = document.getElementById('fbQuiz');
-  if (score >= 4) {
-    fb.className = 'feedback success';
-    fb.textContent = `✅ ${score}/5 — Excellent ! Tu maîtrises les bases d'Excel.`;
-    completed.quiz = true;
-    document.getElementById('quiz').classList.add('completed');
-  } else {
-    fb.className = 'feedback error';
-    fb.textContent = `❌ ${score}/5 — Relis les missions et réessaie. Les bonnes réponses sont en vert.`;
-  }
-  updateProgress();
-}
-
-updateProgress();
-</script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
