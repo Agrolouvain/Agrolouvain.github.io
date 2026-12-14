@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEC-HMS — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-hechms">
+
+<header class="hero">
+  <h1 class="title-outline">💧 HEC-HMS</h1>
+  <p class="subtitle">Modélisation hydrologique : transformer une pluie en débit de rivière</p>
+  <div class="badges">
+    <span class="badge badge-blue">Basin Model</span>
+    <span class="badge badge-green">Meteorologic Model</span>
+    <span class="badge badge-orange">SCS Curve Number</span>
+    <span class="badge badge-purple">Hydrogramme Q(t)</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="hms-lvl1">🟢 Niveau 1 : Les 3 briques d'un projet</button>
+  <button class="tab-btn" data-tab="hms-lvl2">🟡 Niveau 2 : Simulateur Pluie → Ruissellement</button>
+  <button class="tab-btn" data-tab="hms-quiz">🎯 Mini-test</button>
+</nav>
+
+<main class="tab-panel active" id="hms-lvl1">
+  <section class="section">
+    <h2>1. L'architecture d'une simulation HEC-HMS</h2>
+    <p class="section-desc">Pour lancer un calcul dans HEC-HMS, tu dois toujours assembler <strong>3 composants</strong> :</p>
+
+    <div class="cursor-cards">
+      <div class="cursor-card active" data-hms="basin">
+        <div class="cursor-icon">⛰️</div>
+        <strong>1. Basin Model</strong>
+        <span>Le terrain (Sous-bassins, rivières)</span>
+      </div>
+      <div class="cursor-card" data-hms="meteo">
+        <div class="cursor-icon">🌧️</div>
+        <strong>2. Meteorologic Model</strong>
+        <span>La pluie (Hyétogramme)</span>
+      </div>
+      <div class="cursor-card" data-hms="ctrl">
+        <div class="cursor-icon">⏱️</div>
+        <strong>3. Control Specifications</strong>
+        <span>Dates de début/fin & pas de temps</span>
+      </div>
+    </div>
+    <div class="anatomy-explanation" id="hmsExplain">
+      <strong>⛰️ Basin Model (Modèle de bassin) :</strong> Représente physiquement le bassin versant avec des éléments reliés : <em>Subbasin</em> (sous-bassin), <em>Reach</em> (tronçon de rivière) et <em>Junction</em> (confluence).
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="hms-lvl2">
+  <section class="section">
+    <h2>1. L'effet de l'occupation du sol (SCS Curve Number)</h2>
+    <p class="section-desc">Plus le <strong>Curve Number (CN)</strong> est proche de 100, plus le sol est imperméable et plus le pic de crue est élevé !</p>
+
+    <div class="autofill-lab">
+      <label>Choisis l'occupation du sol du sous-bassin (Pluie totale = 50 mm) :</label>
+      <div class="table-controls">
+        <button class="btn btn-sort" data-cn="55">🌲 Forêt perméable (CN = 55)</button>
+        <button class="btn btn-filter" data-cn="75">🌾 Culture agricole (CN = 75)</button>
+        <button class="btn btn-reset" data-cn="92">🏙️ Zone urbaine / Parking (CN = 92)</button>
+      </div>
+      <div id="hmsSimOut" class="anatomy-explanation" style="margin-top:12px;">
+        Clique sur un type de sol pour estimer la lame ruisselée vs infiltrée !
+      </div>
+    </div>
+
+    <div class="excel-steps">
+      <h3>📋 Les 3 étapes dans chaque Subbasin</h3>
+      <ol>
+        <li><strong>Loss (Pertes / Infiltration) :</strong> Ce qui s'infiltre dans le sol et ne ruisselle pas (ex : méthode <em>SCS Curve Number</em>).</li>
+        <li><strong>Transform (Transformation) :</strong> Comment l'eau ruisselée met du temps à atteindre l'exutoire (ex : <em>SCS Unit Hydrograph</em> avec le <em>Lag Time</em>).</li>
+        <li><strong>Baseflow (Débit de base) :</strong> L'eau souterraine qui alimente la rivière même sans pluie.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="hms-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test HEC-HMS</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const hmsTexts = {
+    basin: '<strong>⛰️ Basin Model (Modèle de bassin) :</strong> Représente physiquement le bassin versant avec des éléments reliés : <em>Subbasin</em> (sous-bassin), <em>Reach</em> (tronçon de rivière) et <em>Junction</em> (confluence).',
+    meteo: '<strong>🌧️ Meteorologic Model :</strong> Définit les précipitations (hyétogramme observé ou pluie de projet) et l’évapotranspiration.',
+    ctrl: '<strong>⏱️ Control Specifications :</strong> Fixe la date/heure de début, de fin et le pas de temps de calcul (ex : 15 min) avant de lancer le <em>Compute Run</em>.'
+  };
+  document.querySelectorAll('.cursor-card').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.cursor-card').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      document.getElementById('hmsExplain').innerHTML = hmsTexts[c.dataset.hms];
+    });
+  });
+
+  document.querySelectorAll('[data-cn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cn = parseInt(btn.dataset.cn);
+      const S = (25400 / cn) - 254;
+      const Ia = 0.2 * S;
+      const P = 50;
+      const Q = P > Ia ? Math.pow(P - Ia, 2) / (P - Ia + S) : 0;
+      document.getElementById('hmsSimOut').innerHTML = `
+        <strong>CN = ${cn}</strong> → Sur 50 mm de pluie : <strong>${Q.toFixed(1)} mm ruissellent</strong> vers la rivière (et ${(P - Q).toFixed(1)} mm sont retenus/infiltrés).
+      `;
+    });
+  });
+
+  const quizData = [
+    { q: 'Quels sont les 3 composants nécessaires pour lancer une simulation dans HEC-HMS ?', opts: ['Basin Model, Meteorologic Model, Control Specifications', 'Word, Excel, PowerPoint', 'Raster, Vecteur, Buffer', 'CPU, RAM, GPU'], correct: 0 },
+    { q: 'Que se passe-t-il si le Curve Number (CN) d’un bassin augmente (urbanisation) ?', opts: ['Le ruissellement et le débit de pointe augmentent', 'Toute l’eau s’infiltre', 'Il pleut moins', 'Le bassin devient plus grand'], correct: 0 },
+    { q: 'Quel élément relie deux confluences et simule la propagation de l’onde de crue dans le cours d’eau ?', opts: ['Reach (Tronçon)', 'Sink', 'Source', 'Gage'], correct: 0 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 2 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
