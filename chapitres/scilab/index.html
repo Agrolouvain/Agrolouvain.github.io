@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scilab — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-scilab">
+
+<header class="hero">
+  <h1 class="title-outline">🧮 Scilab</h1>
+  <p class="subtitle">Le calcul matriciel et les équations différentielles en ingénierie</p>
+  <div class="badges">
+    <span class="badge badge-orange">A = [1 2; 3 4]</span>
+    <span class="badge badge-green">.* vs *</span>
+    <span class="badge badge-blue">linspace()</span>
+    <span class="badge badge-purple">plot(x, y)</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="sc-lvl1">🟢 Niveau 1 : Matrices & Opérateurs</button>
+  <button class="tab-btn" data-tab="sc-lvl2">🟡 Niveau 2 : SciNotes & Graphiques</button>
+  <button class="tab-btn" data-tab="sc-quiz">🎯 Mini-test</button>
+</nav>
+
+<main class="tab-panel active" id="sc-lvl1">
+  <section class="section">
+    <h2>1. Le piège n°1 : <code>*</code> vs <code>.*</code></h2>
+    <p class="section-desc">Dans Scilab, tout est une <strong>matrice</strong>. Teste la différence entre le produit matriciel et le produit élément par élément sur <code>A = [2, 3]</code> et <code>B = [4, 5]</code> :</p>
+
+    <div class="autofill-lab">
+      <div class="table-controls">
+        <button class="btn btn-filter" id="btnScElem">✅ <code>A .* B</code> (Élément par élément)</button>
+        <button class="btn btn-reset" id="btnScMat">⚠️ <code>A * B</code> (Produit matriciel)</button>
+        <button class="btn btn-sort" id="btnScSemi">🤫 Mettre un <code>;</code> en fin de ligne</button>
+      </div>
+      <div id="scOut" class="anatomy-explanation" style="font-family:monospace; margin-top:12px;">
+        Clique sur un bouton pour voir la réponse de la console Scilab !
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>📐 Créer une matrice rapidement :</strong><br>
+      • Espace ou virgule = colonne suivante : <code>v = [10 20 30]</code><br>
+      • Point-virgule <code>;</code> = ligne suivante : <code>M = [1 2; 3 4]</code><br>
+      • Générer 100 points entre 0 et 10 : <code>x = linspace(0, 10, 100);</code>
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="sc-lvl2">
+  <section class="section">
+    <h2>1. Ne code pas dans la console : utilise SciNotes !</h2>
+    <div class="excel-steps">
+      <h3>📋 Les bons réflexes Scilab</h3>
+      <ol>
+        <li><strong>Ouvrir l'éditeur (SciNotes) :</strong> Clique sur l'icône bloc-notes en haut à gauche pour sauvegarder ton script en <code>.sce</code>.</li>
+        <li><strong>Nettoyer avant chaque lancement :</strong> Commence toujours tes scripts par <code>clear; clc; clf;</code> (efface les vieilles variables, vide la console et efface les anciens graphiques).</li>
+        <li><strong>Tracer une courbe :</strong> <code>x = 0:0.1:10; y = sin(x); plot(x, y);</code></li>
+        <li><strong>Commentaires :</strong> Ils commencent par deux slashs <code>// Mon commentaire</code>.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="sc-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test Scilab</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initTabs();
+  document.getElementById('btnScElem').addEventListener('click', () => {
+    document.getElementById('scOut').innerHTML = 'ans = [8.  15.] → Le point devant * ou ^ (<code>.*</code>, <code>.^</code>) calcule case par case !';
+  });
+  document.getElementById('btnScMat').addEventListener('click', () => {
+    document.getElementById('scOut').innerHTML = '❌ Erreur : Multiplication incohérente ! Deux vecteurs lignes (1×2) et (1×2) ne peuvent pas faire de produit matriciel sans transposer (<code>A * B\'</code>).';
+  });
+  document.getElementById('btnScSemi').addEventListener('click', () => {
+    document.getElementById('scOut').innerHTML = '🤫 Le <code>;</code> à la fin d’une instruction empêche Scilab d’afficher les 10 000 valeurs dans la console (gain de temps énorme) !';
+  });
+
+  renderQuiz([
+    { q: 'Quel opérateur élève chaque élément d’un vecteur x au carré dans Scilab ?', opts: ['x^2', 'x.^2', 'sq(x)', 'x**2'], correct: 1 },
+    { q: 'Quel symbole permet de passer à la ligne suivante dans une matrice ?', opts: [',', ':', ';', '/'], correct: 2 },
+    { q: 'Que fait la commande "clear; clc; clf;" en début de script ?', opts: ['Ferme Scilab', 'Vide les variables, la console et la fenêtre graphique', 'Sauvegarde en PDF', 'Installe un module'], correct: 1 }
+  ]);
+});
+function initTabs() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+}
+function renderQuiz(quizData) {
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 2 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
