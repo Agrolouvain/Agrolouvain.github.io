@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaTeX — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-latex">
+
+<header class="hero">
+  <h1 class="title-outline">📐 LaTeX</h1>
+  <p class="subtitle">Écrire des rapports et des équations dignes d'un article scientifique</p>
+  <div class="badges">
+    <span class="badge badge-blue">\section{...}</span>
+    <span class="badge badge-green">$E = mc^2$</span>
+    <span class="badge badge-purple">\frac{a}{b}</span>
+    <span class="badge badge-orange">Overleaf</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="lx-lvl1">🟢 Niveau 1 : La philosophie & Maths</button>
+  <button class="tab-btn" data-tab="lx-lvl2">🟡 Niveau 2 : Structure d'un document</button>
+  <button class="tab-btn" data-tab="lx-quiz">🎯 Mini-test</button>
+</nav>
+
+<!-- ONGLET 1 -->
+<main class="tab-panel active" id="lx-lvl1">
+  <section class="section">
+    <h2>1. Tu écris le sens, LaTeX gère la beauté</h2>
+    <p class="section-desc">Contrairement à Word, tu écris du texte brut avec des balises <code>\commande</code>, puis tu cliques sur <strong>Compiler</strong> pour obtenir un PDF parfait. Teste les formules maths :</p>
+
+    <div class="autofill-lab">
+      <div class="table-controls">
+        <button class="btn btn-sort" data-lx="frac">Fraction : <code>\frac{a}{b}</code></button>
+        <button class="btn btn-sort" data-lx="pow">Puissance & Indice : <code>CO_2 + x^2</code></button>
+        <button class="btn btn-filter" data-lx="sum">Somme : <code>\sum_{i=1}^{n} x_i</code></button>
+        <button class="btn btn-chart" data-lx="greek">Lettres grecques : <code>\alpha, \mu, \Delta</code></button>
+      </div>
+      <div id="lxPreview" class="anatomy-explanation" style="font-size:1.3em; margin-top:12px;">
+        Clique sur un bouton pour voir le code LaTeX et son rendu PDF !
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>☁️ Où coder en LaTeX sans rien installer ?</strong><br>
+      Utilise <strong>Overleaf</strong> (gratuit dans ton navigateur, avec ton mail UCLouvain). Tu tapes le code à gauche et le PDF se met à jour à droite en temps réel !
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 2 -->
+<main class="tab-panel" id="lx-lvl2">
+  <section class="section">
+    <h2>1. Le squelette minimal d'un fichier <code>.tex</code></h2>
+    <pre style="background:#006d77; color:#fff; padding:16px; border-radius:14px; border:2.5px solid var(--ink); overflow-x:auto; font-size:0.9em;">
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\begin{document}
+
+\section{Introduction}
+Voici une équation dans le texte : $pH = -\log_{10}[H_3O^+]$.
+
+Et une équation centrée sur sa propre ligne :
+$$ \mu = \frac{1}{N} \sum_{i=1}^{N} x_i $$
+
+\end{document}</pre>
+  </section>
+</main>
+
+<!-- ONGLET 3 -->
+<main class="tab-panel" id="lx-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test LaTeX</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const lxSamples = {
+    frac: 'Code : <code>$\\frac{a}{b}$</code> &nbsp;→&nbsp; Rendu : <strong>a / b</strong> (barre horizontale nette)',
+    pow: 'Code : <code>$CO_2$ et $x^2$</code> &nbsp;→&nbsp; Rendu : <strong>CO₂ et x²</strong> (<code>_</code> = indice, <code>^</code> = exposant)',
+    sum: 'Code : <code>$\\sum_{i=1}^{n} x_i$</code> &nbsp;→&nbsp; Rendu : <strong>∑ (de i=1 à n) xᵢ</strong>',
+    greek: 'Code : <code>$\\alpha, \\mu, \\Delta$</code> &nbsp;→&nbsp; Rendu : <strong>α, μ, Δ</strong>'
+  };
+  document.querySelectorAll('[data-lx]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('lxPreview').innerHTML = lxSamples[btn.dataset.lx];
+    });
+  });
+
+  const quizData = [
+    { q: 'Par quel symbole commencent toutes les commandes en LaTeX ?', opts: ['#', '@', '\\ (antislash)', '$'], correct: 2 },
+    { q: 'Comment encadre-t-on une courte formule mathématique au milieu d’une phrase ?', opts: ['Entre $ ... $', 'Entre ( ... )', 'Entre [ ... ]', 'En gras'], correct: 0 },
+    { q: 'Quelle commande crée une fraction propre en LaTeX ?', opts: ['\\div{a}{b}', '\\frac{a}{b}', '\\over{a}{b}', 'a//b'], correct: 1 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 2 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
