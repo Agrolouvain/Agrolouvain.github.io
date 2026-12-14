@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<style>
+/* ═══════════════════════════════════════════════════════
+   KIT OUTILS UCLOUVAIN — THÈME AGRO / ENVIRONNEMENT PEPS
+   ═══════════════════════════════════════════════════════ */
+:root {
+  --bg-start: #f4fbe8;
+  --bg-end: #e3f7f0;
+  --card-bg: #ffffff;
+  --text: #1b3b2b;
+  --text-muted: #4c6e5d;
+  --ink: #1b4332;
+  --agro-leaf: #52b788;
+  --agro-lime: #b5e48c;
+  --agro-sun: #ffd166;
+  --agro-sky: #90e0ef;
+  --agro-earth: #f4a261;
+  --agro-berry: #ff8fa3;
+  --border: #b7e4c7;
+  --shadow-pop: 4px 4px 0px #1b4332;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ─── HERO ─── */
+.hero {
+  text-align: center;
+  padding: 3.5rem 1.5rem 2.5rem;
+  background: radial-gradient(circle at 20% 20%, rgba(181, 228, 140, 0.45), transparent 50%),
+              radial-gradient(circle at 80% 30%, rgba(255, 209, 102, 0.35), transparent 50%);
+}
+.title-outline {
+  font-size: 4.2em;
+  font-weight: 900;
+  color: var(--agro-sun);
+  -webkit-text-stroke: 2.5px var(--ink);
+  text-shadow: 5px 5px 0 var(--agro-leaf);
+  margin: 0 0 0.15em;
+  letter-spacing: -1px;
+  display: inline-block;
+  transform: rotate(-1.5deg);
+}
+.subtitle {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 1.4em;
+}
+.badges {
+  display: flex;
+  gap: 0.65em;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1em;
+}
+.badge {
+  padding: 0.35em 1em;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9em;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.badge:hover { transform: translateY(-3px) rotate(2deg); }
+.badge-pink { background: var(--agro-berry); }
+.badge-blue { background: var(--agro-sky); }
+.badge-green { background: var(--agro-lime); }
+.badge-purple { background: var(--agro-sun); }
+.badge-orange { background: var(--agro-earth); }
+
+/* ─── NAVIGATION PAR ONGLETS ─── */
+.level-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.tab-btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tab-btn:hover { transform: translateY(-2px); background: var(--agro-lime); }
+.tab-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.tab-btn.active {
+  background: var(--agro-leaf);
+  color: #fff;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ─── SECTIONS ─── */
+.section {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 2.5rem 1.8rem;
+}
+.section h2 {
+  font-size: 1.9em;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 0.3em;
+  display: inline-block;
+  background: linear-gradient(transparent 60%, var(--agro-lime) 60%);
+  padding: 0 6px;
+}
+.section-desc {
+  color: var(--text-muted);
+  margin-bottom: 1.5em;
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+/* ─── GRILLE EXCEL ─── */
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6em;
+  margin: 1.5em 0;
+}
+.formula-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.5em 0.9em;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: var(--shadow-pop);
+}
+.formula-bar .fx {
+  font-weight: 900;
+  color: var(--agro-leaf);
+  font-style: italic;
+  font-size: 1.1em;
+}
+.formula-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  font-size: 1em;
+  color: var(--ink);
+  background: transparent;
+}
+.cell-ref-display {
+  font-size: 1em;
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--agro-sun);
+  border: 2px solid var(--ink);
+  padding: 0.15em 0.7em;
+  border-radius: 8px;
+}
+.excel-grid {
+  border-collapse: collapse;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-pop);
+}
+.excel-grid td {
+  width: 72px;
+  height: 44px;
+  border: 1.5px solid #d8f3dc;
+  text-align: center;
+  font-size: 0.95em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.excel-grid td:hover { background: #f0fdf4; }
+.excel-grid td.selected {
+  background: var(--agro-lime);
+  font-weight: 900;
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+.excel-grid td.has-formula { background: #e0fbfc; color: #0077b6; }
+.col-headers { display: flex; }
+.col-headers span {
+  width: 72px;
+  text-align: center;
+  font-weight: 900;
+  color: var(--agro-leaf);
+  font-size: 0.9em;
+}
+
+/* ─── TIP BOX ─── */
+.tip-box {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--agro-sun);
+  border-radius: 14px;
+  padding: 1.1em 1.5em;
+  margin: 1.5em 0;
+  box-shadow: var(--shadow-pop);
+  font-size: 0.98em;
+}
+.tip-box code {
+  background: var(--agro-lime);
+  border: 1px solid var(--ink);
+  padding: 0.1em 0.45em;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* ─── CURSEURS & SIMULATEUR AUTOFILL ─── */
+.cursor-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.cursor-card {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cursor-card:hover { transform: translateY(-3px) rotate(-1deg); }
+.cursor-card.active {
+  background: var(--agro-sun);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.cursor-icon { font-size: 2.2rem; margin-bottom: 4px; }
+.cursor-card span { display: block; font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
+
+.autofill-lab, .dollar-lab {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 1.4em;
+  margin-top: 1.4em;
+  box-shadow: var(--shadow-pop);
+}
+.autofill-lab h3 { margin-top: 0; color: var(--ink); }
+.autofill-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+.autofill-controls select {
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  background: #f4fbe8;
+  color: var(--ink);
+}
+.mini-sim-table {
+  width: 100%;
+  max-width: 360px;
+  margin: 14px auto;
+  border-collapse: collapse;
+  background: #fff;
+  border: 2px solid var(--ink);
+}
+.mini-sim-table th {
+  background: var(--agro-leaf);
+  color: #fff;
+  padding: 8px;
+  border: 1.5px solid var(--ink);
+}
+.mini-sim-table td {
+  border: 1.5px solid var(--border);
+  padding: 8px;
+  text-align: center;
+  font-weight: 700;
+}
+.auto-filled { background: var(--agro-lime) !important; font-weight: 900; }
+.mini-note { font-size: 0.9em; color: var(--text-muted); margin-bottom: 0; }
+
+/* ─── ANATOMIE FORMULE ─── */
+.formula-anatomy {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5em 0;
+  flex-wrap: wrap;
+}
+.formula-part {
+  padding: 0.8em 1.3em;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-align: center;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.formula-part:hover { transform: translateY(-4px) rotate(1.5deg); }
+.formula-part.active { transform: scale(1.08); outline: 3px solid var(--agro-leaf); }
+.part-eq { background: var(--agro-sun); }
+.part-fn { background: var(--agro-lime); }
+.part-range { background: var(--agro-sky); }
+.part-label { font-size: 1.6em; font-weight: 900; display: block; color: var(--ink); }
+.part-desc { font-size: 0.75em; font-weight: 800; color: var(--ink); }
+
+.anatomy-explanation {
+  text-align: center;
+  font-size: 0.95em;
+  font-weight: 700;
+  padding: 0.9em 1.2em;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--border);
+  min-height: 2.8em;
+  margin-bottom: 1.5em;
+}
+
+/* ─── CELLULES FIXES & MISE EN FORME COND. ─── */
+.param-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--agro-sky);
+  border: 2px solid var(--ink);
+  padding: 12px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  font-weight: 800;
+}
+.param-box input {
+  width: 75px;
+  padding: 6px 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 1em;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  text-align: center;
+}
+.cell-danger { background: #ffccd5 !important; color: #9b2226; }
+.cell-success { background: var(--agro-lime) !important; color: var(--ink); }
+
+.smart-controls {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 800;
+}
+.smart-controls input[type="range"] { width: 100%; accent-color: var(--agro-leaf); margin-top: 6px; }
+.dropdown-sim, .smart-note-input {
+  padding: 5px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  background: #fff;
+}
+.cond-green { background: var(--agro-lime) !important; transition: 0.25s; }
+.cond-red { background: #ffccd5 !important; transition: 0.25s; }
+
+/* ─── EXCEL STEPS ─── */
+.excel-steps {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-top: 8px solid var(--agro-leaf);
+  border-radius: var(--radius);
+  padding: 1.5em 1.8em;
+  margin: 2em 0;
+  box-shadow: var(--shadow-pop);
+}
+.excel-steps h3 { margin-top: 0; color: var(--ink); font-size: 1.15em; font-weight: 900; }
+.excel-steps ol { margin: 0; padding-left: 1.4em; }
+.excel-steps li { margin-bottom: 0.75em; line-height: 1.55; }
+.excel-steps code {
+  background: #f4fbe8;
+  border: 1px solid var(--agro-leaf);
+  color: var(--ink);
+  padding: 0.1em 0.45em;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+}
+
+/* ─── BOUTONS PEPS ─── */
+.table-controls, .chart-controls, .mission-actions {
+  display: flex;
+  gap: 0.6em;
+  flex-wrap: wrap;
+  margin: 1em 0;
+  justify-content: center;
+}
+.btn {
+  padding: 0.55em 1.1em;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.88em;
+  cursor: pointer;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.active { background: var(--agro-leaf); color: #fff; }
+.btn-sort { background: var(--agro-sky); }
+.btn-filter { background: var(--agro-sun); }
+.btn-reset { background: #f1f5f9; }
+.btn-chart { background: var(--agro-lime); }
+.btn-check { background: var(--agro-leaf); color: #fff; font-size: 0.95em; }
+.btn-solution { background: var(--agro-earth); font-size: 0.95em; }
+.btn-apply { background: var(--agro-sun); }
+
+/* ─── TABLEAUX DE DONNÉES ─── */
+.data-table {
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto 1.5em;
+}
+.data-table th {
+  background: var(--agro-leaf);
+  color: #fff;
+  padding: 0.65em 0.9em;
+  font-size: 0.9em;
+  font-weight: 900;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.data-table th:first-child { border-radius: 12px 0 0 12px; border-left: 2px solid var(--ink); }
+.data-table th:last-child { border-radius: 0 12px 12px 0; border-right: 2px solid var(--ink); }
+.data-table tbody tr td {
+  background: #fff;
+  padding: 0.55em 0.9em;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: center;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.data-table tbody tr td:first-child { border-radius: 12px 0 0 12px; border-left: 2px solid var(--ink); }
+.data-table tbody tr td:last-child { border-radius: 0 12px 12px 0; border-right: 2px solid var(--ink); }
+
+/* ─── GRAPHIQUE & LABO ─── */
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 12px;
+  background: var(--agro-lime);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.toggle-pill {
+  background: #fff;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.axis-limits { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.9rem; font-weight: 800; }
+.axis-limits input {
+  padding: 5px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+}
+.chart-area {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 1.2em;
+  box-shadow: var(--shadow-pop);
+  max-width: 620px;
+  margin: 1em auto;
+}
+.chart-data-edit {
+  display: flex;
+  gap: 0.6em;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin: 1em 0;
+  font-size: 0.9em;
+  font-weight: 800;
+}
+.chart-data-edit select, .chart-data-edit input {
+  padding: 0.45em 0.7em;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  background: #fff;
+}
+
+/* ─── MISSION & QUIZ ─── */
+.mission-table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto 1.5em;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-pop);
+}
+.mission-table th {
+  background: var(--agro-sun);
+  color: var(--ink);
+  padding: 0.6em 0.9em;
+  font-size: 0.9em;
+  font-weight: 900;
+  text-align: left;
+  border-bottom: 2px solid var(--ink);
+}
+.mission-table td { padding: 0.55em 0.9em; font-size: 0.9em; font-weight: 700; border-bottom: 1.5px solid #e8f5e9; }
+.mission-table .result-row td { background: #f4fbe8; }
+.mission-input {
+  width: 100%;
+  padding: 0.45em 0.6em;
+  border: 2px dashed var(--ink);
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  font-size: 0.95em;
+}
+.mission-input:focus { border-style: solid; background: #fefae0; outline: none; }
+.mission-input.correct { border: 2px solid #2d6a4f; background: var(--agro-lime); }
+.mission-input.wrong { border: 2px solid #d00000; background: #ffccd5; }
+
+.mission-feedback { text-align: center; font-size: 1em; font-weight: 800; min-height: 1.5em; margin: 1em 0; }
+.mission-feedback.success { color: #2d6a4f; }
+.mission-feedback.error { color: #c1121f; }
+
+.solution-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  background: var(--agro-sun);
+  border-radius: 12px;
+  padding: 0 1.2em;
+  font-size: 0.95em;
+  font-weight: 700;
+}
+.solution-panel.open {
+  max-height: 300px;
+  padding: 1.2em;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.solution-panel code { background: #fff; border: 1px solid var(--ink); padding: 0.1em 0.4em; border-radius: 6px; }
+
+.quiz-container { max-width: 620px; margin: 0 auto; }
+.quiz-question {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 1.2em 1.5em;
+  margin-bottom: 1.2em;
+  box-shadow: var(--shadow-pop);
+  font-size: 0.95em;
+}
+.quiz-question p { font-weight: 900; margin-top: 0; margin-bottom: 0.8em; font-size: 1.05em; }
+.quiz-options { display: flex; flex-direction: column; gap: 0.5em; }
+.quiz-opt {
+  padding: 0.6em 1em;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #f9fdf7;
+  transition: all 0.15s;
+}
+.quiz-opt:hover { background: var(--agro-sky); transform: translateX(4px); }
+.quiz-opt.correct { background: var(--agro-lime); font-weight: 900; }
+.quiz-opt.wrong { background: #ffccd5; }
+.quiz-opt.disabled { pointer-events: none; opacity: 0.85; }
+
+.quiz-result {
+  text-align: center;
+  font-size: 1.2em;
+  font-weight: 900;
+  margin-top: 1.5em;
+  padding: 1.1em;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow-pop);
+  display: none;
+}
+.quiz-result.show { display: block; }
+.quiz-result.perfect { background: var(--agro-lime); }
+.quiz-result.good { background: var(--agro-sun); }
+
+/* ─── FOOTER ─── */
+.footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--text-muted); font-size: 0.9em; font-weight: 700; }
+.footer a {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 14px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.footer a:hover { background: var(--agro-sun); }
+
+@media (max-width: 768px) {
+  .title-outline { font-size: 2.8em; }
+  .section { padding: 1.8rem 1rem; }
+  .excel-grid td { width: 52px; height: 38px; font-size: 0.85em; }
+  .col-headers span { width: 52px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero">
+  <h1 class="title-outline">📊 Excel</h1>
+  <p class="subtitle">De zéro à graphiste — par niveaux interactifs</p>
+  <div class="badges">
+    <span class="badge badge-pink">=SOMME()</span>
+    <span class="badge badge-blue">$A$1</span>
+    <span class="badge badge-green">Ctrl+T</span>
+    <span class="badge badge-purple">=DROITEREG()</span>
+    <span class="badge badge-orange">📈 Axes &amp; R²</span>
+  </div>
+</header>
+
+<!-- ═══════════════ NAVIGATION PAR ONGLETS (CLASSEUR) ═══════════════ -->
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="tab-lvl1">🟢 Niveau 1 : Les Bases</button>
+  <button class="tab-btn" data-tab="tab-lvl2">🟡 Niveau 2 : Astuces &amp; Propreté</button>
+  <button class="tab-btn" data-tab="tab-lvl3">🔴 Niveau 3 : Graphes &amp; Labo</button>
+  <button class="tab-btn" data-tab="tab-quiz">🎯 Défis &amp; Quiz</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ONGLET 1 : LES BASES                                               -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<main class="tab-panel active" id="tab-lvl1">
+
+  <!-- SECTION 1 : LA CELLULE & NOTATION SCIENTIFIQUE -->
+  <section class="section" id="sec-cells">
+    <h2>1. La cellule &amp; les nombres scientifiques</h2>
+    <p class="section-desc">Chaque case a un <strong>nom</strong> (lettre + chiffre). Clique sur une cellule, tape un nombre, une formule (<code>=B1+C1</code>) ou un chiffre scientifique (<code>1e10</code>).</p>
+
+    <div class="grid-container">
+      <div class="formula-bar">
+        <span class="fx">fx</span>
+        <input type="text" id="formulaInput" placeholder="Tape ici (ex: 42, 1e10 ou =B1+1)">
+        <span class="cell-ref-display" id="cellRef">A1</span>
+      </div>
+      <table class="excel-grid" id="excelGrid"></table>
+      <div class="col-headers" id="colHeaders"></div>
+    </div>
+
+    <div class="tip-box">
+      <strong>🔬 Écriture scientifique :</strong> Pour écrire <strong>10<sup>10</sup></strong> ou <strong>2,5 × 10<sup>-4</sup></strong> dans Excel, ne tape jamais <code>10^10</code> sans <code>=</code> ! Tape directement <strong><code>1e10</code></strong> ou <strong><code>2,5e-4</code></strong>. Excel le reconnaît automatiquement comme un vrai nombre utilisable dans tes calculs.
+    </div>
+  </section>
+
+  <!-- SECTION 2 : LA VÉRITABLE MAIN SUR EXCEL & ÉTENDRE -->
+  <section class="section" id="sec-cursors">
+    <h2>2. La « véritable main » sur Excel &amp; étendre</h2>
+    <p class="section-desc">Sur Excel, la forme de ton curseur change tout. Clique sur un curseur pour voir son pouvoir, puis teste l'extension automatique !</p>
+
+    <div class="cursor-cards">
+      <div class="cursor-card active" data-cursor="select">
+        <div class="cursor-icon">✚</div>
+        <strong>Croix blanche épaisse</strong>
+        <span>Au centre de la cellule</span>
+      </div>
+      <div class="cursor-card" data-cursor="fill">
+        <div class="cursor-icon">➕</div>
+        <strong>Croix noire fine (+)</strong>
+        <span>Coin en bas à droite</span>
+      </div>
+      <div class="cursor-card" data-cursor="move">
+        <div class="cursor-icon">✥</div>
+        <strong>4 flèches</strong>
+        <span>Sur la bordure</span>
+      </div>
+    </div>
+    <div class="anatomy-explanation" id="cursorExplain">
+      <strong>✚ Sélectionner :</strong> Sert uniquement à sélectionner une ou plusieurs cellules. Ne tire pas avec ce curseur !
+    </div>
+
+    <!-- MINI-JEU D'EXTENSION -->
+    <div class="autofill-lab">
+      <h3>🎮 Simulateur : Étendre une suite ou une formule</h3>
+      <p>Choisis un départ et clique sur <strong>Glisser</strong> ou <strong>Double-clic</strong> :</p>
+      <div class="autofill-controls">
+        <select id="autofillPreset">
+          <option value="seq">Suite de nombres : 1, 2 →</option>
+          <option value="even">Suite logique : 5, 10 →</option>
+          <option value="formula">Formule : =A1*2 →</option>
+        </select>
+        <button class="btn btn-sort" id="btnDragFill">⬇️ Glisser la croix (+)</button>
+        <button class="btn btn-filter" id="btnDoubleClickFill">⚡ Double-clic sur (+)</button>
+        <button class="btn btn-reset" id="btnResetFill">↺</button>
+      </div>
+      <div class="autofill-preview" id="autofillPreview"></div>
+      <p class="mini-note" id="autofillNote">💡 <strong>Le double-clic</strong> sur le petit carré en bas à droite étend automatiquement la formule jusqu'à la dernière ligne remplie de la colonne d'à côté !</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3 : ANATOMIE D'UNE FORMULE -->
+  <section class="section" id="sec-formulas">
+    <h2>3. Anatomie d'une formule</h2>
+    <p class="section-desc">Clique sur chaque partie pour comprendre son rôle.</p>
+
+    <div class="formula-anatomy">
+      <div class="formula-part part-eq" data-explain="Le signe = dit à Excel : « ce qui suit est un calcul, pas du texte ». Sans lui, Excel affiche la formule telle quelle.">
+        <span class="part-label">=</span>
+        <span class="part-desc">Déclenche le calcul</span>
+      </div>
+      <div class="formula-part part-fn" data-explain="SOMME est la fonction (le VERBE). Elle dit : « additionne tout ce qui est dans la plage ». Il existe des centaines : MOYENNE, MAX, MIN, NB, NB.SI…">
+        <span class="part-label">SOMME</span>
+        <span class="part-desc">La fonction (le VERBE)</span>
+      </div>
+      <div class="formula-part part-range" data-explain="(B1:B5) est la plage (les DONNÉES). Le deux-points signifie « de B1 à B5, tout est inclus ». Tu peux aussi lister : (B1; B3; B5)">
+        <span class="part-label">(B1:B5)</span>
+        <span class="part-desc">La plage (les DONNÉES)</span>
+      </div>
+    </div>
+    <div class="anatomy-explanation" id="anatomyExplain">👆 Clique sur une partie pour voir son rôle</div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ONGLET 2 : PRODUCTIVITÉ & PROPRETÉ                                 -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<main class="tab-panel" id="tab-lvl2">
+
+  <!-- SECTION 4 : BLOQUER LES CELLULES ($) -->
+  <section class="section" id="sec-dollar">
+    <h2>1. Bloquer les lignes/colonnes ($) &amp; Cellules fixes</h2>
+    <p class="section-desc"><strong>Règle d'or :</strong> N'écris JAMAIS un paramètre (TVA, constante <em>g</em>, taux) en dur dans une formule. Mets-le dans une cellule à part et bloque-la avec <code>$</code> !</p>
+
+    <div class="dollar-lab">
+      <div class="param-box">
+        <label>Cellule <strong>D1</strong> (Constante / TVA en %) :</label>
+        <input type="number" id="fixedParamVal" value="21">
+        <span class="badge badge-blue">Modifie ce chiffre !</span>
+      </div>
+
+      <div class="table-controls">
+        <button class="btn btn-reset" id="btnModeHardcoded">❌ Mauvais : <code>=B2*1.21</code></button>
+        <button class="btn btn-filter" id="btnModeRelative">⚠️ Piège : <code>=B2*D1</code> (étiré)</button>
+        <button class="btn btn-sort" id="btnModeAbsolute">✅ Pro : <code>=B2*(1+$D$1/100)</code></button>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Article</th><th>Prix HT (B)</th><th>Formule étirée (C)</th><th>Prix TTC</th></tr>
+        </thead>
+        <tbody id="dollarBody"></tbody>
+      </table>
+      <div class="anatomy-explanation" id="dollarExplain"></div>
+    </div>
+
+    <div class="excel-steps">
+      <h3>📋 Le raccourci magique : F4</h3>
+      <ol>
+        <li><code>$D$1</code> : bloque la colonne D <strong>et</strong> la ligne 1 (cellule fixe)</li>
+        <li><code>D$1</code> : bloque uniquement la ligne 1 (utile quand on tire vers le bas)</li>
+        <li><code>$D1</code> : bloque uniquement la colonne D (utile quand on tire vers la droite)</li>
+        <li>💡 Appuie sur la touche <strong>F4</strong> (ou <strong>Fn+F4</strong> sur portable) juste après avoir cliqué sur D1 pour ajouter les <code>$</code> automatiquement !</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 5 : TABLEAU INTELLIGENT, LISTE DÉROULANTE & MISE EN FORME -->
+  <section class="section" id="sec-smart">
+    <h2>2. Tableau (Ctrl+T), Liste déroulante &amp; Couleurs auto</h2>
+    <p class="section-desc">Teste ces 3 outils indispensables dans ce mini-tableau interactif :</p>
+
+    <div class="smart-controls">
+      <label>🎨 Seuil Mise en forme conditionnelle (vert si note ≥) : <strong id="condThresholdVal">12</strong></label>
+      <input type="range" id="condThreshold" min="8" max="18" value="12">
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Étudiant</th>
+          <th>Statut (Liste déroulante)</th>
+          <th>Note /20</th>
+          <th>Résultat (Formule auto du Tableau)</th>
+        </tr>
+      </thead>
+      <tbody id="smartTableBody"></tbody>
+    </table>
+
+    <div class="mission-actions" style="margin-top: 12px;">
+      <button class="btn btn-sort" id="btnAddTableRow">➕ Ajouter une ligne au Tableau</button>
+    </div>
+
+    <div class="excel-steps">
+      <h3>📋 Comment le faire dans Excel</h3>
+      <ol>
+        <li><strong>Vrai Tableau (Ctrl+T) :</strong> Sélectionne tes données → <strong>Ctrl + T</strong>. Dès que tu écris une formule sur la 1ère ligne, elle <strong>s'étend toute seule</strong> sur toute la colonne, et s'applique même aux nouvelles lignes ajoutées !</li>
+        <li><strong>Liste déroulante :</strong> Sélectionne les cellules → onglet <strong>Données</strong> → <strong>Validation des données</strong> → Autoriser : <strong>Liste</strong> → tape <code>Présent;Absent;Dispensé</code>.</li>
+        <li><strong>Mise en forme conditionnelle :</strong> Sélectionne les notes → onglet <strong>Accueil</strong> → <strong>Mise en forme conditionnelle</strong> → <em>Règles de mise en surbrillance des cellules</em> → <em>Supérieur à...</em> → choisis la couleur verte !</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ONGLET 3 : GRAPHES & LABO                                          -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<main class="tab-panel" id="tab-lvl3">
+
+  <!-- SECTION 6 : GRAPHIQUE AVANCÉ (TENDANCE, R², LOG, AXES) -->
+  <section class="section" id="sec-chart">
+    <h2>1. Le graphique de labo : Tendance, R² &amp; Axes</h2>
+    <p class="section-desc">Modifie le type, ajoute la courbe de tendance (R²) ou passe en échelle logarithmique.</p>
+
+    <div class="chart-controls">
+      <button class="btn btn-chart active" data-type="scatter">🔵 Nuage (Labo)</button>
+      <button class="btn btn-chart" data-type="bar">📊 Barres</button>
+      <button class="btn btn-chart" data-type="line">📈 Courbe</button>
+    </div>
+
+    <div class="lab-controls">
+      <label class="toggle-pill">
+        <input type="checkbox" id="toggleTrendline"> 📈 Courbe de tendance + Équation + R²
+      </label>
+      <label class="toggle-pill">
+        <input type="checkbox" id="toggleLogScale"> 📐 Axe Y Logarithmique
+      </label>
+      <div class="axis-limits">
+        <span>Axe Y Min : <input type="number" id="axisYMin" value="0" style="width:65px"></span>
+        <span>Max : <input type="number" id="axisYMax" value="120" style="width:65px"></span>
+        <button class="btn btn-apply" id="btnApplyAxis">Appliquer axes</button>
+      </div>
+    </div>
+
+    <div id="trendlineEquationBox" class="tip-box" style="display:none; text-align:center;"></div>
+
+    <div class="chart-area">
+      <canvas id="myChart" width="550" height="330"></canvas>
+    </div>
+
+    <div class="chart-data-edit">
+      <label>Modifier un point (X) : </label>
+      <select id="chartCellSelect"></select>
+      <input type="number" id="chartCellVal" min="1" max="1000" value="10">
+      <button class="btn btn-apply" id="btnApplyChart">Appliquer</button>
+    </div>
+
+    <div class="excel-steps">
+      <h3>📋 Courbe de tendance, Axes &amp; =DROITEREG() dans Excel</h3>
+      <ol>
+        <li><strong>Courbe de tendance + R² :</strong> Clique sur ton graphique → bouton <strong>« + »</strong> en haut à droite → coche <strong>Courbe de tendance</strong> → flèche ▸ → <em>Autres options...</em> → coche <strong>Afficher l'équation sur le graphique</strong> et <strong>Afficher le coefficient de détermination (R²)</strong>.</li>
+        <li><strong>Calculer la pente en cellule (=DROITEREG) :</strong> Pour récupérer la pente <em>a</em> et l'ordonnée à l'origine <em>b</em> de <em>y = ax + b</em> directement dans des cellules : sélectionne 2 cellules côte à côte, tape <code>=DROITEREG(B2:B6; A2:A6)</code> et valide (Ctrl+Maj+Entrée sur anciennes versions).</li>
+        <li><strong>Changer les axes (Limites &amp; Log) :</strong> Double-clique directement sur les chiffres de l'axe Y → panneau à droite → <strong>Options d'axe</strong> (icône barres) → modifie <strong>Minimum / Maximum</strong> ou coche <strong>Échelle logarithmique</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 7 : TRIER & FILTRER -->
+  <section class="section" id="sec-sort">
+    <h2>2. Trier et filtrer rapidement</h2>
+    <p class="section-desc">Clique sur les boutons pour réorganiser le tableau.</p>
+
+    <div class="table-controls">
+      <button class="btn btn-sort" data-col="name">🔤 Trier par nom</button>
+      <button class="btn btn-sort" data-col="age">🔢 Trier par âge</button>
+      <button class="btn btn-sort" data-col="grade">📊 Trier par note</button>
+      <button class="btn btn-filter" id="btnFilter">🔍 Filtrer : note &gt; 12</button>
+      <button class="btn btn-reset" id="btnReset">↺ Réinitialiser</button>
+    </div>
+    <table class="data-table" id="dataTable">
+      <thead>
+        <tr><th>Nom</th><th>Âge</th><th>Note</th></tr>
+      </thead>
+      <tbody id="dataBody"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ONGLET 4 : DÉFIS & QUIZ                                            -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<main class="tab-panel" id="tab-quiz">
+
+  <!-- MISSION BUDGET -->
+  <section class="section" id="sec-mission">
+    <h2>🎯 Mission : le budget du club</h2>
+    <p class="section-desc">Le club a 4 dépenses. Écris les 3 formules dans les cellules vides.</p>
+
+    <table class="mission-table">
+      <thead><tr><th>Dépense</th><th>Montant</th></tr></thead>
+      <tbody>
+        <tr><td>Location salle</td><td>120</td></tr>
+        <tr><td>Snacks</td><td>45</td></tr>
+        <tr><td>Transport</td><td>30</td></tr>
+        <tr><td>Matériel</td><td>85</td></tr>
+        <tr class="result-row"><td><strong>TOTAL</strong></td><td><input class="mission-input" id="mTotal" placeholder="=SOMME(...)"></td></tr>
+        <tr class="result-row"><td><strong>MOYENNE</strong></td><td><input class="mission-input" id="mMean" placeholder="=MOYENNE(...)"></td></tr>
+        <tr class="result-row"><td><strong>MAX</strong></td><td><input class="mission-input" id="mMax" placeholder="=MAX(...)"></td></tr>
+      </tbody>
+    </table>
+
+    <div class="mission-actions">
+      <button class="btn btn-check" id="btnCheckMission">✓ J'ai fini — Vérifier</button>
+      <button class="btn btn-solution" id="btnShowSolution">👁 Voir la solution</button>
+    </div>
+    <div class="mission-feedback" id="missionFeedback"></div>
+    <div class="solution-panel" id="solutionPanel">
+      <p>✅ <code>=SOMME(B1:B4)</code> → 280</p>
+      <p>✅ <code>=MOYENNE(B1:B4)</code> → 70</p>
+      <p>✅ <code>=MAX(B1:B4)</code> → 120</p>
+    </div>
+  </section>
+
+  <!-- MINI-TEST -->
+  <section class="section" id="sec-quiz">
+    <h2>🧪 Mini-test (8 questions)</h2>
+    <p class="section-desc">Teste tous les niveaux que tu viens de voir !</p>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain — Optionnel, auto-évalué, ~20 min</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
