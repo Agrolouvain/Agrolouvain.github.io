@@ -3,6 +3,42 @@
    ═══════════════════════════════════════════════════════ */
 
 :root {
+body.theme-terminal {
+  --bg-start: #e8f5e9;
+  --bg-end: #d8f3dc;
+  --agro-leaf: #2d6a4f;   /* Vert console hacker / forêt */
+  --agro-lime: #95d5b2;
+  --agro-sun: #ffd166;
+}
+body.theme-jupyter {
+  --bg-start: #fff4e6;
+  --bg-end: #ffe8cc;
+  --agro-leaf: #f77f00;   /* Orange Jupyter peps */
+  --agro-lime: #fcbf49;
+  --agro-sun: #90e0ef;
+}
+body.theme-hardware {
+  --bg-start: #f3e8ff;
+  --bg-end: #e9d8fd;
+  --agro-leaf: #7209b7;   /* Violet puce électronique */
+  --agro-lime: #c77dff;
+  --agro-sun: #ffd166;
+}
+body.theme-latex {
+  --bg-start: #e0fbfc;
+  --bg-end: #caf0f8;
+  --agro-leaf: #006d77;   /* Vert canard scientifique */
+  --agro-lime: #83c5be;
+  --agro-sun: #ffd166;
+}
+body.theme-canva {
+  --bg-start: #ffe5ec;
+  --bg-end: #e0fbfc;
+  --agro-leaf: #d90429;   /* Framboise / Magenta créatif */
+  --agro-lime: #ff8fa3;
+  --agro-sun: #90e0ef;
+}
+
   /* ═══ VARIANTES DE COULEURS PAR LOGICIEL ═══ */
 body.theme-word {
   --bg-start: #e0f7fa;
