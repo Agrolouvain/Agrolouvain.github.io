@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal & Environnements — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-terminal">
+
+<header class="hero">
+  <h1 class="title-outline">🐚 Terminal</h1>
+  <p class="subtitle">Piloter ton ordinateur et isoler tes projets Python</p>
+  <div class="badges">
+    <span class="badge badge-green">cd / ls / mkdir</span>
+    <span class="badge badge-purple">python -m venv</span>
+    <span class="badge badge-blue">conda create</span>
+    <span class="badge badge-orange">pip install</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="t-lvl1">🟢 Niveau 1 : Naviguer</button>
+  <button class="tab-btn" data-tab="t-lvl2">🟡 Niveau 2 : Environnements (venv / conda)</button>
+  <button class="tab-btn" data-tab="t-quiz">🎯 Mini-test</button>
+</nav>
+
+<!-- ONGLET 1 -->
+<main class="tab-panel active" id="t-lvl1">
+  <section class="section">
+    <h2>1. Les 5 commandes de survie</h2>
+    <p class="section-desc">Le terminal n'est rien d'autre que l'Explorateur de fichiers, mais au clavier. Teste chaque commande :</p>
+
+    <div class="autofill-lab">
+      <div class="table-controls">
+        <button class="btn btn-sort" data-cmd="pwd"><code>pwd</code> (Où suis-je ?)</button>
+        <button class="btn btn-sort" data-cmd="ls"><code>ls</code> (Lister)</button>
+        <button class="btn btn-filter" data-cmd="mkdir"><code>mkdir tp_agro</code> (Créer dossier)</button>
+        <button class="btn btn-chart" data-cmd="cd"><code>cd tp_agro</code> (Entrer)</button>
+        <button class="btn btn-reset" data-cmd="cdback"><code>cd ..</code> (Reculer)</button>
+      </div>
+      <div id="termScreen" style="background:#1b4332; color:#b5e48c; font-family:monospace; padding:16px; border-radius:12px; border:2.5px solid var(--ink); min-height:110px; margin-top:12px;">
+        etudiant@uclouvain:~$ _
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>⚡ Astuce gain de temps :</strong> Utilise la touche <strong>Tabulation (⇥)</strong> pour compléter automatiquement le nom d'un dossier, et la <strong>flèche Haut (↑)</strong> pour rappeler la commande précédente !
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 2 : ENVIRONNEMENTS -->
+<main class="tab-panel" id="t-lvl2">
+  <section class="section">
+    <h2>1. Pourquoi créer un environnement virtuel ?</h2>
+    <p class="section-desc">Un <strong>environnement virtuel</strong> est une « bulle » isolée pour un projet. Si le cours A demande Python 3.9 et le cours B Python 3.12, ils ne se cassent pas mutuellement !</p>
+
+    <div class="table-controls">
+      <button class="btn btn-chart active" id="btnEnvVenv">🐍 Méthode standard (venv + pip)</button>
+      <button class="btn btn-sort" id="btnEnvConda">🧪 Méthode scientifique (Conda / Anaconda)</button>
+    </div>
+
+    <div id="envCodeBox" class="excel-steps"></div>
+
+    <div class="tip-box">
+      <strong>👀 Comment savoir si l'environnement est actif ?</strong><br>
+      Le nom de ton environnement apparaît entre parenthèses tout à gauche de la ligne : <code>(env_agro) etudiant@uclouvain:~$</code>. Tant que tu ne vois pas ces parenthèses, tes installations vont au mauvais endroit !
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 3 : QUIZ -->
+<main class="tab-panel" id="t-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test Terminal</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const termResponses = {
+    pwd: 'etudiant@uclouvain:~$ pwd<br>/Users/etudiant/Documents/UCLouvain',
+    ls: 'etudiant@uclouvain:~$ ls<br>cours_stats/   donnees_sol.csv   rapport.pdf',
+    mkdir: 'etudiant@uclouvain:~$ mkdir tp_agro<br>✅ Dossier "tp_agro" créé !',
+    cd: 'etudiant@uclouvain:~$ cd tp_agro<br>etudiant@uclouvain:~/tp_agro$ _',
+    cdback: 'etudiant@uclouvain:~/tp_agro$ cd ..<br>etudiant@uclouvain:~$ _'
+  };
+  document.querySelectorAll('[data-cmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('termScreen').innerHTML = termResponses[btn.dataset.cmd];
+    });
+  });
+
+  const envBox = document.getElementById('envCodeBox');
+  function showEnv(type) {
+    if (type === 'venv') {
+      envBox.innerHTML = `
+        <h3>🐍 Créer et activer un environnement avec <code>venv</code></h3>
+        <ol>
+          <li><strong>Créer la bulle :</strong> <code>python -m venv env_agro</code></li>
+          <li><strong>Activer (Mac / Linux) :</strong> <code>source env_agro/bin/activate</code></li>
+          <li><strong>Activer (Windows PowerShell) :</strong> <code>.\\env_agro\\Scripts\\Activate.ps1</code></li>
+          <li><strong>Installer une librairie :</strong> <code>pip install numpy pandas matplotlib</code></li>
+          <li><strong>Sauvegarder la liste des paquets :</strong> <code>pip freeze > requirements.txt</code></li>
+          <li><strong>Quitter l'environnement :</strong> <code>deactivate</code></li>
+        </ol>
+      `;
+    } else {
+      envBox.innerHTML = `
+        <h3>🧪 Créer et activer un environnement avec <code>Conda</code></h3>
+        <ol>
+          <li><strong>Créer avec une version précise de Python :</strong> <code>conda create -n env_agro python=3.11</code></li>
+          <li><strong>Activer l'environnement :</strong> <code>conda activate env_agro</code></li>
+          <li><strong>Installer des paquets scientifiques :</strong> <code>conda install numpy pandas scipy jupyter</code></li>
+          <li><strong>Lister tes environnements :</strong> <code>conda env list</code></li>
+          <li><strong>Quitter l'environnement :</strong> <code>conda deactivate</code></li>
+        </ol>
+      `;
+    }
+  }
+  showEnv('venv');
+  document.getElementById('btnEnvVenv').addEventListener('click', () => showEnv('venv'));
+  document.getElementById('btnEnvConda').addEventListener('click', () => showEnv('conda'));
+
+  const quizData = [
+    { q: 'Quelle commande permet de remonter d’un dossier dans le terminal ?', opts: ['cd ..', 'ls -up', 'mkdir ..', 'back'], correct: 0 },
+    { q: 'Pourquoi crée-t-on un environnement virtuel (venv ou conda) ?', opts: ['Pour accélérer le Wi-Fi', 'Pour isoler les versions de Python et des librairies par projet', 'Pour compresser des fichiers ZIP', 'Pour nettoyer l’écran'], correct: 1 },
+    { q: 'Quelle commande installe une librairie dans un environnement Python standard ?', opts: ['download pandas', 'pip install pandas', 'get pandas', 'python add pandas'], correct: 1 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 2 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
