@@ -12,251 +12,318 @@
 <!-- ═══════════════ HERO ═══════════════ -->
 <header class="hero">
   <h1 class="title-outline">📊 Excel</h1>
-  <p class="subtitle">De zéro à graphiste — en 20 minutes</p>
+  <p class="subtitle">De zéro à graphiste — par niveaux interactifs</p>
   <div class="badges">
     <span class="badge badge-pink">=SOMME()</span>
-    <span class="badge badge-blue">=MOYENNE()</span>
-    <span class="badge badge-green">=MAX()</span>
-    <span class="badge badge-purple">=TRIER()</span>
-    <span class="badge badge-orange">📈 Graphe</span>
+    <span class="badge badge-blue">$A$1</span>
+    <span class="badge badge-green">Ctrl+T</span>
+    <span class="badge badge-purple">=DROITEREG()</span>
+    <span class="badge badge-orange">📈 Axes & R²</span>
   </div>
-  <div class="scroll-hint">▼ Défiler pour commencer</div>
 </header>
 
-<!-- ═══════════════ SECTION 1 : LA CELLULE ═══════════════ -->
-<section class="section" id="sec-cells">
-  <h2>1. Une cellule, c'est quoi ?</h2>
-  <p class="section-desc">Chaque case a un <strong>nom</strong> (lettre + chiffre). Clique sur une cellule, tape une valeur ou une formule dans la barre en haut.</p>
+<!-- ═══════════════ NAVIGATION PAR ONGLETS (CLASSEUR) ═══════════════ -->
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="tab-lvl1">🟢 Niveau 1 : Les Bases</button>
+  <button class="tab-btn" data-tab="tab-lvl2">🟡 Niveau 2 : Astuces & Propreté</button>
+  <button class="tab-btn" data-tab="tab-lvl3">🔴 Niveau 3 : Graphes & Labo</button>
+  <button class="tab-btn" data-tab="tab-quiz">🎯 Défis & Quiz</button>
+</nav>
 
-  <div class="grid-container">
-    <div class="formula-bar">
-      <span class="fx">fx</span>
-      <input type="text" id="formulaInput" placeholder="Tape ici (ex: 42 ou =B1+1)">
-      <span class="cell-ref-display" id="cellRef">A1</span>
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ONGLET 1 : LES BASES                                               -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<main class="tab-panel active" id="tab-lvl1">
+
+  <!-- SECTION 1 : LA CELLULE & NOTATION SCIENTIFIQUE -->
+  <section class="section" id="sec-cells">
+    <h2>1. La cellule & les nombres scientifiques</h2>
+    <p class="section-desc">Chaque case a un <strong>nom</strong> (lettre + chiffre). Clique sur une cellule, tape un nombre, une formule (<code>=B1+C1</code>) ou un chiffre scientifique (<code>1e10</code>).</p>
+
+    <div class="grid-container">
+      <div class="formula-bar">
+        <span class="fx">fx</span>
+        <input type="text" id="formulaInput" placeholder="Tape ici (ex: 42, 1e10 ou =B1+1)">
+        <span class="cell-ref-display" id="cellRef">A1</span>
+      </div>
+      <table class="excel-grid" id="excelGrid"></table>
+      <div class="col-headers" id="colHeaders"></div>
     </div>
-    <table class="excel-grid" id="excelGrid"></table>
-    <div class="col-headers" id="colHeaders"></div>
-  </div>
 
-  <div class="tip-box">
-    <strong>💡 Astuce :</strong> Tape <code>=B1+C1</code> dans une cellule pour additionner deux autres cellules. Le résultat se calcule automatiquement.
-  </div>
-</section>
-
-<!-- ═══════════════ SECTION 2 : LES FORMULES ═══════════════ -->
-<section class="section" id="sec-formulas">
-  <h2>2. Anatomie d'une formule</h2>
-  <p class="section-desc">Clique sur chaque partie pour comprendre son rôle.</p>
-
-  <div class="formula-anatomy">
-    <div class="formula-part part-eq" data-explain="Le signe = dit à Excel : « ce qui suit est un calcul, pas du texte ». Sans lui, Excel affiche la formule telle quelle.">
-      <span class="part-label">=</span>
-      <span class="part-desc">Déclenche le calcul</span>
+    <div class="tip-box">
+      <strong>🔬 Écriture scientifique :</strong> Pour écrire $10^{10}$ ou $2,5 \times 10^{-4}$ dans Excel, ne tape jamais <code>10^10</code> sans <code>=</code> ! Tape directement <strong><code>1e10</code></strong> ou <strong><code>2,5e-4</code></strong>. Excel le reconnaît automatiquement comme un vrai nombre utilisable dans tes calculs.
     </div>
-    <div class="formula-part part-fn" data-explain="SOMME est la fonction (le VERBE). Elle dit : « additionne tout ce qui est dans la plage ». Il existe des centaines : MOYENNE, MAX, MIN, NB, NB.SI…">
-      <span class="part-label">SOMME</span>
-      <span class="part-desc">La fonction (le VERBE)</span>
+  </section>
+
+  <!-- SECTION 2 : LA VÉRITABLE MAIN SUR EXCEL & ÉTENDRE -->
+  <section class="section" id="sec-cursors">
+    <h2>2. La « véritable main » sur Excel & étendre</h2>
+    <p class="section-desc">Sur Excel, la forme de ton curseur change tout. Clique sur un curseur pour voir son pouvoir, puis teste l'extension automatique !</p>
+
+    <div class="cursor-cards">
+      <div class="cursor-card active" data-cursor="select">
+        <div class="cursor-icon">✚</div>
+        <strong>Croix blanche épaisse</strong>
+        <span>Au centre de la cellule</span>
+      </div>
+      <div class="cursor-card" data-cursor="fill">
+        <div class="cursor-icon">➕</div>
+        <strong>Croix noire fine (+)</strong>
+        <span>Coin en bas à droite</span>
+      </div>
+      <div class="cursor-card" data-cursor="move">
+        <div class="cursor-icon">✥</div>
+        <strong>4 flèches</strong>
+        <span>Sur la bordure</span>
+      </div>
     </div>
-    <div class="formula-part part-range" data-explain="(B1:B5) est la plage (les DONNÉES). Le deux-points signifie « de B1 à B5, tout est inclus ». Tu peux aussi lister : (B1; B3; B5)">
-      <span class="part-label">(B1:B5)</span>
-      <span class="part-desc">La plage (les DONNÉES)</span>
+    <div class="anatomy-explanation" id="cursorExplain">
+      <strong>✚ Sélectionner :</strong> Sert uniquement à sélectionner une ou plusieurs cellules. Ne tire pas avec ce curseur !
     </div>
-  </div>
-  <div class="anatomy-explanation" id="anatomyExplain">👆 Clique sur une partie pour voir son rôle</div>
 
-  <div class="slider-section">
-    <label>Nombre de cellules à additionner : <strong id="sliderVal">5</strong></label>
-    <input type="range" id="rangeSlider" min="2" max="15" value="5">
-    <div class="slider-result" id="sliderResult">
-      Formule : <code>=SOMME(B1:B5)</code> → Résultat : <strong>150</strong>
+    <!-- MINI-JEU D'EXTENSION -->
+    <div class="autofill-lab">
+      <h3>🎮 Simulateur : Étendre une suite ou une formule</h3>
+      <p>Choisis un départ et clique sur <strong>Glisser</strong> ou <strong>Double-clic</strong> :</p>
+      <div class="autofill-controls">
+        <select id="autofillPreset">
+          <option value="seq">Suite de nombres : 1, 2 →</option>
+          <option value="even">Suite logique : 5, 10 →</option>
+          <option value="formula">Formule : =A1*2 →</option>
+        </select>
+        <button class="btn btn-sort" id="btnDragFill">⬇️ Glisser la croix (+)</button>
+        <button class="btn btn-filter" id="btnDoubleClickFill">⚡ Double-clic sur (+)</button>
+        <button class="btn btn-reset" id="btnResetFill">↺</button>
+      </div>
+      <div class="autofill-preview" id="autofillPreview"></div>
+      <p class="mini-note" id="autofillNote">💡 <strong>Le double-clic</strong> sur le petit carré en bas à droite étend automatiquement la formule jusqu'à la dernière ligne remplie de la colonne d'à côté !</p>
     </div>
-  </div>
+  </section>
 
-  <div class="excel-steps">
-    <h3>📋 Comment le faire dans Excel</h3>
-    <ol>
-      <li>Clique sur la cellule où tu veux le résultat (ex : <strong>B6</strong>)</li>
-      <li>Tape <code>=SOMME(B1:B5)</code> dans la barre de formule (au-dessus de la grille)</li>
-      <li>Appuie sur <strong>Entrée</strong> → le résultat apparaît dans B6</li>
-      <li>💡 Astuce : sélectionne B1:B5, puis clique sur le bouton <strong>Σ</strong> (AutoSomme) en haut → Excel écrit la formule pour toi</li>
-    </ol>
-  </div>
-</section>
+  <!-- SECTION 3 : ANATOMIE D'UNE FORMULE -->
+  <section class="section" id="sec-formulas">
+    <h2>3. Anatomie d'une formule</h2>
+    <p class="section-desc">Clique sur chaque partie pour comprendre son rôle.</p>
 
-<!-- ═══════════════ SECTION 3 : TRIER & FILTRER ═══════════════ -->
-<section class="section" id="sec-sort">
-  <h2>3. Trier et filtrer</h2>
-  <p class="section-desc">Clique sur les boutons. Regarde les lignes <em>bouger</em>.</p>
+    <div class="formula-anatomy">
+      <div class="formula-part part-eq" data-explain="Le signe = dit à Excel : « ce qui suit est un calcul, pas du texte ». Sans lui, Excel affiche la formule telle quelle.">
+        <span class="part-label">=</span>
+        <span class="part-desc">Déclenche le calcul</span>
+      </div>
+      <div class="formula-part part-fn" data-explain="SOMME est la fonction (le VERBE). Elle dit : « additionne tout ce qui est dans la plage ». Il existe des centaines : MOYENNE, MAX, MIN, NB, NB.SI…">
+        <span class="part-label">SOMME</span>
+        <span class="part-desc">La fonction (le VERBE)</span>
+      </div>
+      <div class="formula-part part-range" data-explain="(B1:B5) est la plage (les DONNÉES). Le deux-points signifie « de B1 à B5, tout est inclus ». Tu peux aussi lister : (B1; B3; B5)">
+        <span class="part-label">(B1:B5)</span>
+        <span class="part-desc">La plage (les DONNÉES)</span>
+      </div>
+    </div>
+    <div class="anatomy-explanation" id="anatomyExplain">👆 Clique sur une partie pour voir son rôle</div>
+  </section>
 
-  <div class="table-controls">
-    <button class="btn btn-sort" data-col="name">🔤 Trier par nom</button>
-    <button class="btn btn-sort" data-col="age">🔢 Trier par âge</button>
-    <button class="btn btn-sort" data-col="grade">📊 Trier par note</button>
-    <button class="btn btn-filter" id="btnFilter">🔍 Filtrer : note &gt; 12</button>
-    <button class="btn btn-reset" id="btnReset">↺ Réinitialiser</button>
-  </div>
-  <table class="data-table" id="dataTable">
-    <thead>
-      <tr><th>Nom</th><th>Âge</th><th>Note</th></tr>
-    </thead>
-    <tbody id="dataBody"></tbody>
-  </table>
+</main>
 
-  <div class="excel-steps">
-    <h3>📋 Comment le faire dans Excel</h3>
-    <ol>
-      <li><strong>Trier :</strong> Clique n'importe où dans le tableau → onglet <strong>Données</strong> → bouton <strong>Trier</strong> → choisis la colonne et l'ordre (A→Z ou 1→9)</li>
-      <li><strong>Trier rapide :</strong> Clique sur l'en-tête de la colonne → petit triangle ▽ → « Trier du plus petit au plus grand »</li>
-      <li><strong>Filtrer :</strong> Onglet <strong>Données</strong> → bouton <strong>Filtrer</strong> (icône entonnoir) → des triangles ▽ apparaissent sur chaque en-tête</li>
-      <li><strong>Filtrer une valeur :</strong> Clique sur le ▽ de la colonne « Note » → décoche tout → coche uniquement 13, 14, 15, 16, 18</li>
-      <li><strong>Filtrer par condition :</strong> ▽ → « Filtres numériques » → « Supérieur à » → tape 12</li>
-      <li>💡 Astuce : <strong>Ctrl+T</strong> transforme ta sélection en « Tableau » (bandeaux colorés + filtres auto)</li>
-    </ol>
-  </div>
-</section>
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ONGLET 2 : PRODUCTIVITÉ & PROPRETÉ                                 -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<main class="tab-panel" id="tab-lvl2">
 
-<!-- ═══════════════ SECTION 4 : LES GRAPHIQUES ═══════════════ -->
-<section class="section" id="sec-chart">
-  <h2>4. Le graphique vivant</h2>
-  <p class="section-desc">Choisis un type. Change une valeur. Le graphe <em>réagit</em>.</p>
+  <!-- SECTION 4 : BLOQUER LES CELLULES ($) -->
+  <section class="section" id="sec-dollar">
+    <h2>1. Bloquer les lignes/colonnes ($) & Cellules fixes</h2>
+    <p class="section-desc"><strong>Règle d'or :</strong> N'écris JAMAIS un paramètre (TVA, constante $g$, taux) en dur dans une formule. Mets-le dans une cellule à part et bloque-la avec <code>$</code> !</p>
 
-  <div class="chart-controls">
-    <button class="btn btn-chart active" data-type="bar">📊 Barres</button>
-    <button class="btn btn-chart" data-type="line">📈 Courbe</button>
-    <button class="btn btn-chart" data-type="pie">🥧 Camembert</button>
-  </div>
-  <div class="chart-area">
-    <canvas id="myChart" width="550" height="350"></canvas>
-  </div>
-  <div class="chart-data-edit">
-    <label>Modifier une valeur : </label>
-    <select id="chartCellSelect"></select>
-    <input type="number" id="chartCellVal" min="0" max="100" value="30">
-    <button class="btn btn-apply" id="btnApplyChart">Appliquer</button>
-  </div>
+    <div class="dollar-lab">
+      <div class="param-box">
+        <label>Cellule <strong>D1</strong> (Constante / TVA en %) :</label>
+        <input type="number" id="fixedParamVal" value="21">
+        <span class="badge badge-blue">Modifie ce chiffre !</span>
+      </div>
 
-  <div class="excel-steps">
-    <h3>📋 Comment créer ce graphique dans Excel</h3>
-    <ol>
-      <li><strong>Prépare tes données :</strong>
-        <div class="mini-table">
-          <table>
-            <tr><th>A</th><th>B</th></tr>
-            <tr><td>Janvier</td><td>30</td></tr>
-            <tr><td>Février</td><td>45</td></tr>
-            <tr><td>Mars</td><td>60</td></tr>
-            <tr><td>Avril</td><td>40</td></tr>
-            <tr><td>Mai</td><td>70</td></tr>
-          </table>
-        </div>
-      </li>
-      <li><strong>Sélectionne</strong> la plage A1:B6 (les libellés + les valeurs)</li>
-      <li>Onglet <strong>Insertion</strong> → groupe « Graphiques » → clique sur <strong>Histogramme</strong> (barres) → premier modèle</li>
-      <li>Le graphe apparaît ! Clique dessus pour le sélectionner (poignées vertes)</li>
-      <li><strong>Changer de type :</strong> Clique droit sur le graphe → <strong>Changer le type de graphique</strong> → choisis « Courbe » ou « Secteurs » (camembert)</li>
-      <li><strong>Titre :</strong> Clique sur le titre du graphe → tape ton titre. Ou : bouton « + » à droite du graphe → coche « Titre d'axe X » et « Titre d'axe Y »</li>
-      <li><strong>Couleurs :</strong> Clique sur les barres → onglet <strong>Mise en forme</strong> → Remplissage → choisis ta couleur</li>
-      <li><strong>Modifier une valeur :</strong> Change le 30 en A2 → le graphe se met à jour <strong>automatiquement</strong> (c'est lié aux cellules !)</li>
-      <li>💡 Astuce : <strong>Insertion → Graphiques → Graphique recommandé</strong> → Excel te propose le type le plus adapté à tes données</li>
-    </ol>
-  </div>
+      <div class="table-controls">
+        <button class="btn btn-reset" id="btnModeHardcoded">❌ Mauvais : <code>=B2*1.21</code></button>
+        <button class="btn btn-filter" id="btnModeRelative">⚠️ Piège : <code>=B2*D1</code> (étiré)</button>
+        <button class="btn btn-sort" id="btnModeAbsolute">✅ Pro : <code>=B2*(1+$D$1/100)</code></button>
+      </div>
 
-  <div class="tip-box">
-    <strong>🔑 Le principe clé :</strong> Un graphique Excel est un <em>miroir</em> des cellules. Tu changes une valeur dans le tableau → le graphe bouge. Tu supprimes une ligne → la barre disparaît. C'est pour ça qu'on dit « le graphe est lié aux données ».
-  </div>
-</section>
+      <table class="data-table">
+        <thead>
+          <tr><th>Article</th><th>Prix HT (B)</th><th>Formule étirée (C)</th><th>Prix TTC</th></tr>
+        </thead>
+        <tbody id="dollarBody"></tbody>
+      </table>
+      <div class="anatomy-explanation" id="dollarExplain"></div>
+    </div>
 
-<!-- ═══════════════ SECTION 5 : MISSION BUDGET ═══════════════ -->
-<section class="section" id="sec-mission">
-  <h2>5. 🎯 Mission : le budget du club</h2>
-  <p class="section-desc">Le club a 4 dépenses. Écris les 3 formules dans les cellules vides.</p>
+    <div class="excel-steps">
+      <h3>📋 Le raccourci magique : F4</h3>
+      <ol>
+        <li><code>$D$1</code> : bloque la colonne D <strong>et</strong> la ligne 1 (cellule fixe)</li>
+        <li><code>D$1</code> : bloque uniquement la ligne 1 (utile quand on tire vers le bas)</li>
+        <li><code>$D1</code> : bloque uniquement la colonne D (utile quand on tire vers la droite)</li>
+        <li>💡 Appuie sur la touche <strong>F4</strong> (ou <strong>Fn+F4</strong> sur portable) juste après avoir cliqué sur D1 pour ajouter les <code>$</code> automatiquement !</li>
+      </ol>
+    </div>
+  </section>
 
-  <table class="mission-table">
-    <thead><tr><th>Dépense</th><th>Montant</th></tr></thead>
-    <tbody>
-      <tr><td>Location salle</td><td>120</td></tr>
-      <tr><td>Snacks</td><td>45</td></tr>
-      <tr><td>Transport</td><td>30</td></tr>
-      <tr><td>Matériel</td><td>85</td></tr>
-      <tr class="result-row"><td><strong>TOTAL</strong></td><td><input class="mission-input" id="mTotal" placeholder="=SOMME(...)"></td></tr>
-      <tr class="result-row"><td><strong>MOYENNE</strong></td><td><input class="mission-input" id="mMean" placeholder="=MOYENNE(...)"></td></tr>
-      <tr class="result-row"><td><strong>MAX</strong></td><td><input class="mission-input" id="mMax" placeholder="=MAX(...)"></td></tr>
-    </tbody>
-  </table>
+  <!-- SECTION 5 : TABLEAU INTELLIGENT, LISTE DÉROULANTE & MISE EN FORME -->
+  <section class="section" id="sec-smart">
+    <h2>2. Tableau (Ctrl+T), Liste déroulante & Couleurs auto</h2>
+    <p class="section-desc">Teste ces 3 outils indispensables dans ce mini-tableau interactif :</p>
 
-  <div class="mission-actions">
-    <button class="btn btn-check" id="btnCheckMission">✓ J'ai fini — Vérifier</button>
-    <button class="btn btn-solution" id="btnShowSolution">👁 Voir la solution</button>
-  </div>
-  <div class="mission-feedback" id="missionFeedback"></div>
-  <div class="solution-panel" id="solutionPanel">
-    <p>✅ <code>=SOMME(B1:B4)</code> → 280</p>
-    <p>✅ <code>=MOYENNE(B1:B4)</code> → 70</p>
-    <p>✅ <code>=MAX(B1:B4)</code> → 120</p>
-  </div>
+    <div class="smart-controls">
+      <label>🎨 Seuil Mise en forme conditionnelle (vert si note ≥) : <strong id="condThresholdVal">12</strong></label>
+      <input type="range" id="condThreshold" min="8" max="18" value="12">
+    </div>
 
-  <div class="excel-steps">
-    <h3>📋 Dans Excel réel</h3>
-    <ol>
-      <li>Les 4 montants sont en <strong>B1:B4</strong></li>
-      <li>En <strong>B5</strong> (TOTAL) : tape <code>=SOMME(B1:B4)</code> → Entrée → 280</li>
-      <li>En <strong>B6</strong> (MOYENNE) : tape <code>=MOYENNE(B1:B4)</code> → Entrée → 70</li>
-      <li>En <strong>B7</strong> (MAX) : tape <code>=MAX(B1:B4)</code> → Entrée → 120</li>
-      <li>💡 Si tu changes « Snacks » de 45 à 50, les 3 résultats se recalculent tout seuls</li>
-    </ol>
-  </div>
-</section>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Étudiant</th>
+          <th>Statut (Liste déroulante)</th>
+          <th>Note /20</th>
+          <th>Résultat (Formule auto du Tableau)</th>
+        </tr>
+      </thead>
+      <tbody id="smartTableBody"></tbody>
+    </table>
 
-<!-- ═══════════════ SECTION 6 : EXERCICE ═══════════════ -->
-<section class="section" id="sec-exo">
-  <h2>6. ✏️ Exercice : notes de l'UE</h2>
+    <div class="mission-actions" style="margin-top: 12px;">
+      <button class="btn btn-sort" id="btnAddTableRow">➕ Ajouter une ligne au Tableau</button>
+    </div>
 
-  <div class="exercise-box">
-    <p><strong>Énoncé :</strong> Voici les notes de 6 étudiants en Statistiques :</p>
-    <table class="exercise-table">
-      <thead><tr><th>Étudiant</th><th>TP1</th><th>TP2</th><th>Examen</th></tr></thead>
+    <div class="excel-steps">
+      <h3>📋 Comment le faire dans Excel</h3>
+      <ol>
+        <li><strong>Vrai Tableau (Ctrl+T) :</strong> Sélectionne tes données → <strong>Ctrl + T</strong>. Dès que tu écris une formule sur la 1ère ligne, elle <strong>s'étend toute seule</strong> sur toute la colonne, et s'applique même aux nouvelles lignes ajoutées !</li>
+        <li><strong>Liste déroulante :</strong> Sélectionne les cellules → onglet <strong>Données</strong> → <strong>Validation des données</strong> → Autoriser : <strong>Liste</strong> → tape <code>Présent;Absent;Dispensé</code>.</li>
+        <li><strong>Mise en forme conditionnelle :</strong> Sélectionne les notes → onglet <strong>Accueil</strong> → <strong>Mise en forme conditionnelle</strong> → <em>Règles de mise en surbrillance des cellules</em> → <em>Supérieur à...</em> → choisis la couleur verte !</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ONGLET 3 : GRAPHES & LABO                                          -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<main class="tab-panel" id="tab-lvl3">
+
+  <!-- SECTION 6 : GRAPHIQUE AVANCÉ (TENDANCE, R², LOG, AXES) -->
+  <section class="section" id="sec-chart">
+    <h2>1. Le graphique de labo : Tendance, R² & Axes</h2>
+    <p class="section-desc">Modifie le type, ajoute la courbe de tendance ($R^2$) ou passe en échelle logarithmique.</p>
+
+    <div class="chart-controls">
+      <button class="btn btn-chart active" data-type="scatter">🔵 Nuage (Labo)</button>
+      <button class="btn btn-chart" data-type="bar">📊 Barres</button>
+      <button class="btn btn-chart" data-type="line">📈 Courbe</button>
+    </div>
+
+    <div class="lab-controls">
+      <label class="toggle-pill">
+        <input type="checkbox" id="toggleTrendline"> 📈 Courbe de tendance + Équation + R²
+      </label>
+      <label class="toggle-pill">
+        <input type="checkbox" id="toggleLogScale"> 📐 Axe Y Logarithmique
+      </label>
+      <div class="axis-limits">
+        <span>Axe Y Min : <input type="number" id="axisYMin" value="0" style="width:65px"></span>
+        <span>Max : <input type="number" id="axisYMax" value="120" style="width:65px"></span>
+        <button class="btn btn-apply" id="btnApplyAxis">Appliquer axes</button>
+      </div>
+    </div>
+
+    <div id="trendlineEquationBox" class="tip-box" style="display:none; text-align:center;"></div>
+
+    <div class="chart-area">
+      <canvas id="myChart" width="550" height="330"></canvas>
+    </div>
+
+    <div class="chart-data-edit">
+      <label>Modifier un point (X) : </label>
+      <select id="chartCellSelect"></select>
+      <input type="number" id="chartCellVal" min="1" max="1000" value="10">
+      <button class="btn btn-apply" id="btnApplyChart">Appliquer</button>
+    </div>
+
+    <div class="excel-steps">
+      <h3>📋 Courbe de tendance, Axes & =DROITEREG() dans Excel</h3>
+      <ol>
+        <li><strong>Courbe de tendance + R² :</strong> Clique sur ton graphique → bouton <strong>« + »</strong> en haut à droite → coche <strong>Courbe de tendance</strong> → flèche ▸ → <em>Autres options...</em> → coche <strong>Afficher l'équation sur le graphique</strong> et <strong>Afficher le coefficient de détermination ($R^2$)</strong>.</li>
+        <li><strong>Calculer la pente en cellule (=DROITEREG) :</strong> Pour récupérer la pente $a$ et l'ordonnée à l'origine $b$ de $y = ax + b$ directement dans des cellules : sélectionne 2 cellules côte à côte, tape <code>=DROITEREG(B2:B6; A2:A6)</code> et valide (Ctrl+Maj+Entrée sur anciennes versions).</li>
+        <li><strong>Changer les axes (Limites & Log) :</strong> Double-clique directement sur les chiffres de l'axe Y → panneau à droite → <strong>Options d'axe</strong> (icône barres) → modifie <strong>Minimum / Maximum</strong> ou coche <strong>Échelle logarithmique</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 7 : TRIER & FILTRER -->
+  <section class="section" id="sec-sort">
+    <h2>2. Trier et filtrer rapidement</h2>
+    <p class="section-desc">Clique sur les boutons pour réorganiser le tableau.</p>
+
+    <div class="table-controls">
+      <button class="btn btn-sort" data-col="name">🔤 Trier par nom</button>
+      <button class="btn btn-sort" data-col="age">🔢 Trier par âge</button>
+      <button class="btn btn-sort" data-col="grade">📊 Trier par note</button>
+      <button class="btn btn-filter" id="btnFilter">🔍 Filtrer : note &gt; 12</button>
+      <button class="btn btn-reset" id="btnReset">↺ Réinitialiser</button>
+    </div>
+    <table class="data-table" id="dataTable">
+      <thead>
+        <tr><th>Nom</th><th>Âge</th><th>Note</th></tr>
+      </thead>
+      <tbody id="dataBody"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ONGLET 4 : DÉFIS & QUIZ                                            -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<main class="tab-panel" id="tab-quiz">
+
+  <!-- MISSION BUDGET -->
+  <section class="section" id="sec-mission">
+    <h2>🎯 Mission : le budget du club</h2>
+    <p class="section-desc">Le club a 4 dépenses. Écris les 3 formules dans les cellules vides.</p>
+
+    <table class="mission-table">
+      <thead><tr><th>Dépense</th><th>Montant</th></tr></thead>
       <tbody>
-        <tr><td>Anna</td><td>14</td><td>12</td><td>15</td></tr>
-        <tr><td>Lucas</td><td>8</td><td>11</td><td>9</td></tr>
-        <tr><td>Mia</td><td>16</td><td>18</td><td>14</td></tr>
-        <tr><td>Noah</td><td>10</td><td>9</td><td>12</td></tr>
-        <tr><td>Léa</td><td>13</td><td>15</td><td>16</td></tr>
-        <tr><td>Hugo</td><td>7</td><td>8</td><td>10</td></tr>
+        <tr><td>Location salle</td><td>120</td></tr>
+        <tr><td>Snacks</td><td>45</td></tr>
+        <tr><td>Transport</td><td>30</td></tr>
+        <tr><td>Matériel</td><td>85</td></tr>
+        <tr class="result-row"><td><strong>TOTAL</strong></td><td><input class="mission-input" id="mTotal" placeholder="=SOMME(...)"></td></tr>
+        <tr class="result-row"><td><strong>MOYENNE</strong></td><td><input class="mission-input" id="mMean" placeholder="=MOYENNE(...)"></td></tr>
+        <tr class="result-row"><td><strong>MAX</strong></td><td><input class="mission-input" id="mMax" placeholder="=MAX(...)"></td></tr>
       </tbody>
     </table>
-    <ol>
-      <li>Quelle formule calcule la <strong>moyenne pondérée</strong> (TP1×0.3 + TP2×0.3 + Examen×0.4) pour Anna ?</li>
-      <li>Quelle formule trouve le <strong>meilleur étudiant</strong> ?</li>
-      <li>Combien d'étudiants ont une moyenne pondérée <strong>&gt; 12</strong> ?</li>
-    </ol>
-  </div>
 
-  <button class="btn btn-solution" id="btnExoSolution">👁 Voir la solution</button>
-  <div class="solution-panel" id="exoSolutionPanel">
-    <p><strong>1.</strong> En E2 (ligne Anna) : <code>=B2*0.3 + C2*0.3 + D2*0.4</code> → 13.8. Recopie vers le bas (poignée en bas à droite de la cellule).</p>
-    <p><strong>2.</strong> <code>=INDEX(A2:A7; MATCH(MAX(E2:E7); E2:E7; 0))</code> → « Mia ». Ou plus simple : trie par E (moyenne) en décroissant.</p>
-    <p><strong>3.</strong> <code>=NB.SI(E2:E7;">12")</code> → 3 (Anna 13.8, Mia 15.8, Léa 14.6)</p>
-  </div>
+    <div class="mission-actions">
+      <button class="btn btn-check" id="btnCheckMission">✓ J'ai fini — Vérifier</button>
+      <button class="btn btn-solution" id="btnShowSolution">👁 Voir la solution</button>
+    </div>
+    <div class="mission-feedback" id="missionFeedback"></div>
+    <div class="solution-panel" id="solutionPanel">
+      <p>✅ <code>=SOMME(B1:B4)</code> → 280</p>
+      <p>✅ <code>=MOYENNE(B1:B4)</code> → 70</p>
+      <p>✅ <code>=MAX(B1:B4)</code> → 120</p>
+    </div>
+  </section>
 
-  <div class="excel-steps">
-    <h3>📋 Dans Excel réel</h3>
-    <ol>
-      <li>Crée une colonne <strong>E</strong> « Moyenne pondérée »</li>
-      <li>En E2 : <code>=B2*0.3 + C2*0.3 + D2*0.4</code></li>
-      <li><strong>Recopie :</strong> clique sur E2 → passe la souris en bas à droite de la cellule → elle devient une <strong>croix noire +</strong> → clique-glisse jusqu'à E7</li>
-      <li>Pour le meilleur : <code>=INDEX(A2:A7; MATCH(MAX(E2:E7); E2:E7; 0))</code></li>
-      <li>Pour le compte : <code>=NB.SI(E2:E7;">12")</code></li>
-    </ol>
-  </div>
-</section>
+  <!-- MINI-TEST -->
+  <section class="section" id="sec-quiz">
+    <h2>🧪 Mini-test (8 questions)</h2>
+    <p class="section-desc">Teste tous les niveaux que tu viens de voir !</p>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
 
-<!-- ═══════════════ SECTION 7 : MINI-TEST ═══════════════ -->
-<section class="section" id="sec-quiz">
-  <h2>7. 🧪 Mini-test</h2>
-  <p class="section-desc">5 questions. Réponse immédiate. Pas de note, juste pour toi.</p>
-  <div class="quiz-container" id="quizContainer"></div>
-  <div class="quiz-result" id="quizResult"></div>
-</section>
+</main>
 
 <!-- ═══════════════ FOOTER ═══════════════ -->
 <footer class="footer">
