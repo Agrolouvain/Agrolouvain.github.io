@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML / CSS / JS — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-web">
+
+<header class="hero">
+  <h1 class="title-outline">🌐 HTML · CSS · JS</h1>
+  <p class="subtitle">Comment fonctionne ce site web : Squelette, Peinture et Cerveau</p>
+  <div class="badges">
+    <span class="badge badge-orange">&lt;html&gt; Structure</span>
+    <span class="badge badge-blue">.css { Style }</span>
+    <span class="badge badge-green">JavaScript Action</span>
+    <span class="badge badge-purple">F12 Inspecter</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="web-lvl1">🟢 Niveau 1 : La métaphore de la Maison</button>
+  <button class="tab-btn" data-tab="web-lvl2">🟡 Niveau 2 : Mini-bac à sable en direct</button>
+  <button class="tab-btn" data-tab="web-quiz">🎯 Mini-test</button>
+</nav>
+
+<main class="tab-panel active" id="web-lvl1">
+  <section class="section">
+    <h2>1. Les 3 langages du navigateur</h2>
+    <p class="section-desc">Chaque page web est fabriquée par l'alliance de trois fichiers complémentaires :</p>
+
+    <div class="cursor-cards">
+      <div class="cursor-card active" data-web="html">
+        <div class="cursor-icon">🧱</div>
+        <strong>HTML (Les murs)</strong>
+        <span>Le contenu et les balises</span>
+      </div>
+      <div class="cursor-card" data-web="css">
+        <div class="cursor-icon">🎨</div>
+        <strong>CSS (La déco)</strong>
+        <span>Couleurs, polices, mise en page</span>
+      </div>
+      <div class="cursor-card" data-web="js">
+        <div class="cursor-icon">⚡</div>
+        <strong>JavaScript (L'électricité)</strong>
+        <span>Clics, calculs, animations</span>
+      </div>
+    </div>
+    <div class="anatomy-explanation" id="webExplain">
+      <strong>🧱 HTML (HyperText Markup Language) :</strong> Définit le squelette avec des balises ouvrantes et fermantes : <code>&lt;h1&gt;Mon titre&lt;/h1&gt;</code>, <code>&lt;p&gt;Paragraphe&lt;/p&gt;</code>, <code>&lt;button&gt;Cliquer&lt;/button&gt;</code>.
+    </div>
+
+    <div class="tip-box">
+      <strong>🕵️ Le super-pouvoir caché (Touche <code>F12</code>) :</strong><br>
+      Appuie sur <strong>F12</strong> (ou <em>Clic droit → Inspecter</em>) sur n'importe quel site web : tu peux voir son code HTML/CSS en direct et même modifier temporairement le texte ou les couleurs de la page !
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="web-lvl2">
+  <section class="section">
+    <h2>1. Teste le trio HTML + CSS + JS en direct</h2>
+    <div class="autofill-lab">
+      <p>Modifie le texte HTML, la couleur CSS et clique sur le bouton JS :</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:12px;">
+        <input type="text" id="webTextInp" value="Bonjour l'UCLouvain !" style="padding:8px; border:2px solid var(--ink); border-radius:8px; font-weight:700;">
+        <input type="color" id="webColorInp" value="#ffd166" style="height:40px; width:60px; border:2px solid var(--ink); border-radius:8px;">
+        <button class="btn btn-check" id="btnWebAnim">⚡ Déclencher JS (Rebond !)</button>
+      </div>
+      <div id="webLiveBox" style="background:#ffd166; border:2.5px solid var(--ink); border-radius:14px; padding:20px; text-align:center; font-size:1.3em; font-weight:900; transition:transform 0.3s;">
+        Bonjour l'UCLouvain !
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="web-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test Web</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const webTexts = {
+    html: '<strong>🧱 HTML (HyperText Markup Language) :</strong> Définit le squelette avec des balises ouvrantes et fermantes : <code>&lt;h1&gt;Mon titre&lt;/h1&gt;</code>, <code>&lt;p&gt;Paragraphe&lt;/p&gt;</code>, <code>&lt;button&gt;Cliquer&lt;/button&gt;</code>.',
+    css: '<strong>🎨 CSS (Cascading Style Sheets) :</strong> Cible les éléments HTML par leur nom, leur <code>.classe</code> ou leur <code>#id</code> pour leur donner des couleurs, des bordures et des ombres.',
+    js: '<strong>⚡ JavaScript (JS) :</strong> Écoute les actions de l’utilisateur (<code>addEventListener("click", ...)</code>) et modifie le HTML ou le CSS instantanément sans recharger la page.'
+  };
+  document.querySelectorAll('.cursor-card').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.cursor-card').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      document.getElementById('webExplain').innerHTML = webTexts[c.dataset.web];
+    });
+  });
+
+  const liveBox = document.getElementById('webLiveBox');
+  document.getElementById('webTextInp').addEventListener('input', (e) => {
+    liveBox.textContent = e.target.value;
+  });
+  document.getElementById('webColorInp').addEventListener('input', (e) => {
+    liveBox.style.background = e.target.value;
+  });
+  document.getElementById('btnWebAnim').addEventListener('click', () => {
+    liveBox.style.transform = 'scale(1.08) rotate(-2deg)';
+    setTimeout(() => { liveBox.style.transform = 'scale(1) rotate(0deg)'; }, 300);
+  });
+
+  const quizData = [
+    { q: 'Quel langage gère uniquement la couleur, la police et la disposition d’une page web ?', opts: ['HTML', 'CSS', 'Python', 'SQL'], correct: 1 },
+    { q: 'Quel langage rend une page web interactive (réaction aux clics, calculs en direct) ?', opts: ['JavaScript', 'CSS', 'LaTeX', 'Markdown'], correct: 0 },
+    { q: 'Quelle touche ouvre les outils de développement (Inspecter) dans le navigateur ?', opts: ['F1', 'F12', 'Échap', 'Suppr'], correct: 1 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 2 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
