@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-word">
+
+<header class="hero">
+  <h1 class="title-outline">📝 Word</h1>
+  <p class="subtitle">Fini la mise en page qui explose à la dernière minute</p>
+  <div class="badges">
+    <span class="badge badge-blue">Titre 1 / Titre 2</span>
+    <span class="badge badge-green">Table des matières auto</span>
+    <span class="badge badge-purple">Ctrl + Entrée</span>
+    <span class="badge badge-orange">Légendes & Figures</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="w-lvl1">🟢 Niveau 1 : Styles & Structure</button>
+  <button class="tab-btn" data-tab="w-lvl2">🟡 Niveau 2 : Rapports & Figures</button>
+  <button class="tab-btn" data-tab="w-quiz">🎯 Mini-test</button>
+</nav>
+
+<!-- ONGLET 1 -->
+<main class="tab-panel active" id="w-lvl1">
+  <section class="section">
+    <h2>1. Les Styles : le secret de la Table des Matières</h2>
+    <p class="section-desc">Si tu mets tes titres en <strong>Gras + Taille 18</strong> à la main, Word ne sait pas que c'est un titre. Applique un vrai <strong>Style</strong> !</p>
+
+    <div class="autofill-lab">
+      <h3>🎮 Simulateur : Construis ton mémoire</h3>
+      <p>Clique sur les boutons pour appliquer des vrais styles Word et regarde la Table des Matières se générer :</p>
+      <div class="table-controls">
+        <button class="btn btn-sort" id="btnToggleStyles">✨ Appliquer les Styles (Titre 1 / Titre 2)</button>
+        <button class="btn btn-reset" id="btnManualStyle">❌ Mode "Bricolage" (Gras à la main)</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:12px;">
+        <div style="background:#f8fafc; padding:12px; border:2px solid var(--ink); border-radius:12px;">
+          <strong>📄 Ton document :</strong>
+          <p id="docTitle1" style="margin:8px 0;">1. Introduction</p>
+          <p style="font-size:0.85em; margin:4px 0;">Texte de l'introduction...</p>
+          <p id="docTitle2" style="margin:8px 0;">1.1 Contexte agro-environnemental</p>
+          <p id="docTitle3" style="margin:8px 0;">2. Matériel et Méthodes</p>
+        </div>
+        <div style="background:#e0f7fa; padding:12px; border:2px solid var(--ink); border-radius:12px;">
+          <strong>📑 Table des matières auto :</strong>
+          <div id="tocPreview" style="margin-top:8px; font-size:0.9em;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="excel-steps">
+      <h3>📋 Comment le faire dans Word</h3>
+      <ol>
+        <li>Sélectionne ton titre → onglet <strong>Accueil</strong> → galerie <strong>Styles</strong> → clique sur <strong>Titre 1</strong> (pour les grands chapitres) ou <strong>Titre 2</strong> (pour les sous-parties).</li>
+        <li><strong>Modifier l'apparence :</strong> Clique droit sur <em>Titre 1</em> → <strong>Modifier</strong> (couleur, police, taille) → tous tes Titres 1 du document changent d'un coup !</li>
+        <li><strong>Générer le sommaire :</strong> Onglet <strong>Références</strong> → <strong>Table des matières</strong> → Table automatique 1.</li>
+        <li>💡 Quand tu ajoutes des pages : clique sur la table → <strong>Mettre à jour la table</strong> → <em>Mettre à jour toute la table</em>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2. Stop aux 15 touches « Entrée » !</h2>
+    <div class="tip-box">
+      <strong>⌨️ Le raccourci vital : <code>Ctrl + Entrée</code> (Saut de page)</strong><br>
+      Pour commencer un chapitre sur une nouvelle page, n'appuie jamais 12 fois sur Entrée (dès que tu rajoutes une phrase au-dessus, tout se décale !). Fais <strong>Ctrl + Entrée</strong>. Active l'icône <strong>¶</strong> (Afficher tout) dans Accueil pour voir les caractères invisibles.
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 2 -->
+<main class="tab-panel" id="w-lvl2">
+  <section class="section">
+    <h2>1. Légendes automatiques & Renvois (Figures / Tableaux)</h2>
+    <p class="section-desc">En sciences / bioingénierie, si tu insères une « Figure 2 » avant l'ancienne « Figure 2 », Word renumérote tout seul si tu utilises les vraies légendes.</p>
+
+    <div class="excel-steps">
+      <h3>📋 Procédure propre en 3 étapes</h3>
+      <ol>
+        <li><strong>Insérer une légende :</strong> Clique droit sur ton graphique/image → <strong>Insérer une légende</strong> → choisis l'étiquette <em>Figure</em> (en dessous) ou <em>Tableau</em> (au-dessus).</li>
+        <li><strong>Citer dans le texte :</strong> N'écris pas « voir Figure 3 » à la main ! Va dans <strong>Références → Renvoi</strong> → Type : <em>Figure</em> → Insérer : <em>Uniquement le texte et le numéro</em>.</li>
+        <li><strong>Tout renuméroter avant de rendre en PDF :</strong> Sélectionne tout le document (<strong>Ctrl + A</strong>) puis appuie sur la touche <strong>F9</strong> pour actualiser tous les numéros !</li>
+      </ol>
+    </div>
+
+    <div class="tip-box">
+      <strong>📄 Toujours exporter en PDF :</strong> Avant d'envoyer un travail sur Moodle ou par mail, fais <strong>Fichier → Exporter → Créer un document PDF</strong>. Cela fige tes polices et ta mise en page quel que soit l'ordinateur du prof.
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 3 : QUIZ -->
+<main class="tab-panel" id="w-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test Word</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const toc = document.getElementById('tocPreview');
+  const t1 = document.getElementById('docTitle1');
+  const t2 = document.getElementById('docTitle2');
+  const t3 = document.getElementById('docTitle3');
+
+  function setWordMode(styled) {
+    if (styled) {
+      t1.style.cssText = 'font-weight:900; color:#0077b6; font-size:1.15em; margin:6px 0;';
+      t2.style.cssText = 'font-weight:800; color:#0096c7; margin:6px 0 6px 14px;';
+      t3.style.cssText = 'font-weight:900; color:#0077b6; font-size:1.15em; margin:6px 0;';
+      toc.innerHTML = `
+        <div><strong>1. Introduction</strong> ........ p. 1</div>
+        <div style="padding-left:14px;">1.1 Contexte agro... p. 2</div>
+        <div><strong>2. Matériel et Méthodes</strong> .. p. 4</div>
+      `;
+    } else {
+      t1.style.cssText = 'font-weight:bold; font-size:1.1em; margin:6px 0;';
+      t2.style.cssText = 'font-weight:bold; margin:6px 0;';
+      t3.style.cssText = 'font-weight:bold; font-size:1.1em; margin:6px 0;';
+      toc.innerHTML = `<span style="color:#c1121f;">⚠️ Aucune entrée de table des matières trouvée ! (Tu n'as pas utilisé les Styles)</span>`;
+    }
+  }
+  setWordMode(false);
+  document.getElementById('btnToggleStyles').addEventListener('click', () => setWordMode(true));
+  document.getElementById('btnManualStyle').addEventListener('click', () => setWordMode(false));
+
+  const quizData = [
+    { q: 'Que faut-il utiliser pour que Word génère une Table des matières automatique ?', opts: ['Mettre en gras et souligner', 'Appliquer les Styles Titre 1, Titre 2...', 'Utiliser une police plus grande', 'Centrer le texte'], correct: 1 },
+    { q: 'Quel raccourci insère un propre saut de page ?', opts: ['Ctrl + Entrée', 'Maj + Espace', 'Alt + F4', '10 fois Entrée'], correct: 0 },
+    { q: 'Comment actualiser tous les numéros de figures et la table des matières d’un coup ?', opts: ['Ctrl + Z', 'Ctrl + A puis F9', 'Ctrl + P', 'Redémarrer Word'], correct: 1 },
+    { q: 'Sous quel format faut-il idéalement rendre un rapport final ?', opts: ['.docx', '.txt', '.pdf', '.xlsx'], correct: 2 }
+  ];
+  renderSimpleQuiz(quizData);
+});
+
+function renderSimpleQuiz(quizData) {
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 3 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
