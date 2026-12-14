@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-python">
+
+<header class="hero">
+  <h1 class="title-outline">🐍 Python</h1>
+  <p class="subtitle">Automatiser ses calculs et tracer ses courbes scientifiques</p>
+  <div class="badges">
+    <span class="badge badge-purple">Variables & Types</span>
+    <span class="badge badge-green">Listes [ ]</span>
+    <span class="badge badge-blue">Boucle for</span>
+    <span class="badge badge-orange">def fonction():</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="py-lvl1">🟢 Niveau 1 : Syntaxe & Listes</button>
+  <button class="tab-btn" data-tab="py-lvl2">🟡 Niveau 2 : Boucles & Fonctions</button>
+  <button class="tab-btn" data-tab="py-quiz">🎯 Mini-test</button>
+</nav>
+
+<!-- ONGLET 1 -->
+<main class="tab-panel active" id="py-lvl1">
+  <section class="section">
+    <h2>1. Les 4 briques de base</h2>
+    <p class="section-desc">Clique sur chaque brique pour voir comment Python stocke l'information :</p>
+
+    <div class="formula-anatomy">
+      <div class="formula-part part-eq" data-explain="<strong>int / float (Nombres) :</strong> <code>n = 42</code> (entier) ou <code>ph = 6.8</code> (décimal avec un <strong>POINT</strong>, jamais une virgule !).">
+        <span class="part-label">6.8</span>
+        <span class="part-desc">float (décimal)</span>
+      </div>
+      <div class="formula-part part-fn" data-explain="<strong>str (Texte) :</strong> Toujours entre guillemets : <code>espece = 'Quercus robur'</code>.">
+        <span class="part-label">"Texte"</span>
+        <span class="part-desc">str (chaîne)</span>
+      </div>
+      <div class="formula-part part-range" data-explain="<strong>list (Liste) :</strong> Entre crochets : <code>mesures = [12, 15, 18]</code>. Attention : le 1er élément est à l'index <strong>0</strong> (<code>mesures[0]</code> vaut 12) !">
+        <span class="part-label">[12, 15]</span>
+        <span class="part-desc">list (index dès 0)</span>
+      </div>
+    </div>
+    <div class="anatomy-explanation" id="pyExplain">👆 Clique sur une brique pour voir son comportement</div>
+
+    <div class="tip-box">
+      <strong>⚠️ Piège classique n°1 :</strong> En Python, les décimales s'écrivent avec un <strong>point</strong> (<code>3.14</code>). Si tu écris <code>3,14</code>, Python crée un <em>tuple</em> (paire de deux nombres) et tes calculs plantent !
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 2 -->
+<main class="tab-panel" id="py-lvl2">
+  <section class="section">
+    <h2>1. L'indentation & les boucles <code>for</code></h2>
+    <p class="section-desc">En Python, pas d'accolades <code>{ }</code> : ce sont les <strong>4 espaces (Tabulation)</strong> après le signe <code>:</code> qui définissent ce qui est dans la boucle ou la fonction.</p>
+
+    <div class="autofill-lab">
+      <h3>🎮 Simulateur de boucle <code>for</code></h3>
+      <p>Modifie le multiplicateur et exécute le script :</p>
+      <pre style="background:#1b4332; color:#b5e48c; padding:14px; border-radius:12px; overflow-x:auto; font-size:0.9em;">
+rendements = [4.2, 5.0, 3.8, 6.1]
+facteur = <input type="number" id="pyFactor" value="2" style="width:55px; font-weight:900; border-radius:6px; text-align:center;">
+
+for r in rendements:
+    print(round(r * facteur, 2))</pre>
+      <button class="btn btn-check" id="btnRunPy">▶ Exécuter le code</button>
+      <div id="pyConsoleOut" style="background:#fff; border:2px solid var(--ink); border-radius:10px; padding:10px; margin-top:10px; font-family:monospace; font-weight:800;">
+        Console prête...
+      </div>
+    </div>
+
+    <div class="excel-steps">
+      <h3>📋 Les 3 librairies scientifiques à connaître</h3>
+      <ol>
+        <li><code>import numpy as np</code> → Calcul matriciel rapide, moyennes (<code>np.mean()</code>), écarts-types (<code>np.std()</code>).</li>
+        <li><code>import pandas as pd</code> → Lire un fichier Excel/CSV en 1 ligne : <code>df = pd.read_excel("donnees.xlsx")</code>.</li>
+        <li><code>import matplotlib.pyplot as plt</code> → Tracer des graphiques scientifiques (<code>plt.plot(x, y)</code>, <code>plt.show()</code>).</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 3 -->
+<main class="tab-panel" id="py-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test Python</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.formula-part').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('.formula-part').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      document.getElementById('pyExplain').innerHTML = p.dataset.explain;
+    });
+  });
+
+  document.getElementById('btnRunPy').addEventListener('click', () => {
+    const f = parseFloat(document.getElementById('pyFactor').value) || 0;
+    const res = [4.2, 5.0, 3.8, 6.1].map(r => (r * f).toFixed(2));
+    document.getElementById('pyConsoleOut').innerHTML = res.join('<br>');
+  });
+
+  const quizData = [
+    { q: 'Si L = [10, 20, 30], que renvoie L[0] ?', opts: ['10', '20', '30', 'Une erreur'], correct: 0 },
+    { q: 'Comment délimite-t-on le contenu d’une boucle for en Python ?', opts: ['Avec { et }', 'Avec begin et end', 'Avec : puis une indentation (4 espaces)', 'Avec des parenthèses'], correct: 2 },
+    { q: 'Quelle librairie permet de tracer des graphiques en Python ?', opts: ['matplotlib.pyplot', 'word.docx', 'math.random', 'html.canvas'], correct: 0 },
+    { q: 'Comment écrit-on le nombre décimal trois virgule cinq en Python ?', opts: ['3,5', '3.5', '"3,5"', '3;5'], correct: 1 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 3 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
