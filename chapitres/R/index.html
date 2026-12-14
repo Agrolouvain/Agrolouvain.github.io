@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R & RStudio — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-r">
+
+<header class="hero">
+  <h1 class="title-outline">📈 R & RStudio</h1>
+  <p class="subtitle">Le roi des statistiques, des tests d'hypothèses et de ggplot2</p>
+  <div class="badges">
+    <span class="badge badge-blue">x &lt;- c(1, 2, 3)</span>
+    <span class="badge badge-green">summary()</span>
+    <span class="badge badge-purple">data$colonne</span>
+    <span class="badge badge-orange">lm(y ~ x)</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="r-lvl1">🟢 Niveau 1 : Vecteurs & Flèche &lt;-</button>
+  <button class="tab-btn" data-tab="r-lvl2">🟡 Niveau 2 : Data.frames & Stats</button>
+  <button class="tab-btn" data-tab="r-quiz">🎯 Mini-test</button>
+</nav>
+
+<!-- ONGLET 1 -->
+<main class="tab-panel active" id="r-lvl1">
+  <section class="section">
+    <h2>1. La flèche <code>&lt;-</code> et les vecteurs <code>c()</code></h2>
+    <p class="section-desc">En R, on stocke une valeur avec une flèche (raccourci RStudio : <strong>Alt + -</strong>) et on regroupe des mesures avec <code>c()</code> (<em>combine</em>).</p>
+
+    <div class="autofill-lab">
+      <h3>🎮 Simulateur de console R</h3>
+      <p>Clique sur une commande R pour voir le résultat calculé sur le vecteur <code>ph &lt;- c(6.2, 6.8, 7.1, 5.9, 6.5)</code> :</p>
+      <div class="table-controls">
+        <button class="btn btn-sort" data-rcmd="mean"><code>mean(ph)</code></button>
+        <button class="btn btn-sort" data-rcmd="sd"><code>sd(ph)</code></button>
+        <button class="btn btn-filter" data-rcmd="idx"><code>ph[1]</code></button>
+        <button class="btn btn-chart" data-rcmd="filter"><code>ph[ph &gt; 6.4]</code></button>
+      </div>
+      <div id="rConsoleOut" class="anatomy-explanation" style="font-family:monospace; margin-top:12px;">
+        Clique sur une fonction R ci-dessus !
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>🆚 R vs Python — La grande différence :</strong><br>
+      En <strong>Python</strong>, le 1er élément d'une liste est <code>L[0]</code>.<br>
+      En <strong>R</strong>, on compte comme les humains : le 1er élément est <strong><code>v[1]</code></strong> !
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 2 -->
+<main class="tab-panel" id="r-lvl2">
+  <section class="section">
+    <h2>1. Manipuler un tableau (<code>data.frame</code>) & Régressions</h2>
+    <div class="excel-steps">
+      <h3>📋 Les commandes vitales en TP de stats</h3>
+      <ol>
+        <li><strong>Accéder à une colonne avec <code>$</code> :</strong> Si ton tableau s'appelle <code>sol</code> et contient une colonne <code>azote</code>, écris <code>sol$azote</code>.</li>
+        <li><strong>Résumé statistique complet :</strong> <code>summary(sol)</code> affiche d'un coup Min, Q1, Médiane, Moyenne, Q3 et Max pour chaque colonne.</li>
+        <li><strong>Régression linéaire (équivalent de DROITEREG) :</strong><br>
+            <code>modele &lt;- lm(rendement ~ azote, data = sol)</code><br>
+            <code>summary(modele)</code> → donne la pente, l'ordonnée à l'origine, le $R^2$ et la <em>p-value</em> !</li>
+        <li><strong>Gérer les cases vides (<code>NA</code>) :</strong> Si une donnée manque, <code>mean(x)</code> renvoie <code>NA</code>. Ajoute toujours <code>mean(x, na.rm = TRUE)</code>.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 3 -->
+<main class="tab-panel" id="r-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test R</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const rOutputs = {
+    mean: '[1] 6.5   (Moyenne arithmétique des 5 mesures de pH)',
+    sd: '[1] 0.4743416   (Écart-type de l’échantillon)',
+    idx: '[1] 6.2   (En R, l’indexation commence à 1, pas à 0 !)',
+    filter: '[1] 6.8 7.1 6.5   (Filtre vectoriel automatique)'
+  };
+  document.querySelectorAll('[data-rcmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('rConsoleOut').textContent = rOutputs[btn.dataset.rcmd];
+    });
+  });
+
+  const quizData = [
+    { q: 'Quelle fonction permet de créer un vecteur de nombres en R ?', opts: ['list(1, 2, 3)', 'c(1, 2, 3)', '[1, 2, 3]', 'vec(1, 2, 3)'], correct: 1 },
+    { q: 'Si v <- c(10, 20, 30), que renvoie v[1] en R ?', opts: ['10', '20', '30', 'NA'], correct: 0 },
+    { q: 'Quel symbole permet d’extraire une colonne d’un data.frame (ex: df...colonne) ?', opts: ['.', '->', '$', '#'], correct: 2 },
+    { q: 'Quel argument ajouter à mean(x) s’il y a des valeurs manquantes (NA) ?', opts: ['ignore = TRUE', 'na.rm = TRUE', 'clean = 1', 'skip.na'], correct: 1 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 3 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
