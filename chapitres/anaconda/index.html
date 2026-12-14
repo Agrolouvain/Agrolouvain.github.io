@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anaconda — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-anaconda">
+
+<header class="hero">
+  <h1 class="title-outline">🟢 Anaconda</h1>
+  <p class="subtitle">La boîte à outils tout-en-un de la Data Science et des sciences</p>
+  <div class="badges">
+    <span class="badge badge-green">Anaconda Navigator</span>
+    <span class="badge badge-blue">Spyder & Jupyter</span>
+    <span class="badge badge-purple">Environments</span>
+    <span class="badge badge-orange">Miniconda</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="ana-lvl1">🟢 Niveau 1 : Qu'est-ce qu'Anaconda ?</button>
+  <button class="tab-btn" data-tab="ana-lvl2">🟡 Niveau 2 : Gérer ses Environnements</button>
+  <button class="tab-btn" data-tab="ana-quiz">🎯 Mini-test</button>
+</nav>
+
+<main class="tab-panel active" id="ana-lvl1">
+  <section class="section">
+    <h2>1. Le couteau suisse scientifique</h2>
+    <p class="section-desc">Installer Python tout seul oblige à installer chaque outil un par un. <strong>Anaconda</strong> installe d'un seul coup Python + 250 librairies scientifiques (NumPy, Pandas, SciPy, Matplotlib) + des éditeurs.</p>
+
+    <div class="cursor-cards">
+      <div class="cursor-card active" data-ana="nav">
+        <div class="cursor-icon">🧭</div>
+        <strong>Navigator</strong>
+        <span>Le lanceur graphique</span>
+      </div>
+      <div class="cursor-card" data-ana="spyder">
+        <div class="cursor-icon">🕷️</div>
+        <strong>Spyder</strong>
+        <span>Le "RStudio" de Python</span>
+      </div>
+      <div class="cursor-card" data-ana="mini">
+        <div class="cursor-icon">🪶</div>
+        <strong>Miniconda</strong>
+        <span>La version légère (50 Mo)</span>
+      </div>
+    </div>
+    <div class="anatomy-explanation" id="anaExplain">
+      <strong>🧭 Anaconda Navigator :</strong> L'interface graphique pour lancer Jupyter, Spyder ou créer un environnement sans taper une seule ligne de commande.
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="ana-lvl2">
+  <section class="section">
+    <h2>1. Créer un environnement dans Anaconda Navigator</h2>
+    <div class="excel-steps">
+      <h3>📋 Sans toucher au terminal (100 % graphique)</h3>
+      <ol>
+        <li>Ouvre <strong>Anaconda Navigator</strong> → clique sur l'onglet <strong>Environments</strong> à gauche.</li>
+        <li>Clique sur <strong>Create</strong> en bas → donne un nom (ex : <code>bio_stats</code>) → choisis la version de Python → <strong>Create</strong>.</li>
+        <li>Pour ajouter une librairie (ex : <code>seaborn</code> ou <code>geopandas</code>) : passe le menu déroulant de <em>Installed</em> à <strong>All</strong>, cherche le paquet, coche-le et clique sur <strong>Apply</strong>.</li>
+        <li>Reviens sur <strong>Home</strong> (vérifie en haut que <em>Applications on : bio_stats</em> est bien sélectionné) et clique sur <strong>Launch</strong> sous Jupyter ou Spyder !</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="ana-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test Anaconda</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const anaTexts = {
+    nav: '<strong>🧭 Anaconda Navigator :</strong> L’interface graphique pour lancer Jupyter, Spyder ou créer un environnement sans taper une seule ligne de commande.',
+    spyder: '<strong>🕷️ Spyder :</strong> Un éditeur Python très apprécié en sciences car il affiche l’explorateur de variables (comme RStudio ou Scilab) à droite de l’écran !',
+    mini: '<strong>🪶 Miniconda :</strong> Contient uniquement Conda et Python sans les 3 Go d’interfaces graphiques. Idéal si ton disque dur est presque plein.'
+  };
+  document.querySelectorAll('.cursor-card').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.cursor-card').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      document.getElementById('anaExplain').innerHTML = anaTexts[c.dataset.ana];
+    });
+  });
+
+  const quizData = [
+    { q: 'Quel outil inclus dans Anaconda ressemble fortement à RStudio avec un explorateur de variables ?', opts: ['Word', 'Spyder', 'Paint', 'Overleaf'], correct: 1 },
+    { q: 'Dans Anaconda Navigator, où crée-t-on une bulle isolée pour un nouveau cours ?', opts: ['Onglet Environments → Create', 'Onglet Community', 'Dans la corbeille', 'Onglet Learning'], correct: 0 },
+    { q: 'Quelle est la version allégée d’Anaconda sans interface graphique lourde ?', opts: ['MicroPython', 'Miniconda', 'BabyConda', 'LitePy'], correct: 1 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 2 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
