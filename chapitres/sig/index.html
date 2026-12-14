@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QGIS & ArcGIS — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-sig">
+
+<header class="hero">
+  <h1 class="title-outline">🗺️ QGIS & ArcGIS</h1>
+  <p class="subtitle">Systèmes d'Information Géographique : analyser le territoire en couches</p>
+  <div class="badges">
+    <span class="badge badge-green">Vecteur vs Raster</span>
+    <span class="badge badge-blue">SCR (Lambert 72 / WGS84)</span>
+    <span class="badge badge-orange">Table attributaire</span>
+    <span class="badge badge-purple">Zone tampon (Buffer)</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="sig-lvl1">🟢 Niveau 1 : Vecteur, Raster & Projections</button>
+  <button class="tab-btn" data-tab="sig-lvl2">🟡 Niveau 2 : QGIS vs ArcGIS & Outils clés</button>
+  <button class="tab-btn" data-tab="sig-quiz">🎯 Mini-test</button>
+</nav>
+
+<main class="tab-panel active" id="sig-lvl1">
+  <section class="section">
+    <h2>1. Les 2 familles de données géographiques</h2>
+    <p class="section-desc">Un SIG empile des calques transparents. Clique sur chaque type pour comprendre la différence :</p>
+
+    <div class="cursor-cards">
+      <div class="cursor-card active" data-sig="vec">
+        <div class="cursor-icon">📍</div>
+        <strong>Couche Vecteur</strong>
+        <span>Points, Lignes, Polygones</span>
+      </div>
+      <div class="cursor-card" data-sig="ras">
+        <div class="cursor-icon">🟩</div>
+        <strong>Couche Raster</strong>
+        <span>Grille de pixels (MNT, Satellite)</span>
+      </div>
+      <div class="cursor-card" data-sig="crs">
+        <div class="cursor-icon">🌐</div>
+        <strong>SCR (Projection)</strong>
+        <span>WGS84 vs Belge Lambert</span>
+      </div>
+    </div>
+    <div class="anatomy-explanation" id="sigExplain">
+      <strong>📍 Vecteur (.shp, .gpkg) :</strong> Des objets précis liés à un tableau Excel (la <em>table attributaire</em>). Ex : arbres (points), rivières (lignes), parcelles agricoles (polygones).
+    </div>
+
+    <div class="tip-box">
+      <strong>🇧🇪 Piège belge classique (SCR) :</strong><br>
+      • <strong>EPSG:4326 (WGS 84) :</strong> Coordonnées GPS en degrés (Latitude / Longitude).<br>
+      • <strong>EPSG:31370 (Belge Lambert 72) ou 3812 (Lambert 2008) :</strong> Coordonnées en <strong>mètres</strong> ! Indispensable si tu veux calculer une surface en hectares ou un périmètre en mètres !
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="sig-lvl2">
+  <section class="section">
+    <h2>1. QGIS vs ArcGIS Pro & Outils de géotraitement</h2>
+    <div class="excel-steps">
+      <h3>📋 Ce qu'il faut retenir en TP de cartographie</h3>
+      <ol>
+        <li><strong>QGIS vs ArcGIS :</strong> Les concepts sont <strong>100 % identiques</strong> ! <strong>QGIS</strong> est gratuit et open-source (Windows/Mac/Linux). <strong>ArcGIS Pro</strong> (Esri) est le standard pro sous Windows (licence fournie par l'UCLouvain).</li>
+        <li><strong>Zone tampon (Buffer) :</strong> Crée un périmètre de sécurité autour d'un objet (ex : zone sans pesticides de 10 m autour d'un cours d'eau).</li>
+        <li><strong>Découper (Clip) & Intersection :</strong> Découpe une couche nationale (ex : occupation du sol de Wallonie) uniquement sur la limite de ta commune ou de ton bassin versant.</li>
+        <li><strong>⚠️ Attention aux Shapefiles (<code>.shp</code>) :</strong> Un shapefile est composé de 4 à 6 fichiers liés (<code>.shp</code>, <code>.shx</code>, <code>.dbf</code>, <code>.prj</code>). Ne déplace jamais le <code>.shp</code> tout seul ! Préfère le format moderne <strong>GeoPackage (<code>.gpkg</code>)</strong> en 1 seul fichier.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="sig-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test SIG (QGIS / ArcGIS)</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const sigTexts = {
+    vec: '<strong>📍 Vecteur (.shp, .gpkg) :</strong> Des objets précis liés à un tableau Excel (la <em>table attributaire</em>). Ex : arbres (points), rivières (lignes), parcelles agricoles (polygones).',
+    ras: '<strong>🟩 Raster (.tif) :</strong> Une image composée de pixels où chaque pixel contient une valeur numérique (altitude d’un MNT, température, indice NDVI satellite).',
+    crs: '<strong>🌐 SCR (Système de Coordonnées de Référence) :</strong> Aplatir la Terre ronde sur un écran plat. Si deux couches n’ont pas le même SCR, elles peuvent se retrouver à 500 km l’une de l’autre !'
+  };
+  document.querySelectorAll('.cursor-card').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.cursor-card').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      document.getElementById('sigExplain').innerHTML = sigTexts[c.dataset.sig];
+    });
+  });
+
+  const quizData = [
+    { q: 'Quel type de couche représente une parcelle agricole ou une rivière sous forme géométrique ?', opts: ['Couche Raster', 'Couche Vecteur', 'Fichier MP3', 'Tableau croisé'], correct: 1 },
+    { q: 'Quel outil permet de tracer une bande de protection de 15 m autour d’un ruisseau ?', opts: ['Zone tampon (Buffer)', 'Fusionner', 'Reprojeter', 'Calculatrice raster'], correct: 0 },
+    { q: 'Pourquoi faut-il utiliser une projection métrique (comme Belge Lambert) plutôt que WGS84 (degrés) ?', opts: ['Pour changer les couleurs', 'Pour calculer des distances et des surfaces en mètres / hectares', 'Pour ouvrir ArcGIS sur Mac', 'Pour réduire le poids du fichier'], correct: 1 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 2 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
