@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Ordinateur — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-hardware">
+
+<header class="hero">
+  <h1 class="title-outline">🖥️ L'Ordinateur</h1>
+  <p class="subtitle">CPU, RAM, GPU, Stockage : comprendre ce qui tourne sous le capot</p>
+  <div class="badges">
+    <span class="badge badge-purple">🧠 CPU</span>
+    <span class="badge badge-blue">📋 RAM</span>
+    <span class="badge badge-orange">🎮 GPU</span>
+    <span class="badge badge-green">🗄️ SSD</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="hw-lvl1">🟢 Niveau 1 : La métaphore du Bureau</button>
+  <button class="tab-btn" data-tab="hw-lvl2">🟡 Niveau 2 : Pourquoi ça rame ?</button>
+  <button class="tab-btn" data-tab="hw-quiz">🎯 Mini-test</button>
+</nav>
+
+<!-- ONGLET 1 -->
+<main class="tab-panel active" id="hw-lvl1">
+  <section class="section">
+    <h2>1. Les 4 composants clés (métaphore de l'étudiant)</h2>
+    <p class="section-desc">Clique sur chaque composant pour comprendre son rôle concret :</p>
+
+    <div class="cursor-cards">
+      <div class="cursor-card active" data-hw="cpu">
+        <div class="cursor-icon">🧠</div>
+        <strong>CPU (Processeur)</strong>
+        <span>Le cerveau polyvalent</span>
+      </div>
+      <div class="cursor-card" data-hw="ram">
+        <div class="cursor-icon">📋</div>
+        <strong>RAM (Mémoire vive)</strong>
+        <span>La taille de ton bureau</span>
+      </div>
+      <div class="cursor-card" data-hw="gpu">
+        <div class="cursor-icon">🎮</div>
+        <strong>GPU (Carte graphique)</strong>
+        <span>L'armée de calculateurs</span>
+      </div>
+      <div class="cursor-card" data-hw="ssd">
+        <div class="cursor-icon">🗄️</div>
+        <strong>SSD (Stockage)</strong>
+        <span>Ton armoire à classeurs</span>
+      </div>
+    </div>
+
+    <div class="anatomy-explanation" id="hwExplain" style="text-align:left; line-height:1.6;"></div>
+  </section>
+</main>
+
+<!-- ONGLET 2 -->
+<main class="tab-panel" id="hw-lvl2">
+  <section class="section">
+    <h2>1. Diagnostic rapide : Quel composant limite ton PC ?</h2>
+    <div class="excel-steps">
+      <h3>🩺 Reconnaître le goulot d'étranglement</h3>
+      <ol>
+        <li><strong>Tu ouvres 35 onglets Chrome + Excel + RStudio et tout se fige :</strong> C'est la <strong>RAM</strong> qui est pleine (8 Go est juste aujourd'hui, 16 Go est confortable). Dès que tu éteins le PC, la RAM se vide !</li>
+        <li><strong>Un gros script Python ou une boucle de simulation met 10 minutes :</strong> C'est le <strong>CPU</strong> (ou le <strong>GPU</strong> si tu fais de l'IA / imagerie satellite / modélisation 3D).</li>
+        <li><strong>Le PC met 2 minutes à démarrer ou ouvrir Word :</strong> C'est un vieux disque dur mécanique (HDD) au lieu d'un <strong>SSD</strong>.</li>
+        <li>💡 <strong>Raccourci diagnostic :</strong> <code>Ctrl + Maj + Échap</code> sur Windows (ou <em>Moniteur d'activité</em> sur Mac) affiche en direct quel composant est à 100 % !</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 3 -->
+<main class="tab-panel" id="hw-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test Matériel</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const hwTexts = {
+    cpu: '<strong>🧠 CPU (Central Processing Unit) :</strong> C’est toi en train de réfléchir. Il possède quelques cœurs très rapides (ex : 8 cœurs) capables d’exécuter des tâches complexes les unes après les autres (lancer Windows, faire tourner une macro Excel, compiler du code).',
+    ram: '<strong>📋 RAM (Random Access Memory) :</strong> C’est la surface de ton bureau. Plus ton bureau est grand (16 Go ou 32 Go), plus tu peux étaler de cours, d’onglets et de tableaux ouverts en même temps sans devoir les ranger dans l’armoire. <em>Attention : elle s’efface quand on coupe le courant !</em>',
+    gpu: '<strong>🎮 GPU (Graphics Processing Unit) :</strong> Au lieu de 8 génies (CPU), le GPU contient des <strong>milliers de petits ouvriers</strong> qui font tous la même opération simple en même temps (calcul matriciel). Indispensable pour la 3D, les jeux, la cartographie SIG lourde et l’Intelligence Artificielle.',
+    ssd: '<strong>🗄️ SSD / Disque dur :</strong> C’est ton armoire à archives. Même quand tu éteins l’ordinateur, tes fichiers PDF, photos et scripts y restent stockés (ex : 512 Go ou 1 To). Un SSD est 10× plus rapide qu’un ancien disque dur à plateau (HDD).'
+  };
+
+  const hwBox = document.getElementById('hwExplain');
+  hwBox.innerHTML = hwTexts.cpu;
+
+  document.querySelectorAll('.cursor-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.cursor-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      hwBox.innerHTML = hwTexts[card.dataset.hw];
+    });
+  });
+
+  const quizData = [
+    { q: 'Quelle mémoire s’efface complètement dès que l’on éteint l’ordinateur ?', opts: ['Le disque SSD', 'La RAM (mémoire vive)', 'La clé USB', 'Le CPU'], correct: 1 },
+    { q: 'Pourquoi utilise-t-on un GPU pour l’Intelligence Artificielle et la 3D ?', opts: ['Parce qu’il a plus de stockage', 'Parce qu’il possède des milliers de cœurs capables de calculer en parallèle', 'Parce qu’il remplace le clavier', 'Parce qu’il consomme zéro énergie'], correct: 1 },
+    { q: 'Tu manques d’espace pour stocker 200 Go de photos de terrain : que dois-tu agrandir ?', opts: ['La RAM', 'Le stockage (SSD / Disque dur)', 'Le CPU', 'L’écran'], correct: 1 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 2 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
