@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jupyter Notebook — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-jupyter">
+
+<header class="hero">
+  <h1 class="title-outline">📓 Jupyter</h1>
+  <p class="subtitle">Le cahier de laboratoire interactif : texte, équations et code réunis</p>
+  <div class="badges">
+    <span class="badge badge-orange">Code vs Markdown</span>
+    <span class="badge badge-green">Maj + Entrée</span>
+    <span class="badge badge-blue">Kernel (Noyau)</span>
+    <span class="badge badge-purple">.ipynb</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="j-lvl1">🟢 Niveau 1 : Les 2 types de cellules</button>
+  <button class="tab-btn" data-tab="j-lvl2">🟡 Niveau 2 : Raccourcis & Kernel</button>
+  <button class="tab-btn" data-tab="j-quiz">🎯 Mini-test</button>
+</nav>
+
+<!-- ONGLET 1 -->
+<main class="tab-panel active" id="j-lvl1">
+  <section class="section">
+    <h2>1. Cellule Code vs Cellule Markdown</h2>
+    <p class="section-desc">Un fichier <code>.ipynb</code> est une succession de blocs appelés <strong>cellules</strong>. Bascule entre les deux modes ci-dessous :</p>
+
+    <div class="autofill-lab">
+      <div class="table-controls">
+        <button class="btn btn-sort active" id="btnCellCode">💻 Mode Code (Python)</button>
+        <button class="btn btn-filter" id="btnCellMd">📝 Mode Markdown (Texte & Maths)</button>
+        <button class="btn btn-check" id="btnRunCell">▶ Maj + Entrée (Exécuter)</button>
+      </div>
+      <div id="nbCellInput" style="background:#fff; border:2px solid var(--ink); border-left:8px solid #f77f00; border-radius:10px; padding:12px; font-family:monospace; margin-top:10px;"></div>
+      <div id="nbCellOutput" style="background:#f8fafc; border:2px dashed var(--ink); border-radius:10px; padding:12px; margin-top:8px;"></div>
+    </div>
+
+    <div class="tip-box">
+      <strong>🧠 Attention à l'ordre d'exécution !</strong><br>
+      Dans Jupyter, ce n'est pas l'ordre visuel de haut en bas qui compte, mais les petits numéros entre crochets <code>[1]</code>, <code>[2]</code>, <code>[3]</code> à gauche des cellules. Si tu exécutes la cellule du bas avant celle du haut, Python ne connaît pas encore tes variables !
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 2 -->
+<main class="tab-panel" id="j-lvl2">
+  <section class="section">
+    <h2>1. Mode Commande (Bleu) vs Mode Édition (Vert)</h2>
+    <div class="excel-steps">
+      <h3>⌨️ Les 5 raccourcis qui changent la vie</h3>
+      <ol>
+        <li><strong><code>Maj + Entrée</code> :</strong> Exécute la cellule actuelle et passe à la suivante.</li>
+        <li><strong><code>Échap</code> :</strong> Passe en <em>Mode Commande</em> (bordure bleue, tu agis sur les blocs).</li>
+        <li><strong>En Mode Commande — touche <code>A</code> :</strong> Insère une cellule au-dessus (<em>Above</em>).</li>
+        <li><strong>En Mode Commande — touche <code>B</code> :</strong> Insère une cellule en dessous (<em>Below</em>).</li>
+        <li><strong>En Mode Commande — touche <code>M</code> :</strong> Transforme la cellule en texte Markdown (et <code>Y</code> pour revenir en Code).</li>
+        <li><strong>🔄 Kernel bloqué (<code>[*]</code> infini) :</strong> Menu <strong>Kernel → Restart & Run All</strong> relance tout proprement de zéro (toujours faire ça avant de rendre un TP !).</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 3 -->
+<main class="tab-panel" id="j-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test Jupyter</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  let cellMode = 'code';
+  const cellIn = document.getElementById('nbCellInput');
+  const cellOut = document.getElementById('nbCellOutput');
+
+  function loadCell() {
+    if (cellMode === 'code') {
+      cellIn.textContent = 'biomasse = [120, 145, 132]\nprint("Moyenne :", sum(biomasse)/len(biomasse))';
+      cellOut.innerHTML = '<em>Clique sur "Maj + Entrée" pour exécuter le code...</em>';
+    } else {
+      cellIn.textContent = '## Analyse de la biomasse\nLa formule utilisée est : $M = \\frac{1}{n} \\sum x_i$';
+      cellOut.innerHTML = '<em>Clique sur "Maj + Entrée" pour afficher le rendu Markdown...</em>';
+    }
+  }
+  loadCell();
+
+  document.getElementById('btnCellCode').addEventListener('click', () => { cellMode = 'code'; loadCell(); });
+  document.getElementById('btnCellMd').addEventListener('click', () => { cellMode = 'md'; loadCell(); });
+  document.getElementById('btnRunCell').addEventListener('click', () => {
+    if (cellMode === 'code') cellOut.innerHTML = '<strong>[1] Out :</strong> Moyenne : 132.33333333333334';
+    else cellOut.innerHTML = '<h3 style="margin:0;">Analyse de la biomasse</h3><p style="margin:4px 0 0;">La formule utilisée est : <strong>M = (1/n) Σ xᵢ</strong></p>';
+  });
+
+  const quizData = [
+    { q: 'Quel raccourci exécute une cellule Jupyter ?', opts: ['Ctrl + S', 'Maj + Entrée', 'Alt + F4', 'Échap'], correct: 1 },
+    { q: 'Que signifie [*] à gauche d’une cellule ?', opts: ['La cellule est en cours d’exécution', 'La cellule est supprimée', 'C’est une cellule texte', 'Le fichier est sauvegardé'], correct: 0 },
+    { q: 'Que faut-il faire avant de remettre un notebook à un professeur ?', opts: ['Supprimer les graphiques', 'Kernel → Restart & Run All pour vérifier que tout tourne dans l’ordre', 'Renommer en .docx', 'Effacer le Markdown'], correct: 1 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 2 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
