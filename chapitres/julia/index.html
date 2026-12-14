@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julia — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-julia">
+
+<header class="hero">
+  <h1 class="title-outline">🟣 Julia</h1>
+  <p class="subtitle">Aussi simple à lire que Python, aussi rapide que le C</p>
+  <div class="badges">
+    <span class="badge badge-purple">Index dès 1</span>
+    <span class="badge badge-green">f(x) = 2x + 1</span>
+    <span class="badge badge-blue">Broadcasting f.(x)</span>
+    <span class="badge badge-orange">using Pkg</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="jl-lvl1">🟢 Niveau 1 : Syntaxe mathématique</button>
+  <button class="tab-btn" data-tab="jl-lvl2">🟡 Niveau 2 : Broadcasting & Paquets</button>
+  <button class="tab-btn" data-tab="jl-quiz">🎯 Mini-test</button>
+</nav>
+
+<main class="tab-panel active" id="jl-lvl1">
+  <section class="section">
+    <h2>1. Écrire comme en mathématiques</h2>
+    <p class="section-desc">Julia a été conçu pour les scientifiques. Une fonction tient sur une ligne et les coefficients s'écrivent sans signe <code>*</code> :</p>
+
+    <pre style="background:#581c87; color:#f3e8ff; padding:16px; border-radius:14px; border:2.5px solid var(--ink); font-size:0.95em; overflow-x:auto;">
+# Fonction mathématique directe :
+f(x) = 3x^2 + 2x + 1
+
+# Tableaux (comme en R, l'index commence à 1 !) :
+v = [10, 20, 30]
+println(v[1])   # Affiche 10
+
+# Boucle (toujours fermée par le mot-clé "end") :
+for i in 1:5
+    println(f(i))
+end</pre>
+
+    <div class="tip-box">
+      <strong>💡 Le mot-clé <code>end</code> :</strong> Contrairement à Python (qui utilise uniquement l'indentation), en Julia tout bloc (<code>for</code>, <code>if</code>, <code>function</code>) se ferme explicitement avec <strong><code>end</code></strong>.
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="jl-lvl2">
+  <section class="section">
+    <h2>1. Le Broadcasting (le point magique <code>.</code>) & <code>Pkg</code></h2>
+    <div class="excel-steps">
+      <h3>📋 Les 3 réflexes Julia</h3>
+      <ol>
+        <li><strong>Appliquer n'importe quelle fonction à tout un vecteur (Broadcasting) :</strong> Si <code>x = [1, 2, 3]</code> et <code>f(x) = 2x + 1</code>, écris simplement <code>f.(x)</code> ou <code>sin.(x)</code> avec un <strong>point</strong> avant la parenthèse !</li>
+        <li><strong>Installer une librairie :</strong> Dans le terminal Julia (REPL), tape <code>]</code> pour passer en mode gestionnaire de paquets (prompt bleu <code>pkg></code>), puis tape <code>add Plots DataFrames</code> (et <em>Backspace</em> pour revenir).</li>
+        <li><strong>Importer un paquet dans ton code :</strong> <code>using Plots</code>.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<main class="tab-panel" id="jl-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test Julia</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const quizData = [
+    { q: 'À quel indice commence le premier élément d’un tableau en Julia ?', opts: ['0 (comme Python)', '1 (comme R et les maths)', '-1', 'Selon le type'], correct: 1 },
+    { q: 'Comment appliquer une fonction f(x) à chaque élément d’un vecteur v en Julia ?', opts: ['f(v)', 'f.(v) (avec un point)', 'map_all(f, v)', 'f->v'], correct: 1 },
+    { q: 'Par quel mot-clé se termine une boucle for ou un bloc if en Julia ?', opts: ['stop', '}', 'end', 'done'], correct: 2 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 2 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
