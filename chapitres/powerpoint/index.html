@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerPoint — Kit Outils UCLouvain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="theme-ppt">
+
+<header class="hero">
+  <h1 class="title-outline">📽️ PowerPoint</h1>
+  <p class="subtitle">Captiver ton jury sans lire un mur de texte</p>
+  <div class="badges">
+    <span class="badge badge-orange">Masque des diapos</span>
+    <span class="badge badge-green">Aligner & Distribuer</span>
+    <span class="badge badge-blue">1 idée = 1 slide</span>
+    <span class="badge badge-purple">Morphose</span>
+  </div>
+</header>
+
+<nav class="level-tabs" id="levelTabs">
+  <button class="tab-btn active" data-tab="p-lvl1">🟢 Niveau 1 : Design & Lisibilité</button>
+  <button class="tab-btn" data-tab="p-lvl2">🟡 Niveau 2 : Outils Pro (Masque)</button>
+  <button class="tab-btn" data-tab="p-quiz">🎯 Mini-test</button>
+</nav>
+
+<!-- ONGLET 1 -->
+<main class="tab-panel active" id="p-lvl1">
+  <section class="section">
+    <h2>1. Le test du « Mur de texte »</h2>
+    <p class="section-desc">Une slide n'est pas ton antisèche : c'est un support visuel pour le public. Compare les deux approches :</p>
+
+    <div class="autofill-lab">
+      <div class="table-controls">
+        <button class="btn btn-reset" id="btnBadSlide">😵 Slide "Pavé de texte"</button>
+        <button class="btn btn-sort" id="btnGoodSlide">✨ Slide "Soutenance UCLouvain"</button>
+      </div>
+      <div id="slidePreview" style="background:#fff; border:2.5px solid var(--ink); border-radius:14px; padding:20px; min-height:170px; margin-top:12px;"></div>
+    </div>
+
+    <div class="tip-box">
+      <strong>📏 Les 3 règles d'or en présentation :</strong><br>
+      1. Taille de police minimum : <strong>24 pt</strong> (en dessous, le fond de l'auditoire ne lit rien).<br>
+      2. <strong>1 graphique = 1 message :</strong> mets directement la conclusion dans le titre de la slide (ex : <em>« Le rendement augmente de 22% avec le semis direct »</em> plutôt que <em>« Résultats »</em>).<br>
+      3. Garde <strong>30 % d'espace vide</strong> pour laisser respirer la diapositive.
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 2 -->
+<main class="tab-panel" id="p-lvl2">
+  <section class="section">
+    <h2>1. Le Masque des diapositives & Alignement</h2>
+    <div class="excel-steps">
+      <h3>📋 Gagner 1 heure sur sa mise en page</h3>
+      <ol>
+        <li><strong>Le Masque (logo, numéro de page, police globale) :</strong> Onglet <strong>Affichage → Masque des diapositives</strong>. Modifie la <strong>toute première diapositive en haut</strong> de l'arborescence (la plus grande) : ton logo UCLouvain, ta palette et tes polices s'appliqueront sur 100 % des slides. Clique ensuite sur <em>Fermer le mode Masque</em>.</li>
+        <li><strong>Aligner parfaitement des images/blocs :</strong> Sélectionne plusieurs objets (<strong>Maj + Clic</strong>) → onglet <strong>Format de forme → Aligner → Aligner au milieu</strong> puis <strong>Distribuer horizontalement</strong>.</li>
+        <li><strong>Transition Morphose :</strong> Duplique une slide, agrandis un schéma ou déplace un élément, puis applique <strong>Transitions → Morphose</strong> pour une animation fluide automatique !</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<!-- ONGLET 3 -->
+<main class="tab-panel" id="p-quiz">
+  <section class="section">
+    <h2>🧪 Mini-test PowerPoint</h2>
+    <div class="quiz-container" id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Kit Outils Informatiques — UCLouvain</p>
+  <a href="../../index.html">← Retour au menu</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const slideBox = document.getElementById('slidePreview');
+  function showSlide(good) {
+    if (!good) {
+      slideBox.innerHTML = `
+        <h3 style="margin:0 0 8px;">Résultats de l'expérience</h3>
+        <p style="font-size:0.78em; line-height:1.3; color:#555;">
+          Dans le cadre de notre étude menée entre mars et juillet sur trois parcelles expérimentales situées en Brabant wallon, nous avons mesuré la teneur en azote du sol ainsi que la biomasse aérienne produite. Les résultats montrent que la parcelle témoin présente un rendement inférieur de 22% par rapport à la modalité B, ce qui confirme notre hypothèse de départ formulée lors de la revue bibliographique...
+        </p>
+        <span style="color:#c1121f; font-weight:800; font-size:0.85em;">❌ Personne ne t'écoute : le jury lit ton pavé !</span>
+      `;
+    } else {
+      slideBox.innerHTML = `
+        <h3 style="margin:0 0 12px; color:#e76f51; font-size:1.3em;">🌱 Le semis direct augmente le rendement de +22 %</h3>
+        <div style="display:flex; gap:16px; align-items:center; justify-content:space-around; flex-wrap:wrap;">
+          <div style="background:#b5e48c; border:2px solid #1b4332; border-radius:12px; padding:12px 20px; text-align:center;">
+            <div style="font-size:1.8em; font-weight:900;">+22 %</div>
+            <div style="font-size:0.85em; font-weight:800;">Biomasse sèche</div>
+          </div>
+          <ul style="margin:0; font-weight:800; font-size:0.95em;">
+            <li>3 parcelles (Brabant wallon)</li>
+            <li>Meilleure rétention d'eau</li>
+            <li>À l'oral : tu expliques le pourquoi !</li>
+          </ul>
+        </div>
+      `;
+    }
+  }
+  showSlide(false);
+  document.getElementById('btnBadSlide').addEventListener('click', () => showSlide(false));
+  document.getElementById('btnGoodSlide').addEventListener('click', () => showSlide(true));
+
+  const quizData = [
+    { q: 'Où placer un logo ou numéro de page pour qu’il apparaisse sur toutes les slides ?', opts: ['Copier-coller sur chaque slide', 'Affichage → Masque des diapositives', 'Insertion → En-tête Word', 'Transitions'], correct: 1 },
+    { q: 'Quelle est la taille de police minimale recommandée pour un auditoire ?', opts: ['11 pt', '14 pt', '24 pt', '8 pt'], correct: 2 },
+    { q: 'Quel est le meilleur titre pour une slide présentant un graphique ?', opts: ['Graphique 1', 'Résultats', 'La température accélère la germination de 30 %', 'Données brutes'], correct: 2 },
+    { q: 'Comment aligner parfaitement 4 icônes sur une même ligne ?', opts: ['À l’œil nu', 'Format de forme → Aligner → Aligner au milieu', 'Ctrl + Z', 'En les groupant'], correct: 1 }
+  ];
+  const container = document.getElementById('quizContainer');
+  let score = 0, answered = 0;
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.innerHTML = `<p>${qi + 1}. ${item.q}</p>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('disabled')) return;
+        optsDiv.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        if (oi === item.correct) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); optsDiv.children[item.correct].classList.add('correct'); }
+        answered++;
+        if (answered === quizData.length) {
+          const res = document.getElementById('quizResult');
+          res.textContent = `🏅 Score : ${score}/${quizData.length} !`;
+          res.className = score >= 3 ? 'quiz-result show perfect' : 'quiz-result show good';
+        }
+      });
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    container.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
