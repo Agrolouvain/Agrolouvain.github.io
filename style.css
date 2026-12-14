@@ -3,6 +3,56 @@
    ═══════════════════════════════════════════════════════ */
 
 :root {
+body.theme-scilab {
+  --bg-start: #fff1e6;
+  --bg-end: #fde2e4;
+  --agro-leaf: #c1121f;   /* Rouge brique Scilab */
+  --agro-lime: #f4a261;
+  --agro-sun: #ffd166;
+}
+body.theme-vscode {
+  --bg-start: #e3f2fd;
+  --bg-end: #ede7f6;
+  --agro-leaf: #1d4ed8;   /* Bleu électrique VS Code */
+  --agro-lime: #93c5fd;
+  --agro-sun: #ffd166;
+}
+body.theme-anaconda {
+  --bg-start: #ecfdf5;
+  --bg-end: #d1fae5;
+  --agro-leaf: #15803d;   /* Vert serpent Anaconda */
+  --agro-lime: #86efac;
+  --agro-sun: #ffd166;
+}
+body.theme-sig {
+  --bg-start: #f0fdf4;
+  --bg-end: #fefce8;
+  --agro-leaf: #3f6212;   /* Vert olive cartographie SIG */
+  --agro-lime: #bef264;
+  --agro-sun: #90e0ef;
+}
+body.theme-hechms {
+  --bg-start: #e0f2fe;
+  --bg-end: #dbeafe;
+  --agro-leaf: #0369a1;   /* Bleu hydrologie / rivière */
+  --agro-lime: #7dd3fc;
+  --agro-sun: #ffd166;
+}
+body.theme-julia {
+  --bg-start: #faf5ff;
+  --bg-end: #f3e8ff;
+  --agro-leaf: #7e22ce;   /* Violet Julia */
+  --agro-lime: #d8b4fe;
+  --agro-sun: #86efac;
+}
+body.theme-web {
+  --bg-start: #fff7ed;
+  --bg-end: #fef3c7;
+  --agro-leaf: #ea580c;   /* Orange HTML/Web */
+  --agro-lime: #fdba74;
+  --agro-sun: #93c5fd;
+}
+
 body.theme-terminal {
   --bg-start: #e8f5e9;
   --bg-end: #d8f3dc;
